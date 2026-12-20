@@ -8,7 +8,8 @@ import { timeline, go, session, setMode } from '../app/session.js';
 import { player } from '../app/player.js';
 import { closeSheet } from '../ui/sheet.js';
 import { whenEnded } from './cinematic.js';
-import { stopAllAudio } from './audio.js';
+import { stopAllAudio } from "./audio.js";
+import { stopVoice } from "./voice.js";
 
 const BITRATES = { standard: 5e6, high: 8e6, veryhigh: 16e6, ultra: 25e6 };
 const MIMES = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
@@ -55,16 +56,20 @@ export async function startRecording() {
     counting = { cancel: () => abort.abort() };
 
     try {
-        const display = await navigator.mediaDevices.getDisplayMedia({
-            video: { frameRate: 60 }, audio: true, preferCurrentTab: true, selfBrowserSurface: 'include', systemAudio: 'include'
-        });
+        const screen = settings.get("recSource") === "screen";
+        const display = await navigator.mediaDevices.getDisplayMedia(screen
+            ? { video: { frameRate: 60, displaySurface: "monitor" }, audio: true, systemAudio: "include", preferCurrentTab: false }
+            : { video: { frameRate: 60 }, audio: true, preferCurrentTab: true, selfBrowserSurface: "include", systemAudio: "include" });
         res.streams.push(display);
 
         let mic = null;
-        try {
-            mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-            res.streams.push(mic);
-        } catch { /* brak mikrofonu: nagrywamy bez niego */ }
+        if (settings.get("recMic")) {
+            const deviceId = settings.get("recMicDevice");
+            try {
+                mic = await navigator.mediaDevices.getUserMedia({ audio: { ...(deviceId ? { deviceId: { exact: deviceId } } : {}), echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+                res.streams.push(mic);
+            } catch { toast("Nie można użyć wejścia audio", { error: true }); }
+        }
 
         const stream = new MediaStream(display.getVideoTracks());
         const tabAudio = display.getAudioTracks();
@@ -130,14 +135,44 @@ export function finish() {
     a.off?.();
     player.stop('manual');
     stopAllAudio();
+    stopVoice();
     if (a.res.recorder && a.res.recorder.state !== 'inactive') a.res.recorder.stop();   // onstop zapisze plik i zwolni zasoby
     else { release(a.res); active = null; }
 }
 
 export function initRecorder() {
+    initAudioInputs();
     bus.on('action:start-recording', startRecording);
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if (counting) counting.cancel(); else if (active) finish();
+    });
+}
+
+// ---------------------------------------------------------------- wejścia audio
+
+import { dynamicOptions, infoProviders } from '../ui/settings-sheet.js';
+let inputs = [];
+
+async function listInputs() {
+    try {
+        const all = await navigator.mediaDevices.enumerateDevices();
+        inputs = all.filter(d => d.kind === 'audioinput' && d.deviceId !== 'default' && d.deviceId !== 'communications');
+    } catch { inputs = []; }
+}
+
+export function initAudioInputs() {
+    listInputs();
+    navigator.mediaDevices?.addEventListener?.('devicechange', listInputs);
+    dynamicOptions.recMicDevice = () => [{ value: '', label: 'Domyślne wejście' }, ...inputs.map((d, i) => ({ value: d.deviceId, label: d.label || `Input ${i + 1}` }))];
+    infoProviders['rec-audio-help'] = () => 'Głos lektora odtwarza system Windows, więc nie jest częścią dźwięku karty. Aby go nagrać: wybierz „Cały ekran” i zaznacz „Udostępnij dźwięk systemu”, albo włącz w Windows „Miks stereo” (Dźwięk → Nagrywanie → pokaż wyłączone urządzenia) i wybierz go jako wejście audio, razem z opcją „Tylko mikrofon, bez dźwięku karty”.';
+    bus.on('action:detect-inputs', async () => {
+        try {
+            const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+            s.getTracks().forEach(t => t.stop());
+        } catch { toast('Nie można użyć wejścia audio', { error: true }); return; }
+        await listInputs();
+        bus.emit('settings:rerender');
+        toast('Wykryto wejść: {n}', { vars: { n: inputs.length } });
     });
 }

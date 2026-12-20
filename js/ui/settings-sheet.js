@@ -36,7 +36,8 @@ export function openSettings(tabId = lastTab) {
     };
 
     for (const t of SCHEMA) tabs.append(el('button', { class: 'tab', role: 'tab', dataset: { id: t.id }, onclick: () => render(t.id) }, t.title));
-    const { body } = openSheet({ title: 'Ustawienia', content: holder, tabs });
+    const off = bus.on("settings:rerender", () => render(lastTab));
+    openSheet({ title: "Ustawienia", content: holder, tabs, onClose: off });
     render(tabId);
 }
 

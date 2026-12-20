@@ -267,7 +267,9 @@ export function initStage(refs) {
     async function updateOpening() {
         const token = ++openingToken;
         if (session.mode === 'editor' || timeline.startFen.split(' ')[0] !== 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR') { els.eco.textContent = ''; els.opening.textContent = ''; return; }
-        const o = timeline.index >= 0 ? await findOpening(timeline.sans(timeline.index)) : null;
+        // w analizie nazwa debiutu jest znana od razu (z całej partii); w grach zależy od rozegranych ruchów
+        const upTo = session.mode === "analyze" ? timeline.length - 1 : timeline.index;
+        const o = upTo >= 0 ? await findOpening(timeline.sans(upTo)) : null;
         if (token !== openingToken) return;
         els.eco.textContent = o ? o.eco : '';
         els.opening.textContent = o ? o.name : '';

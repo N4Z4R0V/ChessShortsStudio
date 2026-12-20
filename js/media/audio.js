@@ -135,6 +135,7 @@ function stopAmbient() {
 // ---------------------------------------------------------------- muzyka w tle
 
 let music = null, customUrl = null;
+const fading = new Set();    // utwory w trakcie wyciszania (do natychmiastowego zatrzymania)
 
 export function musicSource() {
     const t = settings.get('musicTrack');
@@ -143,31 +144,57 @@ export function musicSource() {
     return `assets/music/${encodeURIComponent(t)}`;
 }
 
+function fadeTo(a, target, ms, done) {
+    clearInterval(a._fade);
+    const from = a.volume, steps = Math.max(1, Math.round(ms / 50));
+    let i = 0;
+    a._fade = setInterval(() => {
+        i++;
+        a.volume = Math.min(1, Math.max(0, from + (target - from) * (i / steps)));
+        if (i >= steps) { clearInterval(a._fade); done?.(); }
+    }, 50);
+}
+
+// Nowy start od początku utworu, z narastaniem głośności
 function startMusic() {
+    stopMusic(true);
     if (!settings.get('musicEnabled')) return;
     const src = musicSource();
     if (!src) return;
-    stopMusic(true);
     music = new Audio(src);
     music.loop = true;
-    music.volume = settings.get('musicVolume');
+    music.volume = 0;
     music.play().catch(() => toast('Nie można odtworzyć muzyki', { error: true }));
+    fadeTo(music, settings.get('musicVolume'), 1500);
 }
 
-const fading = new Set();
+// Wstrzymanie (pauza) zachowuje miejsce w utworze; wznowienie gra dalej
+function pauseMusic() {
+    const m = music; if (!m) return;
+    fadeTo(m, 0, 400, () => m.pause());
+}
+function resumeMusic() {
+    if (!music) return startMusic();
+    if (!music.paused && !music._fade) return;
+    music.play().catch(() => {});
+    fadeTo(music, settings.get('musicVolume'), 600);
+}
 
-function stopMusic(immediate = false, fadeMs = 600) {
+// Koniec partii: wyciszenie i zakończenie utworu
+function endMusic(ms = 2000) {
     const m = music; music = null;
-    if (immediate) { for (const f of fading) { clearInterval(f.timer); f.audio.pause(); } fading.clear(); }
     if (!m) return;
-    if (immediate) { m.pause(); return; }
-    const start = m.volume, steps = Math.max(1, Math.round(fadeMs / 50));
-    let i = 0;
-    const f = { audio: m, timer: setInterval(() => {
-        i++;
-        if (i >= steps) { clearInterval(f.timer); m.pause(); fading.delete(f); } else m.volume = Math.max(0, start * (1 - i / steps));
-    }, 50) };
+    const f = { audio: m };
     fading.add(f);
+    fadeTo(m, 0, ms, () => { m.pause(); fading.delete(f); });
+    f.stop = () => { clearInterval(m._fade); m.pause(); };
+}
+
+function stopMusic(immediate = true) {
+    if (!immediate) return endMusic();
+    if (music) { clearInterval(music._fade); music.pause(); music = null; }
+    for (const f of fading) f.stop?.();
+    fading.clear();
 }
 
 function pickMusicFile() {
@@ -193,14 +220,23 @@ export function initAudio() {
     bus.on('position', ({ reason, ply }) => {
         if (ply && (reason === 'step' || reason === 'move')) playMoveSound(ply, timeline.status());
     });
-    bus.on("player", ({ playing, reason }) => {
-        if (playing) { startAmbient(); startMusic(); }
-        else { stopAmbient(); stopMusic(false, reason === "end" ? 3000 : 600); }
+
+    // 'player:go' pojawia się dopiero po intro; wtedy startuje muzyka i atmosfera
+    bus.on('player:go', ({ resume }) => {
+        startAmbient();
+        resume ? resumeMusic() : startMusic();
+    });
+    bus.on('player', ({ playing, reason }) => {
+        if (playing) return;
+        stopAmbient();
+        if (reason === 'end') endMusic(2000);
+        else if (reason === 'manual') pauseMusic();
+        else stopMusic(true);
     });
     bus.on('action:pick-music', pickMusicFile);
     settings.on(['soundVolume', 'ambientVolume'], applyVolumes);
     settings.on('ambientTheme', () => { if (ambientOn) startAmbient(); });
-    settings.on('musicVolume', (v) => { if (music) music.volume = v; });
+    settings.on('musicVolume', (v) => { if (music && !music._fade && !music.paused) music.volume = v; });
     settings.on(['musicTrack', 'musicEnabled'], () => { if (music) { stopMusic(true); startMusic(); } });
 }
 

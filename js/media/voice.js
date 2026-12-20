@@ -9,8 +9,9 @@ import { BASE_DELAY_MS } from '../app/player.js';
 import { dynamicOptions, infoProviders } from '../ui/settings-sheet.js';
 
 const synth = window.speechSynthesis;
-const START_DELAY_MS = 2000;     // pauza po starcie, żeby widz zobaczył planszę
+const START_DELAY_MS = 1500;     // pauza po starcie (i po intro), żeby widz zobaczył planszę
 let token = 0, startTimer = null;
+let state = "idle", paused = false;   // idle | waiting | speaking | done
 
 function voices() {
     const all = synth ? synth.getVoices() : [];
@@ -31,10 +32,12 @@ function showSubtitle(text) {
 }
 
 export function stopVoice() {
+    state = "idle"; paused = false;
     token++;
     clearTimeout(startTimer);
     synth?.cancel();
-    showSubtitle('');
+    synth?.resume();
+    showSubtitle("");
 }
 
 function startVoice() {
@@ -42,13 +45,16 @@ function startVoice() {
     const text = settings.get('voiceText');
     if (!synth || !settings.get('voiceEnabled') || !text.trim()) return;
     const my = token;
+    state = "waiting";
     const list = sentences(text);
     const voice = voices().find(v => v.name === settings.get('voiceName'));
 
     startTimer = setTimeout(() => {
+        state = "speaking";
         let i = 0;
         const next = () => {
-            if (my !== token || i >= list.length) { if (my === token) showSubtitle(''); return; }
+            if (my !== token) return;
+            if (i >= list.length) { state = "done"; showSubtitle(""); return; }
             const u = new SpeechSynthesisUtterance(list[i++]);
             if (voice) { u.voice = voice; u.lang = voice.lang; }
             u.rate = settings.get('voiceRate');
@@ -60,6 +66,15 @@ function startVoice() {
         };
         next();
     }, START_DELAY_MS);
+}
+
+function pauseVoice() {
+    if (state === "waiting") { clearTimeout(startTimer); token++; state = "idle"; }
+    else if (state === "speaking" && synth) { synth.pause(); paused = true; }
+}
+function resumeVoice() {
+    if (paused) { synth.resume(); paused = false; }
+    else if (state === "idle") startVoice();
 }
 
 function syncSpeed() {
@@ -92,7 +107,13 @@ export function initVoice() {
     settings.on(['voiceText', 'wpm', 'voiceRate', 'speed'], () => bus.emit('info:refresh'));
     bus.on('action:sync-speed', syncSpeed);
 
-    bus.on('player', ({ playing }) => { playing ? startVoice() : stopVoice(); });
+    // start po intro (player:go); pauza wstrzymuje lektora i wznawia od miejsca przerwania, koniec partii pozwala mu dokończyć
+    bus.on("player:go", ({ resume }) => { resume ? resumeVoice() : startVoice(); });
+    bus.on("player", ({ playing, reason }) => {
+        if (playing) return;
+        if (reason === "manual") pauseVoice();
+        else if (reason !== "end") stopVoice();
+    });
     settings.on('subtitlesEnabled', (on) => { document.body.classList.toggle('subs-on', on); if (!on) showSubtitle(''); }, { run: true });
     window.addEventListener('pagehide', stopVoice);
 }

@@ -79,7 +79,12 @@ export const SCHEMA = [
             { key: 'recQuality', type: 'select', label: 'Jakość', default: 'standard', options: opts([['standard', 'Standard (5 Mb/s)'], ['high', 'Wysoka (8 Mb/s)'], ['veryhigh', 'Bardzo wysoka (16 Mb/s)'], ['ultra', 'Ultra (25 Mb/s)']]) },
             { key: 'recAutoRestart', type: 'toggle', label: 'Cofnij partię na początek przed nagraniem', default: true },
             { key: 'recIndicator', type: 'toggle', label: 'Czerwona kropka nagrywania', default: false },
-            { key: 'recPreventEcho', type: 'toggle', label: 'Tylko mikrofon, bez dźwięku karty (unika echa)', default: false }
+            { key: 'recPreventEcho', type: 'toggle', label: 'Tylko mikrofon, bez dźwięku karty (unika echa)', default: false },
+            { key: 'recSource', type: 'select', label: 'Źródło nagrania', default: 'tab', options: opts([['tab', 'Tylko ta karta'], ['screen', 'Cały ekran (nagra też głos lektora)']]) },
+            { key: 'recMic', type: 'toggle', label: 'Nagrywaj mikrofon / wejście audio', default: false },
+            { key: 'recMicDevice', type: 'select', label: 'Wejście audio', default: '', options: () => [], showIf: s => s.recMic },
+            { type: 'action', id: 'detect-inputs', label: '🎧 Wykryj wejścia audio', showIf: s => s.recMic },
+            { type: 'info', id: 'rec-audio-help' }
         ]}
     ]},
     { id: 'cinematic', title: 'Intro/Outro', groups: [
