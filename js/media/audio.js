@@ -4,6 +4,7 @@ import { settings } from '../core/settings.js';
 import { MUSIC_LIBRARY } from '../core/config.js';
 import { toast } from '../core/toast.js';
 import { timeline } from '../app/session.js';
+import { tapElement } from './mixbus.js';
 
 const Tone = window.Tone;
 const NOTES = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'];
@@ -57,6 +58,7 @@ function classic(kind) {
     if (!base) { base = classicCache[url] = new Audio(url); base.preload = 'auto'; }
     const a = base.cloneNode();
     a.volume = settings.get('soundVolume');
+    tapElement(a);
     a.play().catch(() => {});
 }
 
@@ -164,6 +166,7 @@ function startMusic() {
     music = new Audio(src);
     music.loop = true;
     music.volume = 0;
+    tapElement(music);
     music.play().catch(() => toast('Nie można odtworzyć muzyki', { error: true }));
     fadeTo(music, settings.get('musicVolume'), 1500);
 }

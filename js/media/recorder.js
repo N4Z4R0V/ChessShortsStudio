@@ -10,6 +10,7 @@ import { closeSheet } from '../ui/sheet.js';
 import { whenEnded } from './cinematic.js';
 import { stopAllAudio } from "./audio.js";
 import { stopVoice } from "./voice.js";
+import { beginMix, endMix } from "./mixbus.js";
 
 const BITRATES = { standard: 5e6, high: 8e6, veryhigh: 16e6, ultra: 25e6 };
 const MIMES = ['video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
@@ -24,6 +25,7 @@ function release(res) {
     res.recorder && res.recorder.state !== 'inactive' && (() => { try { res.recorder.stop(); } catch { /* już zatrzymany */ } })();
     res.streams?.forEach(s => s.getTracks().forEach(t => { t.onended = null; t.stop(); }));
     res.ctx?.close().catch(() => {});
+    if (res.mixed) endMix();
     document.body.classList.remove('is-recording');
     document.getElementById('rec-dot')?.classList.remove('show');
 }
@@ -59,7 +61,7 @@ export async function startRecording() {
         const screen = settings.get("recSource") === "screen";
         const display = await navigator.mediaDevices.getDisplayMedia(screen
             ? { video: { frameRate: 60, displaySurface: "monitor" }, audio: true, systemAudio: "include", preferCurrentTab: false }
-            : { video: { frameRate: 60 }, audio: true, preferCurrentTab: true, selfBrowserSurface: "include", systemAudio: "include" });
+            : { video: { frameRate: 60 }, audio: false, preferCurrentTab: true, selfBrowserSurface: "include" });
         res.streams.push(display);
 
         let mic = null;
@@ -72,21 +74,27 @@ export async function startRecording() {
         }
 
         const stream = new MediaStream(display.getVideoTracks());
-        const tabAudio = display.getAudioTracks();
-        const useTab = tabAudio.length && !settings.get('recPreventEcho');
-        if (useTab && !mic) {
-            // sam dźwięk karty: dodajemy ścieżkę wprost, bez miksera (najpewniejsza droga)
-            tabAudio.forEach(tr => stream.addTrack(tr));
-        } else if (useTab || mic) {
-            res.ctx = new AudioContext();
-            await res.ctx.resume().catch(() => {});   // po oknie wyboru ekranu kontekst bywa wstrzymany = cisza w nagraniu
-            const dest = res.ctx.createMediaStreamDestination();
-            const master = res.ctx.createGain(); master.gain.value = 0.7; master.connect(dest);
-            if (useTab) res.ctx.createMediaStreamSource(new MediaStream(tabAudio)).connect(master);
-            if (mic) res.ctx.createMediaStreamSource(mic).connect(master);
-            dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+        if (!screen) {
+            // tryb „karta”: własny miks dźwięku aplikacji (muzyka, ruchy, efekty, lektor eSpeak) + opcjonalne wejście audio
+            const tracks = await beginMix(mic);
+            res.mixed = true;
+            tracks.forEach(tr => stream.addTrack(tr));
+        } else {
+            // tryb „cały ekran”: dźwięk systemu z przeglądarki (nagrywa też głosy systemowe)
+            const tabAudio = display.getAudioTracks();
+            const useTab = tabAudio.length && !settings.get('recPreventEcho');
+            if (useTab && !mic) tabAudio.forEach(tr => stream.addTrack(tr));
+            else if (useTab || mic) {
+                res.ctx = new AudioContext();
+                await res.ctx.resume().catch(() => {});
+                const dest = res.ctx.createMediaStreamDestination();
+                const master = res.ctx.createGain(); master.gain.value = 0.7; master.connect(dest);
+                if (useTab) res.ctx.createMediaStreamSource(new MediaStream(tabAudio)).connect(master);
+                if (mic) res.ctx.createMediaStreamSource(mic).connect(master);
+                dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+            }
+            if (!useTab && !mic) toast(tabAudio.length ? 'Nagrywam bez dźwięku (włączone: tylko wejście audio)' : 'Nagrywam bez dźwięku. W oknie wyboru zaznacz „Udostępnij dźwięk systemu”', { error: true });
         }
-        if (!useTab && !mic) toast(tabAudio.length ? 'Nagrywam bez dźwięku (włączone: tylko wejście audio)' : 'Nagrywam bez dźwięku. W oknie wyboru zaznacz „Udostępnij dźwięk karty”', { error: true });
 
         display.getVideoTracks()[0].onended = () => { counting ? abort.abort() : finish(); };
 
@@ -169,7 +177,7 @@ export function initAudioInputs() {
     listInputs();
     navigator.mediaDevices?.addEventListener?.('devicechange', listInputs);
     dynamicOptions.recMicDevice = () => [{ value: '', label: 'Domyślne wejście' }, ...inputs.map((d, i) => ({ value: d.deviceId, label: d.label || `Input ${i + 1}` }))];
-    infoProviders['rec-audio-help'] = () => 'Głos lektora odtwarza system Windows, więc nie jest częścią dźwięku karty. Aby go nagrać: wybierz „Cały ekran” i zaznacz „Udostępnij dźwięk systemu”, albo włącz w Windows „Miks stereo” (Dźwięk → Nagrywanie → pokaż wyłączone urządzenia) i wybierz go jako wejście audio, razem z opcją „Tylko mikrofon, bez dźwięku karty”.';
+    infoProviders['rec-audio-help'] = () => 'Tryb „Tylko ta karta” nagrywa dźwięk samej aplikacji: muzykę, ruchy, efekty i lektora eSpeak (bez zaznaczania czegokolwiek w oknie wyboru). Głosy systemowe Windows nie wchodzą do takiego nagrania: użyj lektora eSpeak albo wybierz „Cały ekran” i zaznacz „Udostępnij dźwięk systemu”.';
     bus.on('action:detect-inputs', async () => {
         try {
             const s = await navigator.mediaDevices.getUserMedia({ audio: true });

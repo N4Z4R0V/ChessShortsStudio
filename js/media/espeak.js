@@ -1,7 +1,9 @@
 // Wbudowany silnik mowy (eSpeak przez meSpeak, WASM/asm.js, offline).
 // Dźwięk idzie przez Web Audio na stronie, więc nagranie karty (getDisplayMedia) go przechwytuje —
 // w odróżnieniu od speechSynthesis, którego odtwarza system Windows poza przeglądarką.
-let loading = null, me = null, ctx = null, src = null;
+import { toneContext, outputNode } from './mixbus.js';
+
+let loading = null, me = null, ctx = null;
 
 const BASE = 'lib/mespeak/';
 const getText = (u) => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); });
@@ -35,8 +37,9 @@ async function ensureVoice(lang) {
     loadedVoices.add(lang);
 }
 
+// wspólny kontekst z Tone (dzięki temu lektor trafia do miksu nagrania razem z resztą dźwięku)
 export function audioContext() {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!ctx) ctx = toneContext();
     return ctx;
 }
 
@@ -49,24 +52,42 @@ export async function synthesize(text, lang, rate) {
     return audioContext().decodeAudioData(wav.slice(0));
 }
 
-// odtwarza bufor; Promise kończy się po zakończeniu lub po stopSpeech()
-export function playBuffer(buffer, volume) {
+// odtwarza bufor; Promise kończy się po zakończeniu lub po stopSpeech().
+// Pauza zatrzymuje źródło i pamięta miejsce (kontekstu nie wstrzymujemy, bo gra w nim też muzyka).
+let cur = null;   // { buffer, volume, source, startedAt, offset, resolve, paused }
+
+function startSource(p) {
     const c = audioContext();
-    if (c.state === 'suspended') c.resume();
+    const s = c.createBufferSource();
+    const g = c.createGain(); g.gain.value = p.volume;
+    s.buffer = p.buffer; s.connect(g); outputNode(g);
+    s.onended = () => { if (p.source === s && !p.paused) { if (cur === p) cur = null; p.resolve(); } };
+    p.source = s; p.startedAt = c.currentTime; s.start(0, p.offset);
+}
+
+export async function playBuffer(buffer, volume) {
+    await window.Tone?.start();
     return new Promise((resolve) => {
-        const s = c.createBufferSource();
-        const g = c.createGain(); g.gain.value = volume;
-        s.buffer = buffer; s.connect(g); g.connect(c.destination);
-        s.onended = () => { if (src === s) src = null; resolve(); };
-        src = s;
-        s.start();
+        const p = cur = { buffer, volume, source: null, startedAt: 0, offset: 0, resolve, paused: false };
+        startSource(p);
     });
 }
 
-export const pauseSpeech = () => { ctx?.suspend(); };
-export const resumeSpeech = () => { ctx?.resume(); };
+export function pauseSpeech() {
+    const p = cur; if (!p || p.paused) return;
+    p.paused = true;
+    p.offset += audioContext().currentTime - p.startedAt;
+    try { p.source.stop(); } catch (_) { /* już zatrzymany */ }
+}
+export function resumeSpeech() {
+    const p = cur; if (!p || !p.paused) return;
+    p.paused = false;
+    startSource(p);
+}
 export function stopSpeech() {
-    const s = src; src = null;
-    if (s) { try { s.stop(); } catch (_) { /* już zatrzymany */ } }
-    ctx?.resume();
+    const p = cur; cur = null;
+    if (!p) return;
+    p.paused = false;
+    try { p.source?.stop(); } catch (_) { /* już zatrzymany */ }
+    p.resolve();
 }
