@@ -35,4 +35,15 @@ export const LEVELS = [
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const STORAGE = { settings: 'css.settings.v1', game: 'css.game.v1' };
 
-export const APP_VERSION = '1.5.0';
+export const APP_VERSION = '1.6.0';
+
+// Głosy neuralnego lektora Piper (modele z Hugging Face: diffusionstudio/piper-voices)
+const piperPath = (lang, name, quality) => `${lang.slice(0, 2)}/${lang}/${name}/${quality}/${lang}-${name}-${quality}.onnx`;
+export const PIPER_VOICES = {
+    'pl_PL-gosia-medium': { label: 'Polski: Gosia (kobieta)', path: piperPath('pl_PL', 'gosia', 'medium') },
+    'pl_PL-darkman-medium': { label: 'Polski: Darkman (mężczyzna)', path: piperPath('pl_PL', 'darkman', 'medium') },
+    'pl_PL-mc_speech-medium': { label: 'Polski: MC Speech (mężczyzna)', path: piperPath('pl_PL', 'mc_speech', 'medium') },
+    'en_US-amy-medium': { label: 'English: Amy (female)', path: piperPath('en_US', 'amy', 'medium') },
+    'en_US-ryan-medium': { label: 'English: Ryan (male)', path: piperPath('en_US', 'ryan', 'medium') }
+};
+export const PIPER_OPTIONS = Object.entries(PIPER_VOICES).map(([value, v]) => ({ value, label: v.label }));

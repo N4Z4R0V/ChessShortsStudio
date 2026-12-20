@@ -1,5 +1,5 @@
 // Ustawienia: jeden schemat jest źródłem prawdy dla wartości domyślnych, zapisu i panelu ustawień.
-import { STORAGE, LEVELS, PIECE_SETS, BOARD_THEMES, MUSIC_LIBRARY } from './config.js';
+import { STORAGE, LEVELS, PIECE_SETS, BOARD_THEMES, MUSIC_LIBRARY, PIPER_OPTIONS } from './config.js';
 
 const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
 
@@ -62,9 +62,10 @@ export const SCHEMA = [
             { key: 'voiceText', type: 'textarea', label: 'Tekst lektora', placeholder: 'Wklej tutaj tekst, który ma być czytany po naciśnięciu Play…', default: '' }
         ]},
         { title: 'Głos', items: [
-            { key: 'voiceEngine', type: 'select', label: 'Silnik głosu', default: 'browser', options: [{ value: 'browser', label: 'Głosy systemu (naturalne, nie nagrywają się z karty)' }, { value: 'espeak', label: 'Wbudowany eSpeak (robotyczny, nagrywa się)' }] },
+            { key: 'voiceEngine', type: 'select', label: 'Silnik głosu', default: 'browser', options: [{ value: 'browser', label: 'Głosy systemu (naturalne, nie nagrywają się z karty)' }, { value: 'piper', label: 'Neuralny Piper (naturalny, nagrywa się, pobiera ok. 60 MB)' }, { value: 'espeak', label: 'Wbudowany eSpeak (robotyczny, nagrywa się)' }] },
+            { key: 'voicePiper', type: 'select', label: 'Głos Piper', default: 'pl_PL-gosia-medium', options: PIPER_OPTIONS, showIf: s => s.voiceEngine === 'piper' },
             { key: 'voiceEspeakLang', type: 'select', label: 'Język eSpeak', default: 'pl', options: [{ value: 'pl', label: 'Polski' }, { value: 'en/en-us', label: 'English (US)' }], showIf: s => s.voiceEngine === 'espeak' },
-            { key: 'voiceName', type: 'select', label: 'Głos', default: '', options: () => [], showIf: s => s.voiceEngine !== 'espeak' },
+            { key: 'voiceName', type: 'select', label: 'Głos', default: '', options: () => [], showIf: s => s.voiceEngine === 'browser' },
             { key: 'voiceRate', type: 'range', label: 'Tempo mowy', min: 0.5, max: 2, step: 0.1, default: 1, format: v => `${(+v).toFixed(1)}×` },
             { key: 'voiceVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.05, default: 1, format: v => `${Math.round(v * 100)}%` },
             { key: 'wpm', type: 'range', label: 'Kalibracja (słów/min)', min: 100, max: 250, step: 1, default: 150, format: v => `${v}` }

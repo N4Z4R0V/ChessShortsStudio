@@ -8,9 +8,13 @@ import { timeline } from '../app/session.js';
 import { BASE_DELAY_MS } from '../app/player.js';
 import { dynamicOptions, infoProviders } from '../ui/settings-sheet.js';
 import { loadEspeak, synthesize, playBuffer, pauseSpeech, resumeSpeech, stopSpeech } from './espeak.js';
+import { loadPiper, synthesizePiper } from './piper.js';
 
 const synth = window.speechSynthesis;
-const useEspeak = () => settings.get('voiceEngine') === 'espeak';
+const useEspeak = () => settings.get('voiceEngine') !== 'browser';   // silnik wbudowany: eSpeak lub Piper
+const isPiper = () => settings.get('voiceEngine') === 'piper';
+const builtinSynth = (text, rate) => isPiper() ? synthesizePiper(text, settings.get('voicePiper'), rate) : synthesize(text, settings.get('voiceEspeakLang'), rate);
+const builtinLoad = () => isPiper() ? loadPiper(settings.get('voicePiper')) : loadEspeak();
 let espeakActive = false;   // czy bieżące czytanie idzie przez eSpeak (decyduje o pauzie/wznowieniu)
 const START_DELAY_MS = 1500;     // pauza po starcie (i po intro), żeby widz zobaczył planszę
 let token = 0, startTimer = null;
@@ -46,13 +50,13 @@ export function stopVoice() {
 
 // czytanie wbudowanym eSpeakiem: zdanie po zdaniu, następne syntezowane w trakcie odtwarzania poprzedniego
 async function speakWithEspeak(my, list) {
-    const lang = settings.get('voiceEspeakLang'), rate = settings.get('voiceRate');
+    const rate = settings.get('voiceRate');
     try {
-        let pending = synthesize(list[0], lang, rate);
+        let pending = builtinSynth(list[0], rate);
         for (let i = 0; i < list.length; i++) {
             const buf = await pending;
             if (my !== token) return;
-            pending = i + 1 < list.length ? new Promise(r => setTimeout(r, 30)).then(() => synthesize(list[i + 1], lang, rate)) : null;
+            pending = i + 1 < list.length ? new Promise(r => setTimeout(r, 30)).then(() => builtinSynth(list[i + 1], rate)) : null;
             pending?.catch(() => {});
             showSubtitle(list[i]);
             await playBuffer(buf, settings.get('voiceVolume'));
@@ -75,7 +79,7 @@ function startVoice() {
     espeakActive = eng;
     const list = sentences(text);
     const voice = voices().find(v => v.name === settings.get('voiceName'));
-    if (eng) loadEspeak().catch(() => {});   // ładowanie w czasie pauzy startowej
+    if (eng) builtinLoad().catch(() => {});   // ładowanie w czasie pauzy startowej
 
     startTimer = setTimeout(() => {
         state = "speaking";
@@ -147,7 +151,7 @@ export function initVoice() {
         else if (reason !== "end") stopVoice();
     });
     // wstępne ładowanie silnika, gdy jest wybrany (ok. 5 MB, tylko raz)
-    settings.on(['voiceEngine', 'voiceEnabled'], () => { if (useEspeak() && settings.get('voiceEnabled')) loadEspeak().catch(() => {}); }, { run: true });
+    settings.on(['voiceEngine', 'voiceEnabled', 'voicePiper'], () => { if (useEspeak() && settings.get('voiceEnabled')) builtinLoad().catch(() => {}); }, { run: true });
     settings.on('subtitlesEnabled', (on) => { document.body.classList.toggle('subs-on', on); if (!on) showSubtitle(''); }, { run: true });
     window.addEventListener('pagehide', stopVoice);
 }
