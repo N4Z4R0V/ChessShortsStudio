@@ -62,7 +62,9 @@ export const SCHEMA = [
             { key: 'voiceText', type: 'textarea', label: 'Tekst lektora', placeholder: 'Wklej tutaj tekst, który ma być czytany po naciśnięciu Play…', default: '' }
         ]},
         { title: 'Głos', items: [
-            { key: 'voiceName', type: 'select', label: 'Głos', default: '', options: () => [] },
+            { key: 'voiceEngine', type: 'select', label: 'Silnik głosu', default: 'browser', options: [{ value: 'browser', label: 'Głosy systemu (naturalne, nie nagrywają się z karty)' }, { value: 'espeak', label: 'Wbudowany eSpeak (robotyczny, nagrywa się)' }] },
+            { key: 'voiceEspeakLang', type: 'select', label: 'Język eSpeak', default: 'pl', options: [{ value: 'pl', label: 'Polski' }, { value: 'en/en-us', label: 'English (US)' }], showIf: s => s.voiceEngine === 'espeak' },
+            { key: 'voiceName', type: 'select', label: 'Głos', default: '', options: () => [], showIf: s => s.voiceEngine !== 'espeak' },
             { key: 'voiceRate', type: 'range', label: 'Tempo mowy', min: 0.5, max: 2, step: 0.1, default: 1, format: v => `${(+v).toFixed(1)}×` },
             { key: 'voiceVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.05, default: 1, format: v => `${Math.round(v * 100)}%` },
             { key: 'wpm', type: 'range', label: 'Kalibracja (słów/min)', min: 100, max: 250, step: 1, default: 150, format: v => `${v}` }

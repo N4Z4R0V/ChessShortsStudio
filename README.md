@@ -9,7 +9,7 @@ Przeglądarkowa aplikacja do **odtwarzania partii szachowych jako pionowe wideo*
 - **Edytor pozycji** z FEN i grą od ustawionej pozycji.
 - **Pasek oceny** silnika, zbite bierki, przewaga materialna, podświetlenia, strzałka, SZACH/MAT.
 - **Dźwięk**: klasyczny, pianino, ASMR, sci-fi, bąbelki; atmosfera (drone, deszcz, wiatr, winyl); muzyka w tle (biblioteka lub własny plik).
-- **Lektor** (Web Speech) z napisami i kalibracją szybkości partii do długości tekstu.
+- **Lektor** z napisami i kalibracją szybkości partii do długości tekstu. Dwa silniki: głosy systemu (Web Speech, naturalne, ale nie nagrywają się z karty) oraz wbudowany eSpeak (offline, robotyczny, dźwięk idzie przez Web Audio, więc trafia do nagrania).
 - **Nagrywanie** karty do MP4/WebM (odliczanie, jakość do 25 Mb/s, mikrofon opcjonalnie), **intro i outro**.
 - **PWA**: instalacja na telefonie i komputerze, działa offline.
 - Motyw ciemny, jasny i systemowy, 10 motywów planszy, 12 zestawów figur.
@@ -32,4 +32,4 @@ Ustawienia dodajesz w jednym miejscu: `js/core/settings.js` (schemat). Panel ust
 
 ## Licencje
 
-Kod: MIT. Stockfish: GPLv3 (`lib/stockfish/Copying.txt`). Dane debiutów: Lichess, CC0. Figury: zestawy z projektu Lichess (patrz `assets/pieces`).
+Kod: MIT. Stockfish: GPLv3 (`lib/stockfish/Copying.txt`). Dane debiutów: Lichess, CC0. Figury: zestawy z projektu Lichess (patrz `assets/pieces`). eSpeak/meSpeak (`lib/mespeak`): GPLv3.
