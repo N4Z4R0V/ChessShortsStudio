@@ -144,7 +144,7 @@ button:disabled { opacity: .35; cursor: default; }
 .controls .icon-btn.primary { max-width: 90px; }
 
 /* ------------------------------------------------------------ lista ruchów */
-.moves { flex: 1; min-height: 70px; overflow-y: auto; background: var(--surface); border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px 4px; font-size: 14px; }
+.moves { position: relative; flex: 1; min-height: 70px; overflow-y: auto; background: var(--surface); border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px 4px; font-size: 14px; }
 .moves-empty { color: var(--muted); font-size: 13px; padding: 6px; }
 .move-num { color: var(--muted); font-size: 12px; align-self: center; padding: 0 2px 0 6px; }
 .move-item { border: 0; background: none; padding: 4px 7px; border-radius: 7px; font-weight: 600; display: inline-flex; align-items: center; gap: 2px; }
