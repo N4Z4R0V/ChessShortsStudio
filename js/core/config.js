@@ -35,4 +35,4 @@ export const LEVELS = [
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const STORAGE = { settings: 'css.settings.v1', game: 'css.game.v1' };
 
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '1.4.1';

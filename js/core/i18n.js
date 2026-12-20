@@ -44,6 +44,7 @@ const EN = {
     'Nagrywam bez dźwięku': 'Recording without sound', 'Anulowano wybór ekranu': 'Screen selection cancelled', 'Nie udało się rozpocząć nagrywania': 'Could not start recording',
     'Nagrywanie rozpocznie się za chwilę · Esc anuluje': 'Recording will start shortly · Esc cancels', 'Anulowano nagrywanie': 'Recording cancelled',
     'Zapisano nagranie': 'Recording saved', 'Nagranie jest puste': 'The recording is empty',
+    'Nagrywam bez dźwięku (włączone: tylko wejście audio)': 'Recording without sound (only the audio input is on)', 'Nagrywam bez dźwięku. W oknie wyboru zaznacz „Udostępnij dźwięk karty”': 'Recording without sound. In the picker, tick "Share tab audio"',
     'Silnik głosu': 'Voice engine', 'Głosy systemu (naturalne, nie nagrywają się z karty)': 'System voices (natural, not captured by tab recording)', 'Wbudowany eSpeak (robotyczny, nagrywa się)': 'Built-in eSpeak (robotic, recordable)', 'Język eSpeak': 'eSpeak language', 'Nie udało się uruchomić silnika eSpeak': 'Could not start the eSpeak engine',
     'Brak tekstu lektora lub partii': 'No narration text or game', 'Szybkość ustawiona na {s}×': 'Speed set to {s}×', 'Głos domyślny przeglądarki': 'Browser default voice',
     'Tekst: {w} słów ≈ {v}. Partia: {p} półruchów ≈ {g} przy szybkości {s}×.': 'Text: {w} words ≈ {v}. Game: {p} plies ≈ {g} at {s}× speed.',

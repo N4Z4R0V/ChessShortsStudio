@@ -74,15 +74,19 @@ export async function startRecording() {
         const stream = new MediaStream(display.getVideoTracks());
         const tabAudio = display.getAudioTracks();
         const useTab = tabAudio.length && !settings.get('recPreventEcho');
-        if (useTab || mic) {
+        if (useTab && !mic) {
+            // sam dźwięk karty: dodajemy ścieżkę wprost, bez miksera (najpewniejsza droga)
+            tabAudio.forEach(tr => stream.addTrack(tr));
+        } else if (useTab || mic) {
             res.ctx = new AudioContext();
+            await res.ctx.resume().catch(() => {});   // po oknie wyboru ekranu kontekst bywa wstrzymany = cisza w nagraniu
             const dest = res.ctx.createMediaStreamDestination();
             const master = res.ctx.createGain(); master.gain.value = 0.7; master.connect(dest);
             if (useTab) res.ctx.createMediaStreamSource(new MediaStream(tabAudio)).connect(master);
             if (mic) res.ctx.createMediaStreamSource(mic).connect(master);
             dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
         }
-        if (!useTab && !mic) toast('Nagrywam bez dźwięku', { error: true });
+        if (!useTab && !mic) toast(tabAudio.length ? 'Nagrywam bez dźwięku (włączone: tylko wejście audio)' : 'Nagrywam bez dźwięku. W oknie wyboru zaznacz „Udostępnij dźwięk karty”', { error: true });
 
         display.getVideoTracks()[0].onended = () => { counting ? abort.abort() : finish(); };
 
