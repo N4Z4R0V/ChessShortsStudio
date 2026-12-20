@@ -134,7 +134,7 @@ function stopAmbient() {
 
 // ---------------------------------------------------------------- muzyka w tle
 
-let music = null, customUrl = null, fadeTimer = null;
+let music = null, customUrl = null;
 
 export function musicSource() {
     const t = settings.get('musicTrack');
@@ -154,16 +154,20 @@ function startMusic() {
     music.play().catch(() => toast('Nie można odtworzyć muzyki', { error: true }));
 }
 
-function stopMusic(immediate = false) {
-    clearInterval(fadeTimer);
+const fading = new Set();
+
+function stopMusic(immediate = false, fadeMs = 600) {
     const m = music; music = null;
+    if (immediate) { for (const f of fading) { clearInterval(f.timer); f.audio.pause(); } fading.clear(); }
     if (!m) return;
     if (immediate) { m.pause(); return; }
-    let v = m.volume;
-    fadeTimer = setInterval(() => {
-        v -= m.volume / 12;
-        if (v <= 0.01) { clearInterval(fadeTimer); m.pause(); } else m.volume = Math.max(0, v);
-    }, 250);   // wyciszenie ~3 s
+    const start = m.volume, steps = Math.max(1, Math.round(fadeMs / 50));
+    let i = 0;
+    const f = { audio: m, timer: setInterval(() => {
+        i++;
+        if (i >= steps) { clearInterval(f.timer); m.pause(); fading.delete(f); } else m.volume = Math.max(0, start * (1 - i / steps));
+    }, 50) };
+    fading.add(f);
 }
 
 function pickMusicFile() {
@@ -189,9 +193,9 @@ export function initAudio() {
     bus.on('position', ({ reason, ply }) => {
         if (ply && (reason === 'step' || reason === 'move')) playMoveSound(ply, timeline.status());
     });
-    bus.on('player', ({ playing }) => {
+    bus.on("player", ({ playing, reason }) => {
         if (playing) { startAmbient(); startMusic(); }
-        else { stopAmbient(); stopMusic(); }
+        else { stopAmbient(); stopMusic(false, reason === "end" ? 3000 : 600); }
     });
     bus.on('action:pick-music', pickMusicFile);
     settings.on(['soundVolume', 'ambientVolume'], applyVolumes);

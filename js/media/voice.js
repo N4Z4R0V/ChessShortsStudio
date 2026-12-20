@@ -25,7 +25,8 @@ export const voiceSeconds = () => (wordCount(settings.get('voiceText')) / settin
 const subEl = () => document.getElementById('subtitle');
 function showSubtitle(text) {
     const n = subEl(); if (!n) return;
-    n.textContent = text || '';
+    let s = n.firstElementChild; if (!s) { s = document.createElement("span"); n.append(s); }
+    if (text) s.textContent = text;
     n.classList.toggle('show', !!text && settings.get('subtitlesEnabled'));
 }
 
@@ -92,6 +93,6 @@ export function initVoice() {
     bus.on('action:sync-speed', syncSpeed);
 
     bus.on('player', ({ playing }) => { playing ? startVoice() : stopVoice(); });
-    settings.on('subtitlesEnabled', (on) => { if (!on) showSubtitle(''); });
+    settings.on('subtitlesEnabled', (on) => { document.body.classList.toggle('subs-on', on); if (!on) showSubtitle(''); }, { run: true });
     window.addEventListener('pagehide', stopVoice);
 }

@@ -47,11 +47,11 @@ export function buildShell(root) {
         el('div', { class: 'progress', id: 'progress' }, el('i', { id: 'progress-fill' })),
         controls,
         el('div', { class: 'editor-panel chrome', id: 'editor-panel', hidden: true }),
+        el('div', { id: 'subtitle', class: 'subtitle', 'aria-live': 'polite' }),
         el('section', { class: 'moves', id: 'moves', 'aria-label': 'Lista ruchów' }));
 
     const extras = [
-        el('div', { id: 'subtitle', class: 'subtitle', 'aria-live': 'polite' }),
-        el('div', { id: 'countdown', class: 'countdown' }),
+                el('div', { id: 'countdown', class: 'countdown' }),
         el('div', { id: 'rec-dot', class: 'rec-dot' }),
         el('div', { id: 'cinema', class: 'cinema' },
             el('div', { id: 'cin-top', class: 'cin-panel top' }),
