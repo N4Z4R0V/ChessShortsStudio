@@ -168,7 +168,7 @@ export class Board {
             if (animate) { node.classList.add('gone'); setTimeout(() => node.remove(), 220); } else node.remove();
         }
         this.pieceEls = keep;
-        if (!animate) requestAnimationFrame(() => requestAnimationFrame(() => this.piecesEl.classList.remove('no-anim')));
+        if (!animate) setTimeout(() => this.piecesEl.classList.remove('no-anim'), 50);
     }
 
     refreshPieceImages() {
@@ -181,7 +181,7 @@ export class Board {
         this.buildSquares();
         this.piecesEl.classList.add('no-anim');
         for (const [sq, node] of this.pieceEls) this.place(node, sq);
-        requestAnimationFrame(() => requestAnimationFrame(() => this.piecesEl.classList.remove('no-anim')));
+        setTimeout(() => this.piecesEl.classList.remove('no-anim'), 50);
         bus.emit('orientation', flipped);
     }
 

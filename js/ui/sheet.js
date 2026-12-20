@@ -13,14 +13,14 @@ export function openSheet({ title, content, onClose = null, tabs = null }) {
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet) closeSheet(); });
     }
     const body = el('div', { class: 'sheet-body' }, content);
-    sheet = el('section', { class: 'sheet', role: 'dialog', 'aria-label': title },
+    sheet = el('section', { class: 'sheet' + (tabs ? ' tall' : ''), role: 'dialog', 'aria-label': title },
         el('div', { class: 'sheet-head' }, el('h2', {}, title),
             el('button', { class: 'icon-btn', 'aria-label': 'Zamknij', html: ICONS.close, onclick: () => closeSheet() })),
         tabs || '', body);
     document.body.append(sheet);
     document.body.classList.add('sheet-open');
     onCloseCb = onClose;
-    requestAnimationFrame(() => { scrim.classList.add('show'); sheet.classList.add('show'); });
+    const s = sheet; setTimeout(() => { if (sheet === s) { scrim.classList.add('show'); s.classList.add('show'); } }, 20);
     return { sheet, body };
 }
 

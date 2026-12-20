@@ -3,6 +3,7 @@ import { bus } from '../core/bus.js';
 import { settings } from '../core/settings.js';
 import { clamp, fmtDuration } from '../core/util.js';
 import { toast } from '../core/toast.js';
+import { t } from '../core/i18n.js';
 import { timeline } from '../app/session.js';
 import { BASE_DELAY_MS } from '../app/player.js';
 import { dynamicOptions, infoProviders } from '../ui/settings-sheet.js';
@@ -65,7 +66,7 @@ function syncSpeed() {
     if (!sec || !timeline.length) { toast('Brak tekstu lektora lub partii', { error: true }); return; }
     const speed = clamp((timeline.length * BASE_DELAY_MS / 1000) / sec, 0.25, 5);
     settings.set('speed', Math.round(speed * 20) / 20);
-    toast(`Szybkość ustawiona na ${settings.get('speed').toFixed(2)}×`);
+    toast('Szybkość ustawiona na {s}×', { vars: { s: settings.get('speed').toFixed(2) } });
     bus.emit('info:refresh');
 }
 
@@ -85,7 +86,7 @@ export function initVoice() {
         const words = wordCount(settings.get('voiceText'));
         const v = voiceSeconds();
         const g = timeline.length * BASE_DELAY_MS / 1000 / settings.get('speed');
-        return `Tekst: ${words} słów ≈ ${fmtDuration(v)}. Partia: ${timeline.length} półruchów ≈ ${fmtDuration(g)} przy szybkości ${settings.get('speed').toFixed(2)}×.`;
+        return t('Tekst: {w} słów ≈ {v}. Partia: {p} półruchów ≈ {g} przy szybkości {s}×.', { w: words, v: fmtDuration(v), p: timeline.length, g: fmtDuration(g), s: settings.get('speed').toFixed(2) });
     };
     settings.on(['voiceText', 'wpm', 'voiceRate', 'speed'], () => bus.emit('info:refresh'));
     bus.on('action:sync-speed', syncSpeed);

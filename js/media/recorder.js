@@ -3,6 +3,7 @@ import { bus } from '../core/bus.js';
 import { settings } from '../core/settings.js';
 import { sleep, downloadBlob } from '../core/util.js';
 import { toast } from '../core/toast.js';
+import { t } from '../core/i18n.js';
 import { timeline, go, session, setMode } from '../app/session.js';
 import { player } from '../app/player.js';
 import { closeSheet } from '../ui/sheet.js';
@@ -33,7 +34,7 @@ function countdown(seconds, abortSignal) {
         const tick = () => {
             if (abortSignal.aborted) { box.classList.remove('show'); resolve(false); return; }
             if (n <= 0) { box.classList.remove('show'); resolve(true); return; }
-            box.innerHTML = `${n}<small>Nagrywanie rozpocznie się za chwilę · Esc anuluje</small>`;
+            box.innerHTML = `${n}<small>${t('Nagrywanie rozpocznie się za chwilę · Esc anuluje')}</small>`;
             box.classList.add('show');
             n--; setTimeout(tick, 1000);
         };

@@ -1,9 +1,9 @@
 // Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `css-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/main.js', 'js/core/bus.js', 'js/core/util.js', 'js/core/toast.js', 'js/core/config.js', 'js/core/settings.js', 'js/core/pwa.js',
+  'js/main.js', 'js/core/bus.js', 'js/core/i18n.js', 'js/core/util.js', 'js/core/toast.js', 'js/core/config.js', 'js/core/settings.js', 'js/core/pwa.js',
   'js/chess/timeline.js', 'js/chess/engine.js', 'js/chess/opening.js',
   'js/app/session.js', 'js/app/player.js',
   'js/ui/icons.js', 'js/ui/shell.js', 'js/ui/board.js', 'js/ui/stage.js', 'js/ui/sheet.js', 'js/ui/settings-sheet.js', 'js/ui/game-sheet.js', 'js/ui/editor.js',

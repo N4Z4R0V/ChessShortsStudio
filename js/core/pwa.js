@@ -1,6 +1,8 @@
 import { bus } from './bus.js';
 import { infoProviders } from '../ui/settings-sheet.js';
 import { toast } from './toast.js';
+import { t } from './i18n.js';
+import { APP_VERSION } from './config.js';
 
 let deferred = null;
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -23,6 +25,9 @@ export function initPWA() {
         deferred = null;
         bus.emit('info:refresh');
     });
-    bus.on('action:reset-settings', () => { if (confirm('Przywrócić wszystkie ustawienia domyślne?')) { settings.reset(); toast('Przywrócono ustawienia'); } });
+    bus.on('action:reset-settings', () => { if (confirm(t('Przywrócić wszystkie ustawienia domyślne?'))) { settings.reset(); toast('Przywrócono ustawienia'); } });
 }
 import { settings } from './settings.js';
+
+infoProviders['version-info'] = () => `Chess Shorts Studio v${APP_VERSION}`;
+settings.on('language', () => setTimeout(() => location.reload(), 150));

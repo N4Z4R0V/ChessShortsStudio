@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 export const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 export const $ = (sel, root = document) => root.querySelector(sel);
@@ -8,6 +9,7 @@ export function el(tag, attrs = {}, ...children) {
     const node = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) {
         if (v == null || v === false) continue;
+        if (typeof v === 'string' && (k === 'aria-label' || k === 'title' || k === 'placeholder')) { node.setAttribute(k, t(v)); continue; }
         if (k === 'class') node.className = v;
         else if (k === 'dataset') Object.assign(node.dataset, v);
         else if (k === 'style' && typeof v === 'object') Object.assign(node.style, v);
@@ -17,7 +19,7 @@ export function el(tag, attrs = {}, ...children) {
     }
     for (const c of children.flat()) {
         if (c == null || c === false) continue;
-        node.append(c.nodeType ? c : document.createTextNode(String(c)));
+        node.append(c.nodeType ? c : document.createTextNode(typeof c === 'string' ? t(c) : String(c)));
     }
     return node;
 }

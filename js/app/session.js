@@ -44,7 +44,7 @@ export function loadPGN(text) {
     if (session.mode !== 'analyze') { session.mode = 'analyze'; bus.emit('mode', 'analyze'); }
     bus.emit('headers', timeline.headers);
     positionChanged('load');
-    toast(`Wczytano partię: ${timeline.length} półruchów`);
+    toast('Wczytano partię: {n} półruchów', { vars: { n: timeline.length } });
     return true;
 }
 

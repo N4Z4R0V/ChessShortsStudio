@@ -7,6 +7,7 @@ import { timeline, session, go, next, prev, setMode, MODES, annotate } from '../
 import { player } from '../app/player.js';
 import { Board, parseFen, pieceUrl } from './board.js';
 import { ICONS } from './icons.js';
+import { t } from '../core/i18n.js';
 import { findOpening } from '../chess/opening.js';
 import * as engine from '../chess/engine.js';
 
@@ -77,7 +78,7 @@ export function initStage(refs) {
 
         if ((reason === 'step' || reason === 'move') && ply) effects(ply, status);
         else { clearBanner(); setVignette(status.check && !status.checkmate); }
-        if (status.over) banner(status.checkmate ? 'MAT' : status.reason.toUpperCase(), status.checkmate ? 'mate' : 'draw', 0);
+        if (status.over) banner(t(status.checkmate ? 'MAT' : status.reason).toUpperCase(), status.checkmate ? 'mate' : 'draw', 0);
     }
 
     function refresh(status = timeline.status()) {
@@ -113,12 +114,12 @@ export function initStage(refs) {
         const h = timeline.headers;
         if (session.mode === 'computer') {
             const human = session.humanColor;
-            const cpu = `Komputer · poz. ${settings.get('aiLevel')}`;
-            return { w: human === 'w' ? 'Ty' : cpu, b: human === 'b' ? 'Ty' : cpu };
+            const cpu = t('Komputer · poz. {n}', { n: settings.get('aiLevel') });
+            return { w: human === 'w' ? t('Ty') : cpu, b: human === 'b' ? t('Ty') : cpu };
         }
-        if (session.mode === 'friend') return { w: 'Białe', b: 'Czarne' };
+        if (session.mode === 'friend') return { w: t('Białe'), b: t('Czarne') };
         const clean = (v, d) => (v && v !== '?' ? v : d);
-        return { w: clean(h.White, 'Białe'), b: clean(h.Black, 'Czarne') };
+        return { w: clean(h.White, t('Białe')), b: clean(h.Black, t('Czarne')) };
     }
 
     function material(map) {
@@ -244,16 +245,16 @@ export function initStage(refs) {
         els.next.disabled = timeline.atEnd;
         els.last.disabled = timeline.atEnd;
         els.play.disabled = timeline.length === 0;
-        els.prev.setAttribute('aria-label', analyzing ? 'Cofnij' : 'Cofnij ruch');
+        els.prev.setAttribute('aria-label', t(analyzing ? 'Cofnij' : 'Cofnij ruch'));
     }
 
     function renderMeta() {
         const h = timeline.headers;
         const clean = (v) => (v && v !== '?' && v !== '-' ? v : '');
         let event = clean(h.Event), date = clean(h.Date).replace(/\.\?\?/g, '');
-        if (session.mode === 'computer') event = `Gra z komputerem · poziom ${settings.get('aiLevel')}`;
-        else if (session.mode === 'friend') event = 'Gra z kolegą';
-        else if (session.mode === 'analyze' && !timeline.length && !event) event = 'Analiza partii';
+        if (session.mode === 'computer') event = t('Gra z komputerem · poziom {n}', { n: settings.get('aiLevel') });
+        else if (session.mode === 'friend') event = t('Gra z kolegą');
+        else if (session.mode === 'analyze' && !timeline.length && !event) event = t('Analiza partii');
         els.event.textContent = event;
         const result = clean(h.Result) && h.Result !== '*' && timeline.atEnd && timeline.length ? h.Result : '';
         els.date.textContent = [date, result].filter(Boolean).join(' · ');
@@ -314,7 +315,7 @@ export function initStage(refs) {
 
     function banner(text, kind, ms = 1500) {
         clearTimeout(bannerTimer);
-        bannerEl.textContent = text;
+        bannerEl.textContent = t(text);
         bannerEl.className = `banner show ${kind}`;
         if (ms) bannerTimer = setTimeout(() => bannerEl.classList.remove('show'), ms);
     }

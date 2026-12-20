@@ -2,6 +2,7 @@
 import { bus } from './core/bus.js';
 import { $ } from './core/util.js';
 import { toast } from './core/toast.js';
+import { t } from './core/i18n.js';
 import { buildShell } from './ui/shell.js';
 import { initStage } from './ui/stage.js';
 import { initEditor } from './ui/editor.js';
@@ -11,7 +12,7 @@ import { restore, session, setMode, positionChanged, maybeAIMove } from './app/s
 import { preloadOpenings } from './chess/opening.js';
 import { settings } from './core/settings.js';
 
-if (location.protocol === 'file:') $('#file-warning').hidden = false;
+if (location.protocol === 'file:') { const w = $('#file-warning'); w.innerHTML = t('Otwarto z pliku (file://). Uruchom <b>start.bat</b> i wejdź na <b>http://localhost:8080</b>.'); w.hidden = false; }
 
 const refs = buildShell($('#app'));
 const hadGame = restore();

@@ -1,0 +1,80 @@
+// Tłumaczenia: kluczem jest tekst polski (język dodatkowy), domyślnie wyświetlany jest angielski.
+// Brak wpisu w słowniku = tekst bez zmian. Zmiana języka przeładowuje stronę.
+let saved = 'en';
+try { saved = JSON.parse(localStorage.getItem('css.settings.v1') || '{}').language || 'en'; } catch { /* domyślnie en */ }
+export const lang = saved === 'pl' ? 'pl' : 'en';
+document.documentElement.lang = lang;
+
+const EN = {
+    // tryby, sterowanie
+    'Analiza': 'Analysis', 'Kolega': 'Friend', 'Komputer': 'Computer', 'Edytor': 'Editor', 'Tryb': 'Mode',
+    'Partia: wczytaj, zapisz': 'Game: load, save', 'Ustawienia': 'Settings', 'Zamknij': 'Close',
+    'Na początek': 'To start', 'Cofnij': 'Back', 'Odtwarzaj / pauza': 'Play / pause', 'Dalej': 'Next', 'Na koniec': 'To end',
+    'Obróć planszę': 'Flip board', 'Lista ruchów': 'Move list', 'Szachownica': 'Chessboard', 'Cofnij ruch': 'Undo move',
+    // scena
+    'Ty': 'You', 'Białe': 'White', 'Czarne': 'Black', 'Komputer · poz. {n}': 'Computer · lvl {n}',
+    'Gra z komputerem · poziom {n}': 'Play vs computer · level {n}', 'Gra z kolegą': 'Play with a friend', 'Analiza partii': 'Game analysis',
+    'Wczytaj partię (ikona ☰ u góry) albo zagraj z komputerem.': 'Load a game (☰ icon at the top) or play the computer.',
+    'Wykonaj pierwszy ruch.': 'Make the first move.', 'Dotknij: przejdź · przytrzymaj: ocena ruchu': 'Tap: jump · hold: rate move',
+    'SZACH': 'CHECK', 'MAT': 'MATE', 'Mat': 'Mate', 'Pat': 'Stalemate', 'Brak materiału': 'Insufficient material', 'Powtórzenie': 'Repetition', 'Remis': 'Draw',
+    // arkusze
+    'Partia': 'Game', 'Wczytaj': 'Load', '📂 Otwórz plik PGN': '📂 Open PGN file', 'Wklej tutaj PGN…': 'Paste PGN here…',
+    'Wczytaj wklejony PGN': 'Load pasted PGN', 'FEN, np. rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1': 'FEN, e.g. rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    'Ustaw pozycję z FEN': 'Set position from FEN', 'Zawodnicy': 'Players', 'Zapisz': 'Save', '💾 Pobierz PGN': '💾 Download PGN',
+    'Kopiuj PGN': 'Copy PGN', 'Kopiuj FEN bieżącej pozycji': 'Copy FEN of current position', 'Skopiowano PGN': 'PGN copied', 'Skopiowano FEN': 'FEN copied',
+    'Schowek niedostępny w tej przeglądarce': 'Clipboard unavailable in this browser',
+    'Grasz jako': 'Play as', '♔ Białe': '♔ White', '♚ Czarne': '♚ Black', '🎲 Losowo': '🎲 Random', 'Poziom komputera': 'Computer level',
+    'Dwóch graczy na jednym urządzeniu. Ruchy białych i czarnych wykonujecie na zmianę.': 'Two players on one device. You take turns playing White and Black.',
+    'Rozpocznij grę': 'Start game', 'Gra z komputerem': 'Play vs computer',
+    // edytor
+    'Ruch: białe': 'White to move', 'Ruch: czarne': 'Black to move', 'Pozycja startowa': 'Starting position', 'Wyczyść': 'Clear',
+    'Zastosuj FEN': 'Apply FEN', 'Graj z kolegą': 'Play with a friend', 'Graj z komputerem': 'Play vs computer',
+    'Pozycja niepoprawna: {e}': 'Invalid position: {e}', 'Nieprawidłowy FEN': 'Invalid FEN',
+    // komunikaty
+    'Nie udało się odczytać PGN': 'Could not read PGN', 'Wczytano partię: {n} półruchów': 'Game loaded: {n} plies',
+    'Silnik niedostępny – gram losowo': 'Engine unavailable – playing randomly',
+    'Zainstalowano aplikację': 'App installed', 'Aplikacja działa jako zainstalowana.': 'The app is running as installed.',
+    'Możesz zainstalować aplikację na tym urządzeniu.': 'You can install the app on this device.',
+    'Instalacja: w Chrome/Edge użyj menu przeglądarki → „Zainstaluj aplikację”; w Safari (iOS) „Udostępnij” → „Do ekranu początkowego”.': 'Install: in Chrome/Edge use the browser menu → “Install app”; in Safari (iOS) “Share” → “Add to Home Screen”.',
+    'Użyj menu przeglądarki, aby zainstalować aplikację': 'Use the browser menu to install the app',
+    'Przywrócić wszystkie ustawienia domyślne?': 'Reset all settings to defaults?', 'Przywrócono ustawienia': 'Settings reset',
+    'Moduł dźwięku/nagrywania nie załadował się': 'The sound/recording module failed to load',
+    'Nie można odtworzyć muzyki': 'Cannot play the music', 'Muzyka: {n}': 'Music: {n}', 'Obraz wczytany': 'Image loaded',
+    'Ta przeglądarka nie obsługuje nagrywania ekranu': 'This browser does not support screen recording', 'Najpierw wczytaj partię (PGN)': 'Load a game (PGN) first',
+    'Nagrywam bez dźwięku': 'Recording without sound', 'Anulowano wybór ekranu': 'Screen selection cancelled', 'Nie udało się rozpocząć nagrywania': 'Could not start recording',
+    'Nagrywanie rozpocznie się za chwilę · Esc anuluje': 'Recording will start shortly · Esc cancels', 'Anulowano nagrywanie': 'Recording cancelled',
+    'Zapisano nagranie': 'Recording saved', 'Nagranie jest puste': 'The recording is empty',
+    'Brak tekstu lektora lub partii': 'No narration text or game', 'Szybkość ustawiona na {s}×': 'Speed set to {s}×', 'Głos domyślny przeglądarki': 'Browser default voice',
+    'Tekst: {w} słów ≈ {v}. Partia: {p} półruchów ≈ {g} przy szybkości {s}×.': 'Text: {w} words ≈ {v}. Game: {p} plies ≈ {g} at {s}× speed.',
+    'Otwarto z pliku (file://). Uruchom <b>start.bat</b> i wejdź na <b>http://localhost:8080</b>.': 'Opened from a file (file://). Run <b>start.bat</b> and open <b>http://localhost:8080</b>.',
+    // ustawienia
+    'Gra': 'Game', 'Odtwarzanie': 'Playback', 'Szybkość': 'Speed', 'Pasek postępu partii': 'Game progress bar', 'Poziom': 'Level',
+    '1 – Początkujący': '1 – Beginner', '2 – Klubowy': '2 – Club', '3 – Mocny': '3 – Strong', '4 – Mistrz': '4 – Master',
+    'Wygląd': 'Appearance', 'Motyw': 'Theme', 'Ciemny': 'Dark', 'Jasny': 'Light', 'Systemowy': 'System', 'Maks. rozmiar planszy': 'Max board size',
+    'Plansza': 'Board', 'Kolory': 'Colors', 'Figury': 'Pieces', 'Orientacja': 'Orientation', 'Białe na dole': 'White at bottom', 'Czarne na dole': 'Black at bottom',
+    'Współrzędne': 'Coordinates', 'Pasek oceny': 'Evaluation bar', 'Wskazówki i efekty': 'Hints and effects', 'Podświetl ostatni ruch': 'Highlight last move',
+    'Kolor podświetlenia': 'Highlight color', 'Strzałka ostatniego ruchu': 'Last-move arrow', 'Kolor strzałki': 'Arrow color', 'Pokaż legalne ruchy': 'Show legal moves',
+    'Drżenie planszy przy biciu': 'Shake board on capture', 'Czerwona poświata przy szachu': 'Red glow on check',
+    'Drewno': 'Wood', 'Zielona': 'Green', 'Błękitna': 'Blue', 'Zmierzch': 'Dusk', 'Lodowa': 'Icy', 'Gazeta': 'Newspaper', 'Orzech': 'Walnut', 'Fiolet': 'Violet', 'Koral': 'Coral', 'Turniejowa': 'Tournament',
+    'Dźwięk': 'Sound', 'Dźwięki ruchów': 'Move sounds', 'Zestaw': 'Kit', 'Klasyczny': 'Classic', 'Pianino': 'Piano', 'ASMR (drewno)': 'ASMR (wood)', 'Bąbelki': 'Bubbles', 'Głośność': 'Volume',
+    'Atmosfera': 'Ambience', 'Tło': 'Background', 'Brak': 'None', 'Drone (kosmos)': 'Drone (space)', 'Deszcz': 'Rain', 'Wiatr': 'Wind', 'Winyl (lo-fi)': 'Vinyl (lo-fi)',
+    'Muzyka w tle': 'Background music', 'Włącz muzykę': 'Enable music', 'Utwór': 'Track', '— wybierz —': '— choose —', 'Własny plik': 'Custom file', '🎵 Wybierz własny plik': '🎵 Choose your own file',
+    'Lektor': 'Voice', 'Lektor i napisy': 'Narration and subtitles', 'Czytaj tekst na głos': 'Read text aloud', 'Pokaż napisy': 'Show subtitles', 'Tekst lektora': 'Narration text',
+    'Wklej tutaj tekst, który ma być czytany po naciśnięciu Play…': 'Paste the text to be read when you press Play…', 'Głos': 'Voice', 'Tempo mowy': 'Speech rate',
+    'Kalibracja (słów/min)': 'Calibration (words/min)', 'Synchronizacja': 'Synchronization', '⚡ Dopasuj szybkość partii do tekstu': '⚡ Match game speed to text',
+    'Wideo': 'Video', 'Nagrywanie': 'Recording', '🔴 Nagraj wideo (Shorts)': '🔴 Record video (Shorts)', 'Opóźnienie startu': 'Start delay', 'Jakość': 'Quality',
+    'Wysoka (8 Mb/s)': 'High (8 Mb/s)', 'Bardzo wysoka (16 Mb/s)': 'Very high (16 Mb/s)',
+    'Cofnij partię na początek przed nagraniem': 'Rewind the game to the start before recording', 'Czerwona kropka nagrywania': 'Red recording dot',
+    'Tylko mikrofon, bez dźwięku karty (unika echa)': 'Microphone only, no tab audio (avoids echo)',
+    'Włącz intro': 'Enable intro', 'Dwa portrety': 'Two portraits', 'Jeden plakat': 'Single poster', 'Napis': 'Caption', 'np. Pojedynek mistrzów': 'e.g. Clash of champions',
+    'Portret białych': 'White portrait', 'Portret czarnych': 'Black portrait', 'Plakat': 'Poster', '👁 Podgląd intro': '👁 Preview intro',
+    'Włącz outro': 'Enable outro', 'np. Zostaw like i subskrybuj!': 'e.g. Like and subscribe!', 'Obraz outro': 'Outro image', '👁 Podgląd outro': '👁 Preview outro',
+    'Aplikacja': 'App', 'Instalacja': 'Installation', '⬇ Zainstaluj aplikację': '⬇ Install app', 'Dane': 'Data', 'Przywróć ustawienia domyślne': 'Reset to defaults',
+    'Język': 'Language', 'Wersja': 'Version', 'Wersja {v}': 'Version {v}'
+};
+
+export function t(s, vars) {
+    let r = lang === 'pl' ? s : (EN[s] ?? s);
+    if (vars) r = r.replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? ''));
+    return r;
+}

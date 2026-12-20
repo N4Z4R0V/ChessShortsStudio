@@ -80,7 +80,7 @@ export function initEditor(board) {
     function start(mode) {
         const fen = toFen();
         const v = new window.Chess().validate_fen(fen);
-        if (!v.valid) { toast('Pozycja niepoprawna: ' + v.error, { error: true }); return; }
+        if (!v.valid) { toast('Pozycja niepoprawna: {e}', { error: true, vars: { e: v.error } }); return; }
         if (mode === 'friend') setMode('friend', { fen });
         else openNewGameSheet('computer', { fen });
     }

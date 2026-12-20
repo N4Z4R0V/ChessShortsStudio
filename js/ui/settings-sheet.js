@@ -1,6 +1,7 @@
 // Panel ustawień generowany ze schematu (core/settings.js). Akcje są przekazywane przez szynę: action:<id>.
 import { bus } from '../core/bus.js';
 import { el } from '../core/util.js';
+import { t } from '../core/i18n.js';
 import { SCHEMA, settings } from '../core/settings.js';
 import { openSheet } from './sheet.js';
 
@@ -42,7 +43,7 @@ export function openSettings(tabId = lastTab) {
 function buildItem(item) {
     if (item.type === 'info') {
         const n = el('div', { class: 'info' });
-        const upd = () => { n.textContent = infoProviders[item.id]?.() ?? ''; };
+        const upd = () => { n.textContent = t(infoProviders[item.id]?.() ?? ''); };
         upd(); n.dataset.info = item.id;
         bus.on('info:refresh', upd);
         return n;

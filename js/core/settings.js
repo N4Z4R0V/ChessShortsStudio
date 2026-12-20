@@ -100,6 +100,12 @@ export const SCHEMA = [
         ]}
     ]},
     { id: 'app', title: 'Aplikacja', groups: [
+        { title: 'Język', items: [
+            { key: 'language', type: 'select', label: 'Język', default: 'en', options: [{ value: 'en', label: 'English' }, { value: 'pl', label: 'Polski' }] }
+        ]},
+        { title: 'Wersja', items: [
+            { type: 'info', id: 'version-info' }
+        ]},
         { title: 'Instalacja', items: [
             { type: 'info', id: 'install-info' },
             { type: 'action', id: 'install-app', label: '⬇ Zainstaluj aplikację' }

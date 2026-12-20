@@ -174,7 +174,7 @@ function pickMusicFile() {
         if (customUrl) URL.revokeObjectURL(customUrl);
         customUrl = URL.createObjectURL(f);
         settings.set('musicTrack', 'custom');
-        toast(`Muzyka: ${f.name}`);
+        toast('Muzyka: {n}', { vars: { n: f.name } });
     };
     input.click();
 }
