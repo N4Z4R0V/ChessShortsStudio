@@ -1,0 +1,96 @@
+// Lektor (Web Speech API): czyta tekst zdanie po zdaniu i pokazuje napisy; dopasowuje szybkość partii do długości tekstu.
+import { bus } from '../core/bus.js';
+import { settings } from '../core/settings.js';
+import { clamp, fmtDuration } from '../core/util.js';
+import { toast } from '../core/toast.js';
+import { timeline } from '../app/session.js';
+import { BASE_DELAY_MS } from '../app/player.js';
+import { dynamicOptions, infoProviders } from '../ui/settings-sheet.js';
+
+const synth = window.speechSynthesis;
+const START_DELAY_MS = 2000;     // pauza po starcie, żeby widz zobaczył planszę
+let token = 0, startTimer = null;
+
+function voices() {
+    const all = synth ? synth.getVoices() : [];
+    const rank = (v) => v.lang.startsWith('pl') ? 0 : v.lang.startsWith('en') ? 1 : 2;
+    return [...all].sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+}
+
+const sentences = (text) => (text.match(/[^.!?…\n]+[.!?…]*/g) || []).map(s => s.trim()).filter(Boolean);
+const wordCount = (text) => (text.trim().match(/\S+/g) || []).length;
+export const voiceSeconds = () => (wordCount(settings.get('voiceText')) / settings.get('wpm')) * 60 / settings.get('voiceRate');
+
+const subEl = () => document.getElementById('subtitle');
+function showSubtitle(text) {
+    const n = subEl(); if (!n) return;
+    n.textContent = text || '';
+    n.classList.toggle('show', !!text && settings.get('subtitlesEnabled'));
+}
+
+export function stopVoice() {
+    token++;
+    clearTimeout(startTimer);
+    synth?.cancel();
+    showSubtitle('');
+}
+
+function startVoice() {
+    stopVoice();
+    const text = settings.get('voiceText');
+    if (!synth || !settings.get('voiceEnabled') || !text.trim()) return;
+    const my = token;
+    const list = sentences(text);
+    const voice = voices().find(v => v.name === settings.get('voiceName'));
+
+    startTimer = setTimeout(() => {
+        let i = 0;
+        const next = () => {
+            if (my !== token || i >= list.length) { if (my === token) showSubtitle(''); return; }
+            const u = new SpeechSynthesisUtterance(list[i++]);
+            if (voice) { u.voice = voice; u.lang = voice.lang; }
+            u.rate = settings.get('voiceRate');
+            u.volume = settings.get('voiceVolume');
+            u.onstart = () => showSubtitle(u.text);
+            u.onend = next;
+            u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') console.warn('TTS', e.error); if (my === token && e.error !== 'canceled') next(); };
+            synth.speak(u);
+        };
+        next();
+    }, START_DELAY_MS);
+}
+
+function syncSpeed() {
+    const sec = voiceSeconds();
+    if (!sec || !timeline.length) { toast('Brak tekstu lektora lub partii', { error: true }); return; }
+    const speed = clamp((timeline.length * BASE_DELAY_MS / 1000) / sec, 0.25, 5);
+    settings.set('speed', Math.round(speed * 20) / 20);
+    toast(`Szybkość ustawiona na ${settings.get('speed').toFixed(2)}×`);
+    bus.emit('info:refresh');
+}
+
+export function initVoice() {
+    const refreshVoices = () => {
+        dynamicOptions.voiceName = () => {
+            const list = voices();
+            if (!list.length) return [{ value: '', label: 'Głos domyślny przeglądarki' }];
+            return list.map(v => ({ value: v.name, label: `${v.name} (${v.lang})` }));
+        };
+        if (!settings.get('voiceName')) { const first = voices()[0]; if (first) settings.set('voiceName', first.name); }
+    };
+    refreshVoices();
+    synth?.addEventListener?.('voiceschanged', refreshVoices);
+
+    infoProviders['voice-times'] = () => {
+        const words = wordCount(settings.get('voiceText'));
+        const v = voiceSeconds();
+        const g = timeline.length * BASE_DELAY_MS / 1000 / settings.get('speed');
+        return `Tekst: ${words} słów ≈ ${fmtDuration(v)}. Partia: ${timeline.length} półruchów ≈ ${fmtDuration(g)} przy szybkości ${settings.get('speed').toFixed(2)}×.`;
+    };
+    settings.on(['voiceText', 'wpm', 'voiceRate', 'speed'], () => bus.emit('info:refresh'));
+    bus.on('action:sync-speed', syncSpeed);
+
+    bus.on('player', ({ playing }) => { playing ? startVoice() : stopVoice(); });
+    settings.on('subtitlesEnabled', (on) => { if (!on) showSubtitle(''); });
+    window.addEventListener('pagehide', stopVoice);
+}

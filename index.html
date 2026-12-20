@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chess Shorts Studio</title>
+<meta name="theme-color" content="#0b0d13">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var t=JSON.parse(localStorage.getItem('css.settings.v1')||'{}').theme||'dark';document.documentElement.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t}catch(e){}</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="file-warning" hidden>Otwarto z pliku (file://). Uruchom <b>start.bat</b> i wejdź na <b>http://localhost:8080</b>.</div>
+<script src="lib/chess.min.js"></script>
+<script src="lib/Tone.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+// Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
+const VERSION = 'v1';
+const CACHE = `css-${VERSION}`;
+const SHELL = [
+  './', 'index.html', 'manifest.webmanifest', 'css/app.css',
+  'js/main.js', 'js/core/bus.js', 'js/core/util.js', 'js/core/toast.js', 'js/core/config.js', 'js/core/settings.js', 'js/core/pwa.js',
+  'js/chess/timeline.js', 'js/chess/engine.js', 'js/chess/opening.js',
+  'js/app/session.js', 'js/app/player.js',
+  'js/ui/icons.js', 'js/ui/shell.js', 'js/ui/board.js', 'js/ui/stage.js', 'js/ui/sheet.js', 'js/ui/settings-sheet.js', 'js/ui/game-sheet.js', 'js/ui/editor.js',
+  'js/media/index.js',
+  'lib/chess.min.js', 'lib/Tone.js', 'assets/openings.tsv',
+  'icons/icon-192.png', 'icons/icon-512.png'
+];
+const STATIC = /\/(assets\/(audio|pieces)|lib|icons)\//;
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then(async (c) => {
+    await c.addAll(SHELL);
+    // silnik jest duży: dodajemy go „po cichu”, brak nie blokuje instalacji
+    await Promise.allSettled(['lib/stockfish/stockfish-18-lite-single.js', 'lib/stockfish/stockfish-18-lite-single.wasm'].map(u => c.add(u)));
+  }).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('css-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || req.headers.has('range')) return;       // muzyka (Range) idzie prosto do sieci
+  const url = new URL(req.url);
+  if (url.origin !== location.origin || url.pathname.includes('/assets/music/')) return;
+
+  if (STATIC.test(url.pathname)) {
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+      return res;
+    })));
+    return;
+  }
+  e.respondWith(fetch(req).then(res => {
+    if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+    return res;
+  }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+});

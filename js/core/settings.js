@@ -1,0 +1,165 @@
+// Ustawienia: jeden schemat jest źródłem prawdy dla wartości domyślnych, zapisu i panelu ustawień.
+import { STORAGE, LEVELS, PIECE_SETS, BOARD_THEMES, MUSIC_LIBRARY } from './config.js';
+
+const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
+
+// type: toggle | select | range | color | text | textarea | action | info
+// options może być funkcją (odświeżaną przy otwarciu panelu), np. lista głosów.
+export const SCHEMA = [
+    { id: 'game', title: 'Gra', groups: [
+        { title: 'Odtwarzanie', items: [
+            { key: 'speed', type: 'range', label: 'Szybkość', min: 0.25, max: 5, step: 0.05, default: 1, format: v => `${(+v).toFixed(2)}×` },
+            { key: 'progressBar', type: 'toggle', label: 'Pasek postępu partii', default: true }
+        ]},
+        { title: 'Gra z komputerem', items: [
+            { key: 'aiLevel', type: 'select', label: 'Poziom', default: 3, number: true, options: LEVELS.map(l => ({ value: l.value, label: l.label })) },
+            { key: 'aiColor', type: 'select', label: 'Grasz jako', default: 'w', options: opts([['w', 'Białe'], ['b', 'Czarne']]) }
+        ]}
+    ]},
+    { id: 'look', title: 'Wygląd', groups: [
+        { title: 'Motyw', items: [
+            { key: 'theme', type: 'select', label: 'Tryb', default: 'dark', options: opts([['dark', 'Ciemny'], ['light', 'Jasny'], ['auto', 'Systemowy']]) },
+            { key: 'boardSize', type: 'range', label: 'Maks. rozmiar planszy', min: 300, max: 640, step: 10, default: 480, format: v => `${v}px` }
+        ]},
+        { title: 'Plansza', items: [
+            { key: 'boardTheme', type: 'select', label: 'Kolory', default: 'wood', options: Object.entries(BOARD_THEMES).map(([value, t]) => ({ value, label: t.label })) },
+            { key: 'pieceSet', type: 'select', label: 'Figury', default: 'cburnett', options: opts(PIECE_SETS) },
+            { key: 'orientation', type: 'select', label: 'Orientacja', default: 'white', options: opts([['white', 'Białe na dole'], ['black', 'Czarne na dole']]) },
+            { key: 'showCoords', type: 'toggle', label: 'Współrzędne', default: true },
+            { key: 'showEval', type: 'toggle', label: 'Pasek oceny', default: true }
+        ]},
+        { title: 'Wskazówki i efekty', items: [
+            { key: 'showLastMove', type: 'toggle', label: 'Podświetl ostatni ruch', default: true },
+            { key: 'highlightColor', type: 'color', label: 'Kolor podświetlenia', default: '#3ddc97' },
+            { key: 'showArrow', type: 'toggle', label: 'Strzałka ostatniego ruchu', default: true },
+            { key: 'arrowColor', type: 'color', label: 'Kolor strzałki', default: '#ff9100' },
+            { key: 'showLegal', type: 'toggle', label: 'Pokaż legalne ruchy', default: true },
+            { key: 'shake', type: 'toggle', label: 'Drżenie planszy przy biciu', default: true },
+            { key: 'vignette', type: 'toggle', label: 'Czerwona poświata przy szachu', default: true }
+        ]}
+    ]},
+    { id: 'sound', title: 'Dźwięk', groups: [
+        { title: 'Dźwięki ruchów', items: [
+            { key: 'soundTheme', type: 'select', label: 'Zestaw', default: 'classic', options: opts([['classic', 'Klasyczny'], ['piano', 'Pianino'], ['asmr', 'ASMR (drewno)'], ['scifi', 'Sci-Fi'], ['bubbles', 'Bąbelki']]) },
+            { key: 'soundVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.8, format: v => `${Math.round(v * 100)}%` }
+        ]},
+        { title: 'Atmosfera', items: [
+            { key: 'ambientTheme', type: 'select', label: 'Tło', default: 'none', options: opts([['none', 'Brak'], ['drone', 'Drone (kosmos)'], ['rain', 'Deszcz'], ['wind', 'Wiatr'], ['vinyl', 'Winyl (lo-fi)']]) },
+            { key: 'ambientVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` }
+        ]},
+        { title: 'Muzyka w tle', items: [
+            { key: 'musicEnabled', type: 'toggle', label: 'Włącz muzykę', default: false },
+            { key: 'musicTrack', type: 'select', label: 'Utwór', default: 'none',
+              options: () => [{ value: 'none', label: '— wybierz —' }, ...MUSIC_LIBRARY.map(m => ({ value: m.file, label: m.label })), { value: 'custom', label: 'Własny plik' }] },
+            { type: 'action', id: 'pick-music', label: '🎵 Wybierz własny plik' },
+            { key: 'musicVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` }
+        ]}
+    ]},
+    { id: 'voice', title: 'Lektor', groups: [
+        { title: 'Lektor i napisy', items: [
+            { key: 'voiceEnabled', type: 'toggle', label: 'Czytaj tekst na głos', default: false },
+            { key: 'subtitlesEnabled', type: 'toggle', label: 'Pokaż napisy', default: false },
+            { key: 'voiceText', type: 'textarea', label: 'Tekst lektora', placeholder: 'Wklej tutaj tekst, który ma być czytany po naciśnięciu Play…', default: '' }
+        ]},
+        { title: 'Głos', items: [
+            { key: 'voiceName', type: 'select', label: 'Głos', default: '', options: () => [] },
+            { key: 'voiceRate', type: 'range', label: 'Tempo mowy', min: 0.5, max: 2, step: 0.1, default: 1, format: v => `${(+v).toFixed(1)}×` },
+            { key: 'voiceVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.05, default: 1, format: v => `${Math.round(v * 100)}%` },
+            { key: 'wpm', type: 'range', label: 'Kalibracja (słów/min)', min: 100, max: 250, step: 1, default: 150, format: v => `${v}` }
+        ]},
+        { title: 'Synchronizacja', items: [
+            { type: 'info', id: 'voice-times' },
+            { type: 'action', id: 'sync-speed', label: '⚡ Dopasuj szybkość partii do tekstu' }
+        ]}
+    ]},
+    { id: 'video', title: 'Wideo', groups: [
+        { title: 'Nagrywanie', items: [
+            { type: 'action', id: 'start-recording', label: '🔴 Nagraj wideo (Shorts)', variant: 'danger' },
+            { key: 'recDelay', type: 'select', label: 'Opóźnienie startu', default: 5, number: true, options: opts([[3, '3 s'], [5, '5 s'], [10, '10 s']]) },
+            { key: 'recQuality', type: 'select', label: 'Jakość', default: 'standard', options: opts([['standard', 'Standard (5 Mb/s)'], ['high', 'Wysoka (8 Mb/s)'], ['veryhigh', 'Bardzo wysoka (16 Mb/s)'], ['ultra', 'Ultra (25 Mb/s)']]) },
+            { key: 'recAutoRestart', type: 'toggle', label: 'Cofnij partię na początek przed nagraniem', default: true },
+            { key: 'recIndicator', type: 'toggle', label: 'Czerwona kropka nagrywania', default: false },
+            { key: 'recPreventEcho', type: 'toggle', label: 'Tylko mikrofon, bez dźwięku karty (unika echa)', default: false }
+        ]}
+    ]},
+    { id: 'cinematic', title: 'Intro/Outro', groups: [
+        { title: 'Intro', items: [
+            { key: 'introEnabled', type: 'toggle', label: 'Włącz intro', default: false },
+            { key: 'introMode', type: 'select', label: 'Tryb', default: 'portraits', options: opts([['portraits', 'Dwa portrety'], ['single', 'Jeden plakat']]) },
+            { key: 'introText', type: 'text', label: 'Napis', placeholder: 'np. Pojedynek mistrzów', default: '' },
+            { type: 'action', id: 'pick-white', label: 'Portret białych', showIf: s => s.introMode === 'portraits' },
+            { type: 'action', id: 'pick-black', label: 'Portret czarnych', showIf: s => s.introMode === 'portraits' },
+            { type: 'action', id: 'pick-single', label: 'Plakat', showIf: s => s.introMode === 'single' },
+            { type: 'action', id: 'preview-intro', label: '👁 Podgląd intro' }
+        ]},
+        { title: 'Outro', items: [
+            { key: 'outroEnabled', type: 'toggle', label: 'Włącz outro', default: false },
+            { key: 'outroText', type: 'text', label: 'Napis', placeholder: 'np. Zostaw like i subskrybuj!', default: '' },
+            { type: 'action', id: 'pick-outro', label: 'Obraz outro' },
+            { type: 'action', id: 'preview-outro', label: '👁 Podgląd outro' }
+        ]}
+    ]},
+    { id: 'app', title: 'Aplikacja', groups: [
+        { title: 'Instalacja', items: [
+            { type: 'info', id: 'install-info' },
+            { type: 'action', id: 'install-app', label: '⬇ Zainstaluj aplikację' }
+        ]},
+        { title: 'Dane', items: [
+            { type: 'action', id: 'reset-settings', label: 'Przywróć ustawienia domyślne', variant: 'danger' }
+        ]}
+    ]}
+];
+
+// Płaska lista pozycji z kluczem + wartości domyślne
+const keyed = SCHEMA.flatMap(t => t.groups.flatMap(g => g.items)).filter(i => i.key);
+export const DEFAULTS = Object.fromEntries(keyed.map(i => [i.key, i.default]));
+const META = Object.fromEntries(keyed.map(i => [i.key, i]));
+
+let values = { ...DEFAULTS };
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE.settings) || '{}');
+    for (const k of Object.keys(DEFAULTS)) if (k in saved && typeof saved[k] === typeof DEFAULTS[k]) values[k] = saved[k];
+} catch { /* uszkodzony zapis: zostają domyślne */ }
+
+const listeners = new Map();   // key -> Set<fn>
+const anyListeners = new Set();
+
+function persist() {
+    try { localStorage.setItem(STORAGE.settings, JSON.stringify(values)); } catch { /* brak miejsca / tryb prywatny */ }
+}
+
+export const settings = {
+    get: (key) => values[key],
+    all: () => ({ ...values }),
+    meta: (key) => META[key],
+
+    set(key, value) {
+        if (!(key in DEFAULTS)) return;
+        if (META[key]?.number) value = Number(value);
+        if (values[key] === value) return;
+        values[key] = value;
+        persist();
+        listeners.get(key)?.forEach(fn => fn(value, key));
+        anyListeners.forEach(fn => fn(key, value));
+    },
+
+    // Subskrypcja zmiany jednego lub wielu kluczy; run=true wywołuje od razu z bieżącą wartością
+    on(keys, fn, { run = false } = {}) {
+        for (const k of [].concat(keys)) {
+            if (!listeners.has(k)) listeners.set(k, new Set());
+            listeners.get(k).add(fn);
+            if (run) fn(values[k], k);
+        }
+    },
+    onAny(fn) { anyListeners.add(fn); },
+
+    reset() {
+        const old = values;
+        values = { ...DEFAULTS };
+        persist();
+        for (const k of Object.keys(DEFAULTS)) if (old[k] !== values[k]) {
+            listeners.get(k)?.forEach(fn => fn(values[k], k));
+            anyListeners.forEach(fn => fn(k, values[k]));
+        }
+    }
+};
