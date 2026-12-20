@@ -70,7 +70,7 @@ const EN = {
     'Portret białych': 'White portrait', 'Portret czarnych': 'Black portrait', 'Plakat': 'Poster', '👁 Podgląd intro': '👁 Preview intro',
     'Włącz outro': 'Enable outro', 'np. Zostaw like i subskrybuj!': 'e.g. Like and subscribe!', 'Obraz outro': 'Outro image', '👁 Podgląd outro': '👁 Preview outro',
     'Aplikacja': 'App', 'Instalacja': 'Installation', '⬇ Zainstaluj aplikację': '⬇ Install app', 'Dane': 'Data', 'Przywróć ustawienia domyślne': 'Reset to defaults',
-    'Język': 'Language', 'Wersja': 'Version', 'Wersja {v}': 'Version {v}'
+    'Język': 'Language', 'Runda {r}': 'Round {r}', 'Wersja': 'Version', 'Wersja {v}': 'Version {v}'
 };
 
 export function t(s, vars) {

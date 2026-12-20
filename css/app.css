@@ -219,7 +219,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .rec-dot { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 12px; width: 14px; height: 14px; border-radius: 50%; background: #f33; z-index: 3100; display: none; animation: blink 1s infinite; }
 .rec-dot.show { display: block; }
 @keyframes blink { 50% { opacity: .2; } }
-body.is-recording .chrome, body.is-recording .meta { visibility: hidden; }
+body.is-recording .chrome { display: none; }
 
 /* intro / outro */
 .cinema { position: fixed; inset: 0; z-index: 2000; pointer-events: none; overflow: hidden; }
@@ -246,3 +246,22 @@ body.is-recording .chrome, body.is-recording .meta { visibility: hidden; }
 .sq.last::after { box-shadow: inset 0 0 0 3px rgba(61, 220, 151, .9); }
 .tabs { flex: none; }
 .sheet.tall { height: 88dvh; }
+
+/* metadane partii: data · wydarzenie · miejsce / runda · wynik / debiut */
+.meta-line > span:last-child:not(:first-child) { text-align: right; }
+.meta-event { color: var(--text); font-weight: 700; text-align: center; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta-sub { justify-content: center; gap: 14px; }
+#meta-result { color: var(--accent-text); font-weight: 800; }
+.meta-line:empty, .meta-sub:empty { display: none; }
+
+/* nagrywanie: bez paska i sterowania, plansza większa, metadane wyżej i większe */
+body.is-recording .stage { padding-top: calc(14px + env(safe-area-inset-top)); gap: 8px; }
+body.is-recording .meta { font-size: 14px; gap: 3px; margin-bottom: 4px; }
+body.is-recording .meta-event { font-size: 15px; }
+body.is-recording .meta-opening { font-size: 15px; justify-content: center; }
+body.is-recording .board-wrap { width: min(100%, calc(100dvh - 260px)); }
+body.is-recording .player { min-height: 44px; font-size: 16px; }
+body.is-recording .moves { flex: 1; font-size: 16px; }
+.meta-line { flex-wrap: wrap; justify-content: center; gap: 1px 12px; }
+.meta-event { order: -1; flex-basis: 100%; }
+.meta-line > span:last-child:not(:first-child) { text-align: center; }

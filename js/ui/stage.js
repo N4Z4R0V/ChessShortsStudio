@@ -26,7 +26,7 @@ export function initStage(refs) {
         progress: $q('#progress-fill'), moves: $q('#moves'),
         play: $q('#btn-play'), first: $q('#btn-first'), prev: $q('#btn-prev'), next: $q('#btn-next'), last: $q('#btn-last'),
         evalFill: $q('#eval-fill'), evalLabel: $q('#eval-label'), evalBar: $q('#eval'),
-        eco: $q('#meta-eco'), opening: $q('#meta-opening'), event: $q('#meta-event'), date: $q('#meta-date')
+        eco: $q('#meta-eco'), opening: $q('#meta-opening'), event: $q('#meta-event'), date: $q('#meta-date'), site: $q('#meta-site'), round: $q('#meta-round'), result: $q('#meta-result')
     };
 
     // ------------------------------------------------------------ wygląd z ustawień
@@ -256,8 +256,11 @@ export function initStage(refs) {
         else if (session.mode === 'friend') event = t('Gra z kolegą');
         else if (session.mode === 'analyze' && !timeline.length && !event) event = t('Analiza partii');
         els.event.textContent = event;
-        const result = clean(h.Result) && h.Result !== '*' && timeline.atEnd && timeline.length ? h.Result : '';
-        els.date.textContent = [date, result].filter(Boolean).join(' · ');
+        const finished = timeline.atEnd && timeline.length;
+        els.date.textContent = date;
+        els.site.textContent = clean(h.Site);
+        els.round.textContent = clean(h.Round) ? t("Runda {r}", { r: h.Round }) : "";
+        els.result.textContent = clean(h.Result) && h.Result !== "*" && finished ? h.Result : "";
     }
 
     var openingToken = 0;

@@ -24,7 +24,8 @@ export function buildShell(root) {
         iconBtn('btn-settings', 'settings', 'Ustawienia'));
 
     const meta = el('section', { class: 'meta' },
-        el('div', { class: 'meta-line' }, el('span', { id: 'meta-event' }), el('span', { id: 'meta-date' })),
+        el('div', { class: 'meta-line' }, el('span', { id: 'meta-date' }), el('span', { id: 'meta-event', class: 'meta-event' }), el('span', { id: 'meta-site' })),
+        el('div', { class: 'meta-line meta-sub' }, el('span', { id: 'meta-round' }), el('span', { id: 'meta-result' })),
         el('div', { class: 'meta-opening' }, el('span', { id: 'meta-eco' }), el('span', { id: 'meta-opening' })));
 
     const board = el('div', { class: 'board', id: 'board', role: 'application', 'aria-label': 'Szachownica' });
