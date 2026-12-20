@@ -5,7 +5,8 @@ import { sleep } from '../core/util.js';
 import { toast } from '../core/toast.js';
 import { player } from '../app/player.js';
 import { closeSheet } from '../ui/sheet.js';
-import { playSwoosh, playImpact, playIntroChord } from './audio.js';
+import { playSwoosh, playImpact, playIntroChord } from "./audio.js";
+import { stopVoice } from "./voice.js";
 
 const images = { white: null, black: null, single: null, outro: null };
 let endPromise = Promise.resolve();
@@ -58,7 +59,14 @@ export function initCinematic() {
     player.hooks.beforeStart = () => (settings.get('introEnabled') ? runIntro() : null);
     bus.on('player', ({ playing, reason }) => {
         endPromise = Promise.resolve();
-        if (!playing && reason === 'end' && settings.get('outroEnabled')) endPromise = runOutro({ keep: false });
+        if (!playing && reason === "end") {
+            // chwila na ostatni ruch (muzyka cichnie 2 s), potem lektor się urywa i wchodzi outro
+            endPromise = (async () => {
+                await sleep(2000);
+                stopVoice();
+                if (settings.get("outroEnabled")) await runOutro({ keep: false });
+            })();
+        }
     });
     bus.on('action:pick-white', () => pickImage('white'));
     bus.on('action:pick-black', () => pickImage('black'));
