@@ -1,5 +1,5 @@
-// Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
-const VERSION = 'v11';
+﻿// Service worker: powĹ‚oka aplikacji sieÄ‡-najpierw (zawsze Ĺ›wieĹĽy kod), zasoby statyczne cache-najpierw.
+const VERSION = 'v12';
 const CACHE = `css-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
@@ -16,7 +16,7 @@ const STATIC = /\/(assets\/(audio|pieces)|lib|icons)\//;
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(async (c) => {
     await c.addAll(SHELL);
-    // silnik jest duży: dodajemy go „po cichu”, brak nie blokuje instalacji
+    // silnik jest duĹĽy: dodajemy go â€žpo cichuâ€ť, brak nie blokuje instalacji
     await Promise.allSettled(['lib/stockfish/stockfish-18-lite-single.js', 'lib/stockfish/stockfish-18-lite-single.wasm'].map(u => c.add(u)));
   }).then(() => self.skipWaiting()));
 });

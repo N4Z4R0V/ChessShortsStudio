@@ -13,7 +13,24 @@ import { loadPiper, synthesizePiper } from './piper.js';
 const synth = window.speechSynthesis;
 const useEspeak = () => settings.get('voiceEngine') !== 'browser';   // silnik wbudowany: eSpeak lub Piper
 const isPiper = () => settings.get('voiceEngine') === 'piper';
-const builtinSynth = (text, rate) => isPiper() ? synthesizePiper(text, settings.get('voicePiper'), rate) : synthesize(text, settings.get('voiceEspeakLang'), rate);
+// synteza z pamięcią podręczną (kolejne odtworzenie tego samego zdania startuje bez opóźnienia)
+const synthCache = new Map();
+function builtinSynth(text, rate) {
+    const key = [settings.get('voiceEngine'), isPiper() ? settings.get('voicePiper') : settings.get('voiceEspeakLang'), rate, text].join('|');
+    let p = synthCache.get(key);
+    if (!p) {
+        p = isPiper() ? synthesizePiper(text, settings.get('voicePiper'), rate) : synthesize(text, settings.get('voiceEspeakLang'), rate);
+        p.catch(() => synthCache.delete(key));
+        if (synthCache.size > 40) synthCache.delete(synthCache.keys().next().value);
+        synthCache.set(key, p);
+    }
+    return p;
+}
+// po załadowaniu silnika od razu syntezujemy pierwsze zdanie, żeby lektor ruszył bez czekania
+function prewarm() {
+    const list = sentences(settings.get('voiceText'));
+    if (list.length) builtinSynth(list[0], settings.get('voiceRate')).catch(() => {});
+}
 const builtinLoad = () => isPiper() ? loadPiper(settings.get('voicePiper')) : loadEspeak();
 let espeakActive = false;   // czy bieżące czytanie idzie przez eSpeak (decyduje o pauzie/wznowieniu)
 const START_DELAY_MS = 1500;     // pauza po starcie (i po intro), żeby widz zobaczył planszę
@@ -49,10 +66,10 @@ export function stopVoice() {
 }
 
 // czytanie wbudowanym eSpeakiem: zdanie po zdaniu, następne syntezowane w trakcie odtwarzania poprzedniego
-async function speakWithEspeak(my, list) {
+async function speakWithEspeak(my, list, first) {
     const rate = settings.get('voiceRate');
     try {
-        let pending = builtinSynth(list[0], rate);
+        let pending = first;
         for (let i = 0; i < list.length; i++) {
             const buf = await pending;
             if (my !== token) return;
@@ -79,11 +96,13 @@ function startVoice() {
     espeakActive = eng;
     const list = sentences(text);
     const voice = voices().find(v => v.name === settings.get('voiceName'));
-    if (eng) builtinLoad().catch(() => {});   // ładowanie w czasie pauzy startowej
+    // ładowanie silnika i synteza pierwszego zdania trwają w czasie pauzy startowej
+    let first = null;
+    if (eng) { first = builtinLoad().then(() => builtinSynth(list[0], settings.get('voiceRate'))); first.catch(() => {}); }
 
     startTimer = setTimeout(() => {
         state = "speaking";
-        if (eng) { speakWithEspeak(my, list); return; }
+        if (eng) { speakWithEspeak(my, list, first); return; }
         let i = 0;
         const next = () => {
             if (my !== token) return;
@@ -151,7 +170,7 @@ export function initVoice() {
         else if (reason !== "end") stopVoice();
     });
     // wstępne ładowanie silnika, gdy jest wybrany (ok. 5 MB, tylko raz)
-    settings.on(['voiceEngine', 'voiceEnabled', 'voicePiper'], () => { if (useEspeak() && settings.get('voiceEnabled')) builtinLoad().catch(() => {}); }, { run: true });
+    settings.on(['voiceEngine', 'voiceEnabled', 'voicePiper'], () => { if (useEspeak() && settings.get('voiceEnabled')) builtinLoad().then(prewarm).catch(() => {}); }, { run: true });
     settings.on('subtitlesEnabled', (on) => { document.body.classList.toggle('subs-on', on); if (!on) showSubtitle(''); }, { run: true });
     window.addEventListener('pagehide', stopVoice);
 }
