@@ -43,6 +43,12 @@ export const SCHEMA = [
             { key: 'soundTheme', type: 'select', label: 'Zestaw', default: 'classic', options: opts([['classic', 'Klasyczny'], ['piano', 'Pianino'], ['asmr', 'ASMR (drewno)'], ['scifi', 'Sci-Fi'], ['bubbles', 'Bąbelki']]) },
             { key: 'soundVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.8, format: v => `${Math.round(v * 100)}%` }
         ]},
+        { title: 'Dźwięki gry (tylko zestaw klasyczny)', showIf: s => s.soundTheme === 'classic', items: [
+            { type: 'clip', key: 'sfxVolMove', fileId: 'sfx-move', label: 'Ruch', min: 0, max: 1, step: 0.01, default: 1, format: v => `${Math.round(v * 100)}%` },
+            { type: 'clip', key: 'sfxVolCapture', fileId: 'sfx-capture', label: 'Bicie', min: 0, max: 1, step: 0.01, default: 1, format: v => `${Math.round(v * 100)}%` },
+            { type: 'clip', key: 'sfxVolCheck', fileId: 'sfx-check', label: 'Szach', min: 0, max: 1, step: 0.01, default: 1, format: v => `${Math.round(v * 100)}%` },
+            { type: 'clip', key: 'sfxVolMate', fileId: 'sfx-mate', label: 'Mat', min: 0, max: 1, step: 0.01, default: 1, format: v => `${Math.round(v * 100)}%` }
+        ]},
         { title: 'Atmosfera', items: [
             { key: 'ambientTheme', type: 'select', label: 'Tło', default: 'none', options: opts([['none', 'Brak'], ['drone', 'Drone (kosmos)'], ['rain', 'Deszcz'], ['wind', 'Wiatr'], ['vinyl', 'Winyl (lo-fi)']]) },
             { key: 'ambientVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` }
@@ -69,6 +75,11 @@ export const SCHEMA = [
             { key: 'voiceRate', type: 'range', label: 'Tempo mowy', min: 0.5, max: 2, step: 0.1, default: 1, format: v => `${(+v).toFixed(1)}×` },
             { key: 'voiceVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.05, default: 1, format: v => `${Math.round(v * 100)}%` },
             { key: 'wpm', type: 'range', label: 'Kalibracja (słów/min)', min: 100, max: 250, step: 1, default: 150, format: v => `${v}` }
+        ]},
+        { title: 'Wstawka audio (np. nagrany głos)', items: [
+            { key: 'voiceClipEnabled', type: 'toggle', label: 'Odtwarzaj wstawkę audio', default: false },
+            { type: 'clip', key: 'voiceClipVolume', fileId: 'voice-clip', label: 'Plik wstawki', min: 0, max: 1, step: 0.01, default: 1, format: v => `${Math.round(v * 100)}%` },
+            { key: 'voiceClipMode', type: 'select', label: 'Kiedy', default: 'with', options: [{ value: 'with', label: 'Razem z lektorem' }, { value: 'before', label: 'Przed lektorem (lektor po niej)' }] }
         ]},
         { title: 'Synchronizacja', items: [
             { type: 'info', id: 'voice-times' },

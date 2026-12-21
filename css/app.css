@@ -269,3 +269,10 @@ body.is-recording .moves { flex: 1; font-size: 16px; }
 .meta-event { order: -1; flex-basis: 100%; }
 .meta-line > span:last-child:not(:first-child) { text-align: center; }
 .meta-opening { justify-content: center; }
+
+/* karty własnych plików audio w ustawieniach */
+.clip-card { background: var(--surface-2); border-radius: 14px; padding: 12px 14px; gap: 8px; }
+.clip-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.clip-status { color: var(--accent-text); font-weight: 600; font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clip-btns { display: flex; gap: 6px; flex: none; }
+.btn.small { flex: none; min-height: 34px; padding: 6px 14px; border-radius: 999px; font-size: 13px; }

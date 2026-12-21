@@ -9,6 +9,31 @@ import { BASE_DELAY_MS } from '../app/player.js';
 import { dynamicOptions, infoProviders } from '../ui/settings-sheet.js';
 import { loadEspeak, synthesize, playBuffer, pauseSpeech, resumeSpeech, stopSpeech } from './espeak.js';
 import { loadPiper, synthesizePiper } from './piper.js';
+import { clipUrl } from './clips.js';
+import { tapElement } from './mixbus.js';
+
+// wstawka audio (np. nagrany głos użytkownika), odtwarzana obok lektora lub przed nim
+let clipEl = null, clipPaused = false;
+function playClip() {
+    const url = clipUrl('voice-clip');
+    if (!url) return Promise.resolve();
+    return new Promise((resolve) => {
+        const a = new Audio(url);
+        a.volume = settings.get('voiceClipVolume');
+        a._done = resolve;
+        a.onended = () => { if (clipEl === a) clipEl = null; resolve(); };
+        a.onerror = () => { if (clipEl === a) clipEl = null; resolve(); };
+        clipEl = a;
+        tapElement(a);
+        a.play().catch(() => { clipEl = null; resolve(); });
+    });
+}
+function stopClip() {
+    const a = clipEl; clipEl = null; clipPaused = false;
+    if (a) { a.onended = null; a.pause(); a._done?.(); }
+}
+function pauseClip() { if (clipEl && !clipEl.paused) { clipEl.pause(); clipPaused = true; } }
+function resumeClip() { if (clipEl && clipPaused) { clipPaused = false; clipEl.play().catch(() => {}); } }
 
 const synth = window.speechSynthesis;
 const useEspeak = () => settings.get('voiceEngine') !== 'browser';   // silnik wbudowany: eSpeak lub Piper
@@ -62,6 +87,7 @@ export function stopVoice() {
     synth?.cancel();
     synth?.resume();
     stopSpeech();
+    stopClip();
     showSubtitle("");
 }
 
@@ -90,18 +116,25 @@ function startVoice() {
     stopVoice();
     const text = settings.get('voiceText');
     const eng = useEspeak();
-    if ((!eng && !synth) || !settings.get('voiceEnabled') || !text.trim()) return;
+    const narrator = settings.get('voiceEnabled') && text.trim() && (eng || synth);
+    const hasClip = settings.get('voiceClipEnabled') && !!clipUrl('voice-clip');
+    if (!narrator && !hasClip) return;
     const my = token;
     state = "waiting";
     espeakActive = eng;
-    const list = sentences(text);
+    const list = narrator ? sentences(text) : [];
     const voice = voices().find(v => v.name === settings.get('voiceName'));
     // ładowanie silnika i synteza pierwszego zdania trwają w czasie pauzy startowej
     let first = null;
-    if (eng) { first = builtinLoad().then(() => builtinSynth(list[0], settings.get('voiceRate'))); first.catch(() => {}); }
+    if (narrator && eng) { first = builtinLoad().then(() => builtinSynth(list[0], settings.get('voiceRate'))); first.catch(() => {}); }
 
-    startTimer = setTimeout(() => {
+    startTimer = setTimeout(async () => {
         state = "speaking";
+        if (hasClip) {
+            const clipDone = playClip();
+            if (!narrator) { await clipDone; if (my === token) state = "done"; return; }
+            if (settings.get('voiceClipMode') === 'before') { await clipDone; if (my !== token) return; }
+        }
         if (eng) { speakWithEspeak(my, list, first); return; }
         let i = 0;
         const next = () => {
@@ -121,6 +154,7 @@ function startVoice() {
 }
 
 function pauseVoice() {
+    pauseClip();
     if (state === "waiting") { clearTimeout(startTimer); token++; state = "idle"; }
     else if (state === "speaking") {
         if (espeakActive) { pauseSpeech(); paused = true; }
@@ -128,6 +162,7 @@ function pauseVoice() {
     }
 }
 function resumeVoice() {
+    resumeClip();
     if (paused) { espeakActive ? resumeSpeech() : synth.resume(); paused = false; }
     else if (state === "idle") startVoice();
 }

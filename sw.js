@@ -1,5 +1,5 @@
-﻿// Service worker: powĹ‚oka aplikacji sieÄ‡-najpierw (zawsze Ĺ›wieĹĽy kod), zasoby statyczne cache-najpierw.
-const VERSION = 'v12';
+// Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
+const VERSION = 'v13';
 const CACHE = `css-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
@@ -7,7 +7,7 @@ const SHELL = [
   'js/chess/timeline.js', 'js/chess/engine.js', 'js/chess/opening.js',
   'js/app/session.js', 'js/app/player.js',
   'js/ui/icons.js', 'js/ui/shell.js', 'js/ui/board.js', 'js/ui/stage.js', 'js/ui/sheet.js', 'js/ui/settings-sheet.js', 'js/ui/game-sheet.js', 'js/ui/editor.js',
-  'js/media/index.js',
+  'js/media/index.js', 'js/media/audio.js', 'js/media/voice.js', 'js/media/cinematic.js', 'js/media/recorder.js', 'js/media/clips.js', 'js/core/blobstore.js', 'js/media/mixbus.js', 'js/media/espeak.js', 'js/media/piper.js',
   'lib/chess.min.js', 'lib/Tone.js', 'assets/openings.tsv',
   'icons/icon-192.png', 'icons/icon-512.png'
 ];
@@ -16,7 +16,7 @@ const STATIC = /\/(assets\/(audio|pieces)|lib|icons)\//;
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(async (c) => {
     await c.addAll(SHELL);
-    // silnik jest duĹĽy: dodajemy go â€žpo cichuâ€ť, brak nie blokuje instalacji
+    // silnik jest duży: dodajemy go „po cichu”, brak nie blokuje instalacji
     await Promise.allSettled(['lib/stockfish/stockfish-18-lite-single.js', 'lib/stockfish/stockfish-18-lite-single.wasm'].map(u => c.add(u)));
   }).then(() => self.skipWaiting()));
 });

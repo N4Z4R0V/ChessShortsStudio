@@ -19,8 +19,8 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 - **Z kolegą** i **z komputerem** (Stockfish 18 WASM, 4 poziomy, wybór koloru), cofanie ruchów, okno promocji.
 - **Edytor pozycji** z FEN i grą od ustawionej pozycji.
 - **Pasek oceny** silnika, zbite bierki, przewaga materialna, podświetlenia, strzałka, SZACH/MAT.
-- **Dźwięk**: klasyczny, pianino, ASMR, sci-fi, bąbelki; atmosfera (drone, deszcz, wiatr, winyl); muzyka w tle (biblioteka lub własny plik) z płynnym wejściem i wyjściem.
-- **Lektor** z napisami i kalibracją szybkości partii do długości tekstu. Trzy silniki:
+- **Dźwięk**: klasyczny (osobna głośność i własny plik dla ruchu, bicia, szacha i mata), pianino, ASMR, sci-fi, bąbelki; atmosfera (drone, deszcz, wiatr, winyl); muzyka w tle (biblioteka lub własny plik) z płynnym wejściem i wyjściem.
+- **Lektor** z napisami i kalibracją szybkości partii do długości tekstu, plus **wstawka audio** (własny plik, np. nagrany głos: razem z lektorem lub przed nim). Trzy silniki:
   - **Piper**: neuralny, naturalny głos (polski i angielski), działa offline po jednorazowym pobraniu modelu (ok. 60 MB), wchodzi do nagrania,
   - **eSpeak**: mały, robotyczny, wchodzi do nagrania,
   - **głosy systemu**: najnaturalniejsze, ale przeglądarka nie nagrywa ich z karty.

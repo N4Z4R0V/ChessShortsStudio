@@ -27,8 +27,11 @@ export function openSettings(tabId = lastTab) {
             const rows = group.items.map(item => ({ item, node: buildItem(item) })).filter(r => r.node);
             rows.forEach(r => g.append(r.node));
             holder.append(g);
-            // warunkowa widoczność wierszy (showIf)
-            const refresh = () => rows.forEach(({ item, node }) => { if (item.showIf) node.hidden = !item.showIf(settings.all()); });
+            // warunkowa widoczność wierszy i całych grup (showIf)
+            const refresh = () => {
+                rows.forEach(({ item, node }) => { if (item.showIf) node.hidden = !item.showIf(settings.all()); });
+                if (group.showIf) g.hidden = !group.showIf(settings.all());
+            };
             refresh();
             settings.onAny(refresh);
         }
@@ -48,6 +51,23 @@ function buildItem(item) {
         upd(); n.dataset.info = item.id;
         bus.on('info:refresh', upd);
         return n;
+    }
+    if (item.type === 'clip') {
+        // karta: nazwa + suwak głośności + stan pliku + przyciski „Plik” i „✕” (przywróć domyślny)
+        const key = item.key, val = el('span', { class: 'val' });
+        const input = el('input', { type: 'range', min: item.min, max: item.max, step: item.step });
+        input.value = settings.get(key);
+        const show = () => { val.textContent = item.format(input.value); };
+        input.addEventListener('input', () => { show(); settings.set(key, +input.value); });
+        show();
+        const status = el('span', { class: 'clip-status' });
+        const upd = () => { status.textContent = t(infoProviders['file-' + item.fileId]?.() ?? ''); };
+        upd(); bus.on('info:refresh', upd);
+        return el('div', { class: 'set-row clip-card' },
+            el('span', {}, item.label, val), input,
+            el('div', { class: 'clip-foot' }, status, el('div', { class: 'clip-btns' },
+                el('button', { class: 'btn small', onclick: () => bus.emit('action:pick-' + item.fileId) }, 'Plik'),
+                el('button', { class: 'btn small', 'aria-label': 'Przywróć domyślny', title: 'Przywróć domyślny', onclick: () => bus.emit('action:clear-' + item.fileId) }, '✕'))));
     }
     if (item.type === 'action') {
         return el('button', { class: 'btn block ' + (item.variant || ''), onclick: () => bus.emit('action:' + item.id) }, item.label);

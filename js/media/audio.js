@@ -5,6 +5,9 @@ import { MUSIC_LIBRARY } from '../core/config.js';
 import { toast } from '../core/toast.js';
 import { timeline } from '../app/session.js';
 import { tapElement } from './mixbus.js';
+import { clipUrl } from './clips.js';
+
+const SFX_VOL = { move: 'sfxVolMove', capture: 'sfxVolCapture', check: 'sfxVolCheck', mate: 'sfxVolMate' };
 
 const Tone = window.Tone;
 const NOTES = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'];
@@ -53,11 +56,11 @@ function applyVolumes() {
 
 const classicCache = {};
 function classic(kind) {
-    const url = CLASSIC[kind];
+    const url = clipUrl('sfx-' + kind) || CLASSIC[kind];   // własny plik użytkownika albo domyślny
     let base = classicCache[url];
     if (!base) { base = classicCache[url] = new Audio(url); base.preload = 'auto'; }
     const a = base.cloneNode();
-    a.volume = settings.get('soundVolume');
+    a.volume = Math.min(1, settings.get('soundVolume') * settings.get(SFX_VOL[kind]));
     tapElement(a);
     a.play().catch(() => {});
 }
