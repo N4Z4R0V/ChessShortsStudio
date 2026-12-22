@@ -11,6 +11,7 @@ import { CLIP_IDS } from '../media/clips.js';
 import { openSheet } from '../ui/sheet.js';
 
 const HISTORY = 'css.history.v1', SOLVED = 'css.solved.v1', PUZZLES = 'css.puzzles.v1';
+const REVIEW = 'css.review.v1', DAILY = 'css.daily.v1';
 const MARKER = 'chess-shorts-studio';
 // te ustawienia zależą od urządzenia i nie są przenoszone
 const LOCAL_ONLY = ['boardSize', 'voiceName', 'recMicDevice'];
@@ -32,7 +33,7 @@ async function collect() {
     }
     return {
         app: MARKER, version: APP_VERSION, date: new Date().toISOString(),
-        history: read(HISTORY, []), solved: read(SOLVED, []), puzzles: read(PUZZLES, []),
+        history: read(HISTORY, []), solved: read(SOLVED, []), puzzles: read(PUZZLES, []), review: read(REVIEW, {}), daily: read(DAILY, {}),
         settings: read(STORAGE.settings, {}), clips
     };
 }
@@ -49,6 +50,9 @@ export async function restore(data, { withSettings = true } = {}) {
 
     const solved = new Set([...read(SOLVED, []), ...(Array.isArray(data.solved) ? data.solved : [])]);
     localStorage.setItem(SOLVED, JSON.stringify([...solved]));
+    // powtórki: nowsze dane na tym urządzeniu mają pierwszeństwo; seria: z późniejszego dnia
+    localStorage.setItem(REVIEW, JSON.stringify({ ...(data.review || {}), ...read(REVIEW, {}) }));
+    if ((data.daily?.last || '') > (read(DAILY, {}).last || '')) localStorage.setItem(DAILY, JSON.stringify(data.daily));
 
     const own = read(PUZZLES, []), keys = new Set(own.map(p => JSON.stringify(p)));
     const puzzles = (Array.isArray(data.puzzles) ? data.puzzles : []).filter(p => p && !keys.has(JSON.stringify(p)));

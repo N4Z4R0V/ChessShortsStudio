@@ -5,6 +5,7 @@ import { settings } from '../core/settings.js';
 import { Timeline } from '../chess/timeline.js';
 import { hasMate, forcedAfter, mateKeys, mateLine } from '../chess/mate.js';
 import { timeline, session, enterTraining, leaveTraining, playScripted, revertMove, loadPGN } from './session.js';
+import { failed, solvedClean, dailySolved } from './progress.js';
 
 const SOLVED_KEY = 'css.solved.v1';
 const DELAY = 650;
@@ -97,20 +98,21 @@ export function startGame(pgn, side, title = '') {
     return true;
 }
 
-export function startPuzzle(list, index) {
+// opts: daily (zadanie dnia), review (powtórka błędów)
+export function startPuzzle(list, index, opts = {}) {
     const p = list[index];
     if (!p) return false;
     const side = p.fen.split(/\s+/)[1] === 'b' ? 'b' : 'w';
-    begin({ kind: 'puzzle', side, line: [...p.line], puzzle: p, list, index, startFen: p.fen, headers: {}, title: p.title });
+    begin({ kind: 'puzzle', side, line: [...p.line], puzzle: p, list, index, daily: !!opts.daily, review: !!opts.review, startFen: p.fen, headers: {}, title: p.title });
     return true;
 }
 
 export const restart = () => {
     if (!run) return;
     if (run.kind === 'game') startGame(run.pgn, run.side, run.title);
-    else startPuzzle(run.list, run.index);
+    else startPuzzle(run.list, run.index, run);
 };
-export const nextPuzzle = () => run?.kind === 'puzzle' && startPuzzle(run.list, (run.index + 1) % run.list.length);
+export const nextPuzzle = () => run?.kind === 'puzzle' && startPuzzle(run.list, (run.index + 1) % run.list.length, { review: run.review });
 
 // wyjście: powtarzana partia ląduje w analizie, po zadaniu wraca to, co było otwarte wcześniej
 export function exitTraining() {
@@ -126,9 +128,16 @@ function say(state, extra = {}) { bus.emit('train', { state, ...extra }); }
 
 function finish() {
     run.done = true; run.busy = false;
-    if (run.kind === 'puzzle') markSolved(puzzleId(run.puzzle));
+    if (run.kind === 'puzzle') {
+        markSolved(puzzleId(run.puzzle));
+        if (!run.mistakes && !run.hints) solvedClean(puzzleId(run.puzzle));
+        if (run.daily && !run.shown) dailySolved();
+    }
     say('done');
 }
+
+// błąd albo podpowiedź: zadanie do powtórki
+const stumble = () => { if (run.kind === 'puzzle') failed(puzzleId(run.puzzle), run.puzzle); };
 
 // ruch przeciwnika (jeśli teraz jego kolej)
 function reply(delay = DELAY) {
@@ -169,6 +178,7 @@ function attempt({ from, to, promotion }) {
         else { say('good', { san: ply.san }); reply(); }
     } else {
         run.mistakes++;
+        stumble();
         run.busy = true;
         say('bad', { san: ply.san, square: ply.to });
         later(() => { revertMove(); run.busy = false; }, 750);
@@ -184,7 +194,7 @@ export function hint() {
     if (!run || run.busy || run.done) return;
     const move = run.line[run.at];
     run.hintStep = run.hintAt === run.at ? 2 : 1;
-    if (run.hintAt !== run.at) run.hints++;
+    if (run.hintAt !== run.at) { run.hints++; stumble(); }
     run.hintAt = run.at;
     say('hint', { from: move.from, to: run.hintStep === 2 ? move.to : null });
 }
@@ -193,6 +203,8 @@ export function showMove() {
     if (!run || run.busy || run.done) return;
     const move = run.line[run.at];
     run.hints++;
+    run.shown = true;
+    stumble();
     playScripted(move);
     run.at++;
     if (run.at >= run.line.length) finish(); else { say('shown', { san: move.san }); reply(); }

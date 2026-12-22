@@ -35,7 +35,8 @@ export function initTrainView(board) {
         if (run.kind === 'game') return `${run.title || t('Partia')} · ${side}`;
         const p = run.puzzle;
         const goal = p.mate ? t('Mat w {n}', { n: p.mate }) : t('Znajdź najlepszy ruch');
-        return `${t('Zadanie {n}/{all}', { n: run.index + 1, all: run.list.length })} · ${goal} · ${side}${p.title ? ' · ' + p.title : ''}${p.variation ? ' · ' + t('wariant') : ''}`;
+        const label = run.daily ? t('Zadanie dnia') : t(run.review ? 'Powtórka {n}/{all}' : 'Zadanie {n}/{all}', { n: run.index + 1, all: run.list.length });
+        return `${label} · ${goal} · ${side}${p.title ? ' · ' + p.title : ''}${p.variation ? ' · ' + t('wariant') : ''}`;
     }
 
     bus.on('train', (e) => {
@@ -45,7 +46,8 @@ export function initTrainView(board) {
         if (!run) return;
         title.textContent = heading(run);
         hintBtn.disabled = showBtn.disabled = run.done;
-        nextBtn.hidden = videoBtn.hidden = run.kind !== 'puzzle';
+        videoBtn.hidden = run.kind !== 'puzzle';
+        nextBtn.hidden = videoBtn.hidden || run.list.length < 2 || (run.review && run.index === run.list.length - 1);
 
         if (e.state === 'turn') set(e.reply ? t('Przeciwnik zagrał {m}. Twój ruch.', { m: e.reply }) : t('Twój ruch'));
         else if (e.state === 'good') set(t('✓ Dobrze: {m}', { m: e.san }), 'good');

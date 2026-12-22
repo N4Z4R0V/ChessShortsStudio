@@ -6,6 +6,7 @@ import { toast } from '../core/toast.js';
 import { splitGames } from '../chess/timeline.js';
 import { timeline } from '../app/session.js';
 import { startGame, startPuzzle, parsePuzzles, solvedSet, puzzleId } from '../app/trainer.js';
+import { reviewState, dailyState, dailyIndex } from '../app/progress.js';
 import { openSheet, closeSheet, choiceRow } from './sheet.js';
 
 const OWN_KEY = 'css.puzzles.v1';
@@ -117,6 +118,24 @@ function puzzleGroup() {
         el('button', { class: 'btn block', onclick: () => downloadBlob(new Blob([JSON.stringify(EXAMPLE, null, 2)], { type: 'application/json' }), 'zadania-przyklad.json') }, '💾 Przykładowy plik .json'));
 }
 
+// ---------------------------------------------------------------- na dziś
+
+function todayGroup() {
+    const daily = dailyState(), review = reviewState();
+    const dailyBtn = el('button', { class: 'btn block primary', onclick: async () => {
+        try {
+            const all = parsePuzzles(await (await fetch('assets/puzzles.json')).json()).puzzles;
+            begin(startPuzzle([all[dailyIndex(all.length)]], 0, { daily: true }));
+        } catch { toast('Nie udało się wczytać zadań', { error: true }); }
+    } }, daily.done ? '✓ Zadanie dnia rozwiązane' : '📅 Zadanie dnia');
+    const again = el('button', { class: 'btn block', onclick: () => begin(startPuzzle(review.due, 0, { review: true })) }, t('🔁 Powtórz błędy ({n})', { n: review.due.length }));
+    again.disabled = !review.due.length;
+    const note = review.due.length ? '' : review.later ? t('Kolejne powtórki w następnych dniach: {n}', { n: review.later }) : t('Tu wrócą zadania, w których popełnisz błąd albo użyjesz podpowiedzi.');
+    return el('div', { class: 'group' }, el('h3', {}, 'Na dziś'),
+        el('div', { class: 'info' }, t('Seria dni: {n}', { n: daily.streak })),
+        dailyBtn, again, note ? el('div', { class: 'info' }, note) : '');
+}
+
 export function openTrainSheet() {
-    openSheet({ title: 'Trening', content: [puzzleGroup(), gameGroup()] });
+    openSheet({ title: 'Trening', content: [todayGroup(), puzzleGroup(), gameGroup()] });
 }
