@@ -65,6 +65,7 @@ export function initStage(refs) {
     settings.on('highlightColor', (v) => root.style.setProperty('--last-move', hexToRgba(v, 0.45)), { run: true });
     settings.on('arrowColor', (v) => root.style.setProperty('--arrow-color', v), { run: true });
     settings.on('boardSize', (v) => root.style.setProperty('--board-max', v + 'px'), { run: true });
+    settings.on('captionStyle', (v) => { document.body.dataset.cap = v; }, { run: true });
     settings.on('highlightColor', (v) => root.style.setProperty('--hl', v), { run: true });
     settings.on('highlightStyle', (v) => { refs.board.dataset.hl = v; }, { run: true });
     settings.on('moveAnim', (v) => { refs.board.dataset.anim = v; }, { run: true });

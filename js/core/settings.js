@@ -128,6 +128,7 @@ export const SCHEMA = [
     ]},
     { id: 'video', title: 'Wideo', groups: [
         { title: 'Nagrywanie', items: [
+            { key: 'captionStyle', type: 'select', label: 'Styl napisów', default: 'accent', options: opts([['accent', 'Kolor'], ['bold', 'Żółte'], ['box', 'W ramce'], ['neon', 'Neon']]) },
             { type: 'action', id: 'start-recording', label: '🔴 Nagraj wideo (Shorts)', variant: 'danger' },
             { key: 'recDelay', type: 'select', label: 'Opóźnienie startu', default: 5, number: true, options: opts([[3, '3 s'], [5, '5 s'], [10, '10 s']]) },
             { key: 'recQuality', type: 'select', label: 'Jakość', default: 'standard', options: opts([['standard', 'Standard (5 Mb/s)'], ['high', 'Wysoka (8 Mb/s)'], ['veryhigh', 'Bardzo wysoka (16 Mb/s)'], ['ultra', 'Ultra (25 Mb/s)']]) },

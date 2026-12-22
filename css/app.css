@@ -525,3 +525,12 @@ body.pz-game.gv-pause .eval { visibility: hidden; }
 .game-film .ic .ico, .ip-edit .ic .ico { width: 20px; height: 20px; }
 .train-btns .btn i .ic .ico { width: 18px; height: 18px; }
 .mark { margin-left: .4em; opacity: .7; font-size: .9em; }
+
+/* ------------------------------------------------------------ style napisów na filmie */
+[data-cap="bold"] :is(.pz-title, .subtitle span, .cin-text, #cin-msg) { color: #ffe14d; -webkit-text-stroke: .16em #000; paint-order: stroke fill; }
+[data-cap="box"] :is(.pz-title, .subtitle span, .cin-text, #cin-msg) { color: #10131a; background: var(--accent); padding: 0 .35em; border-radius: .2em; text-shadow: none; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+[data-cap="box"] .pz-title { display: inline; line-height: 1.45; }
+[data-cap="box"] .cin-text { left: 8%; right: 8%; }
+[data-cap="neon"] :is(.pz-title, .subtitle span, .cin-text, #cin-msg) { color: #fff; text-shadow: 0 0 6px var(--accent), 0 0 18px var(--accent); }
+.thumb { display: block; max-height: 48vh; max-width: 100%; margin: 0 auto; border-radius: 10px; }
+.publish-out { display: flex; flex-direction: column; gap: 8px; }

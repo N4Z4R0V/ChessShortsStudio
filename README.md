@@ -26,6 +26,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 - **Trening** (☰ → Trening i zadania): powtarzanie wybranej partii lub pliku PGN białymi albo czarnymi (zły ruch wraca), 51 zadań na mata w 1–3 i własne zadania z pliku .json.
 - **Film z zadania** (🎬 w panelu zadania): nagłówek, odliczanie i rozwiązanie — do nagrania w aplikacji albo nagrywarką ekranu w telefonie.
 - **Film z partii** (☰): nagłówek, ruchy z opisami i zagadka „znajdź ruch” przed kluczowym momentem.
+- **Do publikacji**: style napisów, miniatura 1080×1920 i gotowy opis z hashtagami.
 
 Format własnych zadań: `{"puzzles":[{"title":"…","fen":"…","solution":"Qf6+ Nxf6 Be7#","mate":2}]}`. Wystarczy `fen` i `solution` (SAN albo UCI); dla mata w 1–2 zamiast rozwiązania można podać samo `mate`.
 - **Słynne partie**: 58 wbudowanych klasyków (od Nieśmiertelnej partii po mecze Carlsena) z wyszukiwarką, działają offline. Każda ma opisy kluczowych ruchów po polsku i angielsku.

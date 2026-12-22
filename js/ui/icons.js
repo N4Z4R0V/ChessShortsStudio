@@ -37,7 +37,10 @@ export const ICONS = {
     bulb: svg('M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z'),
     swap: svg('M16 17.01V10h-2v7.01h-3L15 21l4-3.99zM9 3 5 6.99h3V14h2V6.99h3z'),
     white: svg('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14z'),
-    black: svg('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')
+    black: svg('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'),
+    image: svg('M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z'),
+    text: svg('M14 17H4v2h10zm6-8H4v2h16zM4 15h16v-2H4zM4 5v2h16V5z'),
+    copy: svg('M16 1H4a2 2 0 0 0-2 2v14h2V3h12zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11z')
 };
 
 // emoji na początku napisu oznacza ikonę z zestawu (napisy w tłumaczeniach zostają bez zmian)
@@ -45,7 +48,7 @@ const BY_MARK = {
     '🎯': 'target', '♟': 'target', '📜': 'list', '🔍': 'search', '🎬': 'movie', '📂': 'folder', '💾': 'save', '📤': 'share',
     '🎵': 'music', '⚡': 'bolt', '🔴': 'record', '⏺': 'record', '🎧': 'headset', '👁': 'eye', '⟳': 'restart', '↺': 'replay',
     '⬇': 'download', '🌐': 'globe', '🏆': 'trophy', '🎲': 'dice', '💬': 'info', '✏': 'edit', '🗑': 'trash', '✔': 'check', '✓': 'check',
-    '✕': 'close', '✗': 'close', '▶': 'play', '⏸': 'pause', '⏭': 'last', '⇅': 'swap', '💡': 'bulb', '♔': 'white', '♚': 'black'
+    '✕': 'close', '✗': 'close', '▶': 'play', '⏸': 'pause', '⏭': 'last', '⇅': 'swap', '💡': 'bulb', '♔': 'white', '♚': 'black', '🖼': 'image', '📝': 'text', '📋': 'copy'
 };
 const MARKED = new RegExp(`^(${Object.keys(BY_MARK).join('|')})\\uFE0F?\\s*`, 'u');
 
