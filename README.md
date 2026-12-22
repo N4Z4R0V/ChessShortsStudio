@@ -17,7 +17,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 
 - **Panel pod planszą** (przycisk 💬): ocena silnika w pionkach, najlepsza linia, siła ostatniego ruchu oraz komentarze i symbole (!, ?, !?) z PGN lub dopisane w aplikacji; zapisują się w eksporcie PGN.
 - **Wygląd i dźwięk**: 25 plansz (także słoje, marmur, granit), 26 zestawów figur ([licencje](assets/pieces/LICENSES.md)), 12 zestawów dźwięków ruchów, 12 atmosfer i 9 utworów generowanych w aplikacji.
-- **Słynne partie**: 58 wbudowanych klasyków (od Nieśmiertelnej partii po mecze Carlsena) z wyszukiwarką, działają offline. 10 z nich ma opisy kluczowych ruchów po polsku i angielsku.
+- **Słynne partie**: 58 wbudowanych klasyków (od Nieśmiertelnej partii po mecze Carlsena) z wyszukiwarką, działają offline. Każda ma opisy kluczowych ruchów po polsku i angielsku.
 - **Pobieranie partii z internetu**: ostatnie partie gracza z Lichess i Chess.com albo partia z linku Lichess, bez konta.
 - **Analiza partii**: wczytaj PGN (plik lub wklejony tekst), odtwarzaj z regulowaną szybkością, przeskakuj po liście ruchów, oceniaj ruchy (`!!`, `!`, `?` … przez przytrzymanie). Nazwa debiutu z bazy Lichess, offline. Nagłówek partii pokazuje turniej, datę, miejsce, rundę i wynik.
 - **Z kolegą** i **z komputerem** (Stockfish 18 WASM, 4 poziomy, wybór koloru), cofanie ruchów, okno promocji.

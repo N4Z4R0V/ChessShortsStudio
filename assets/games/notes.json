@@ -87,5 +87,357 @@
 "28w Qc3": ["?!", "Silnik wolał 28.Wa7, z dużo większą przewagą.", "The engine prefers 28.Ra7, keeping a much bigger advantage."],
 "36w Bf1": ["!!", "Cichy ruch gońcem przy królu czarnych na d1.", "A quiet bishop move with the black king already on d1."],
 "44w Qa7": ["", "Topałow się poddał. Jego król przeszedł z b8 aż do e1.", "Topalov resigned. His king had travelled from b8 all the way to e1."]
+},
+"paulsen": {
+"0": ["", "Nowy Jork 1857. Morphy czarnymi przeciw Louisowi Paulsenowi.", "New York 1857. Morphy has Black against Louis Paulsen."],
+"12b Qd3": ["!?", "Hetman wchodzi na d3 i krępuje rozwój białych.", "The queen settles on d3 and cramps White's development."],
+"17b Qxf3": ["!!", "Słynna ofiara hetmana: rozbija osłonę króla.", "The famous queen sacrifice that shatters the king's shelter."],
+"20w Rd1": ["??", "Przegrywa. Trzeba było grać 20.Hd3.", "A losing move. 20.Qd3 was needed."],
+"28b Be3": ["", "Białe się poddały.", "White resigned."]
+},
+"morphy-anderssen": {
+"0": ["", "Paryż 1858, mecz Morphy'ego z Anderssenem, uważanym za najlepszego w Europie.", "Paris 1858, Morphy's match against Anderssen, regarded as Europe's best."],
+"9w Nxg5": ["!?", "Ofiara skoczka, by dostać się do króla.", "A knight sacrifice to get at the king."],
+"10w Bxf7+": ["!", "Król czarnych traci roszadę i zostaje w centrum.", "The black king loses castling and stays in the centre."],
+"15w Bxb7": ["!", "Białe upraszczają z dużą przewagą.", "White simplifies while keeping a big advantage."],
+"19w Rf7+": ["", "Czarne się poddały.", "Black resigned."]
+},
+"anderssen-zukertort": {
+"0": ["", "Barmen 1869. Anderssen przeciw swojemu uczniowi Zukertortowi.", "Barmen 1869. Anderssen faces his pupil Zukertort."],
+"4w b4": ["!?", "Gambit Evansa, ulubiona broń epoki.", "The Evans Gambit, a favourite weapon of the era."],
+"28b Qd6": ["??", "Pozwala na wymuszonego mata. Trzeba było bronić się 28...Wf6.", "This allows a forced mate. 28...Rf6 was the only try."],
+"29w Qxh7+": ["!!", "Ofiara hetmana otwiera kombinację matową.", "The queen sacrifice starts the mating combination."],
+"31w Bh7+": ["!!", "Jeszcze jedna ofiara z szachem z odsłony.", "Another sacrifice, with a discovered check."],
+"33w Rh8+": ["", "Mat.", "Checkmate."]
+},
+"lasker-bauer": {
+"0": ["", "Amsterdam 1889. Pierwsza słynna ofiara dwóch gońców.", "Amsterdam 1889. The first famous double bishop sacrifice."],
+"15w Bxh7+": ["!!", "Pierwszy goniec rozbija osłonę króla.", "The first bishop breaks open the king's cover."],
+"17w Bxg7": ["!!", "Drugi goniec też idzie na ofiarę.", "The second bishop is given up as well."],
+"19w Rf3": ["!", "Wieża wchodzi do ataku trzecią linią.", "The rook joins the attack along the third rank."],
+"22w Qd7": ["!", "Podwójny atak odzyskuje materiał. Po to była kombinacja.", "A double attack wins material back: the point of the combination."],
+"38w Qxd3": ["", "Czarne się poddały.", "Black resigned."]
+},
+"lasker-capa": {
+"0": ["", "Petersburg 1914. Lasker musiał wygrać z młodym Capablanką, by myśleć o zwycięstwie w turnieju.", "St Petersburg 1914. Lasker needed to beat the young Capablanca to have a chance of winning the tournament."],
+"4w Bxc6": ["!?", "Wariant wymienny: spokojny wybór, gdy trzeba wygrać.", "The Exchange Variation: a quiet choice in a must-win game."],
+"12w f5": ["!", "Ruch osłabia e5, ale dusi figury czarnych.", "It concedes e5 but smothers Black's pieces."],
+"16w Ne6": ["!", "Skoczek na e6 rządzi całą partią.", "The knight on e6 dominates the whole game."],
+"35w e5": ["!", "Przełom otwiera drogę drugiemu skoczkowi.", "The breakthrough frees the other knight."],
+"42w Nc5": ["", "Czarne się poddały.", "Black resigned."]
+},
+"capa-marshall": {
+"0": ["", "Nowy Jork 1918. Marshall pierwszy raz pokazuje przygotowany gambit.", "New York 1918. Marshall unveils the gambit he had prepared."],
+"8b d5": ["!", "Atak Marshalla: czarne dają pion za inicjatywę.", "The Marshall Attack: a pawn for the initiative."],
+"15b Nxf2": ["!?", "Czarne idą na całość przeciw białemu królowi.", "Black goes all out against the white king."],
+"16w Re2": ["!", "Capablanca znajduje obronę przy desce.", "Capablanca finds the defence over the board."],
+"35b Re3": ["??", "Przeoczenie, po którym jest mat.", "A blunder that allows mate."],
+"36w Bxf7+": ["", "Czarne się poddały. Capablanca odparł cały atak.", "Black resigned: Capablanca had beaten off the whole attack."]
+},
+"bogo-alekhine": {
+"0": ["", "Hastings 1922. Jedna z najsłynniejszych kombinacji Alechina.", "Hastings 1922. One of Alekhine's most celebrated combinations."],
+"30b bxc3": ["!", "Czarne oddają wieże za wolnego pionka c3.", "Black gives up both rooks for the passed c-pawn."],
+"31b c2": ["!!", "Pionek nie do zatrzymania: zaraz będzie nowy hetman.", "The pawn cannot be stopped: a new queen is coming."],
+"33b c1=Q+": ["", "Czarne mają nowego hetmana i wygraną pozycję.", "Black has a new queen and a winning position."],
+"53b d5+": ["", "Białe się poddały.", "White resigned."]
+},
+"capa-tartakower": {
+"0": ["", "Nowy Jork 1924. Klasyczna lekcja: aktywny król w końcówce wieżowej.", "New York 1924. A classic lesson: the active king in a rook ending."],
+"30w Rh7": ["!", "Wieża na siódmej linii.", "The rook reaches the seventh rank."],
+"35w Kg3": ["!!", "Białe poświęcają piony, żeby król wszedł do ataku.", "White gives up pawns so that the king can march forward."],
+"39w Kf6": ["!", "Król i pionek g tworzą groźby matowe.", "King and g-pawn create mating threats."],
+"52w d6": ["", "Czarne się poddały.", "Black resigned."]
+},
+"reti-capa": {
+"0": ["", "Nowy Jork 1924. Capablanca przegrywa pierwszą partię od ośmiu lat.", "New York 1924. Capablanca's first defeat in eight years."],
+"3w b4": ["!?", "Nowoczesny styl: centrum atakowane ze skrzydeł.", "The hypermodern style: attacking the centre from the wings."],
+"23w Rxd6": ["!", "Białe zdobywają pionka i przejmują inicjatywę.", "White wins a pawn and takes over."],
+"30b Ne5": ["?", "Traci. Lepsze było bicie na e3.", "This loses ground. Capturing on e3 was better."],
+"31w R1d5": ["", "Czarne się poddały.", "Black resigned."]
+},
+"reti-alekhine": {
+"0": ["", "Baden-Baden 1925. Alechin uważał tę partię za jedną ze swoich najlepszych.", "Baden-Baden 1925. Alekhine counted this among his best games."],
+"26b Re3": ["!!", "Wieża wchodzi w środek obozu białych, początek długiej kombinacji.", "The rook plunges into White's camp: a long combination begins."],
+"31b Ne4": ["!", "Skoczki przejmują inicjatywę.", "The knights take over."],
+"36b Rxf3": ["!", "Kombinacja dalej trwa i przynosi materiał.", "The combination goes on and wins material."],
+"42b Bd5": ["", "Białe się poddały.", "White resigned."]
+},
+"alekhine-nimzo": {
+"0": ["", "San Remo 1930. Przykład całkowitego skrępowania przeciwnika.", "San Remo 1930. A model of a complete squeeze."],
+"14w Nd6": ["!", "Skoczek na d6 dzieli pozycję czarnych.", "The knight on d6 cuts Black's position in two."],
+"17w a6": ["!", "Białe zyskują przestrzeń na skrzydle hetmańskim.", "White gains space on the queenside."],
+"26w Qc1": ["!", "Trzy ciężkie figury na linii c, ustawienie zwane działem Alechina.", "Three heavy pieces on the c-file: the formation known as Alekhine's gun."],
+"32w g3": ["", "Czarne się poddały, nie mając już sensownego ruchu.", "Black resigned, having no useful move left."]
+},
+"euwe-alekhine": {
+"0": ["", "Holandia 1935, mecz o mistrzostwo świata, partia nr 26.", "Netherlands 1935, world championship match, game 26."],
+"21w Nxf5": ["!!", "Ofiara skoczka za trzy piony i silne centrum.", "A piece sacrifice for three pawns and a mighty centre."],
+"28w e6": ["!", "Piony prą naprzód i duszą czarne.", "The pawns roll forward and choke Black."],
+"40w e6": ["!", "Dwa wolne piony rozstrzygają.", "The two passed pawns decide."],
+"47w Ne4+": ["", "Czarne się poddały. Euwe zdobył później tytuł.", "Black resigned. Euwe went on to take the title."]
+},
+"botvinnik-capa": {
+"0": ["", "Turniej AVRO 1938. Botwinnik pokonuje byłego mistrza świata.", "AVRO tournament 1938. Botvinnik beats a former world champion."],
+"20w e5": ["!", "Białe stawiają na atak w centrum, nie bacząc na pionki.", "White attacks in the centre and ignores the lost pawns."],
+"30w Ba3": ["!!", "Słynne odciągnięcie hetmana od obrony.", "The famous deflection of the queen from the defence."],
+"31w Nh5+": ["!!", "Druga ofiara rozbija osłonę króla.", "A second sacrifice shatters the king's cover."],
+"34w e7": ["!", "Pionek jest nie do zatrzymania, o ile białe unikną wiecznego szacha.", "The pawn is unstoppable if White can escape perpetual check."],
+"41w Kh5": ["", "Szachy się skończyły. Czarne się poddały.", "The checks have run out. Black resigned."]
+},
+"tal-smyslov": {
+"0": ["", "Turniej pretendentów 1959. Tal atakuje byłego mistrza świata.", "Candidates tournament 1959. Tal attacks a former world champion."],
+"10w Nd6": ["!", "Skoczek wciska się w pozycję czarnych.", "The knight wedges itself into Black's position."],
+"15w Qg5": ["!?", "Zamiast odbić gońca, Tal gra na króla.", "Instead of recapturing the bishop, Tal goes for the king."],
+"18b Nf6": ["?", "Lepsze było 18...Gf6.", "18...Bf6 was better."],
+"19w Qxf7": ["!!", "Efektowne rozstrzygnięcie.", "A spectacular finish."],
+"26w Bd4": ["", "Czarne się poddały.", "Black resigned."]
+},
+"spassky-bronstein": {
+"0": ["", "Leningrad 1960, gambit królewski. Pozycję z tej partii pokazano w filmie „Pozdrowienia z Rosji”.", "Leningrad 1960, a King's Gambit. A position from it appears in the film From Russia with Love."],
+"2w f4": ["!?", "Gambit królewski: romantyczny debiut w nowoczesnym turnieju.", "The King's Gambit: a romantic opening in a modern event."],
+"15w Nd6": ["!?", "Białe lekceważą groźbę pionka e2 i idą na atak.", "White ignores the pawn on e2 and attacks."],
+"16w Nxf7": ["!!", "Słynna ofiara: białe pozwalają czarnym zrobić hetmana.", "The famous sacrifice, letting Black promote with check."],
+"23w Qe4+": ["", "Czarne się poddały.", "Black resigned."]
+},
+"botvinnik-tal": {
+"0": ["", "Moskwa 1960, mecz o mistrzostwo świata, partia nr 6.", "Moscow 1960, world championship match, game 6."],
+"21b Nf4": ["!?", "Słynna ofiara skoczka. Obiektywnie wątpliwa, przy desce bardzo groźna.", "The famous knight sacrifice: objectively doubtful, very dangerous over the board."],
+"25w Rxb2": ["?", "Botwinnik myli się w zamieszaniu. Silnik wolał bicie na f3.", "Botvinnik errs in the chaos. The engine prefers taking on f3."],
+"46b Kd4": ["", "Białe się poddały.", "White resigned."]
+},
+"tal-hecht": {
+"0": ["", "Olimpiada w Warnie 1962. Tal w swoim żywiole.", "Varna Olympiad 1962. Tal in his element."],
+"19w exf6": ["!?", "Tal oddaje hetmana za figury i atak.", "Tal gives up the queen for pieces and the attack."],
+"21w Bf5": ["!", "Gońce i piony trzymają czarnego króla w centrum.", "Bishops and pawns keep the black king in the centre."],
+"23w Nd6+": ["!", "Skoczek wkracza z szachem.", "The knight jumps in with check."],
+"49w Rg5": ["", "Czarne się poddały.", "Black resigned."]
+},
+"fischer-benko": {
+"0": ["", "Mistrzostwa USA 1963/64. Fischer wygrał je z kompletem punktów.", "US Championship 1963/64, which Fischer won with a perfect score."],
+"11w f5": ["!", "Białe zamykają drogę gońcom i szykują atak.", "White gains space and prepares an attack."],
+"17b Qe8": ["?", "Decydujący błąd. Trzeba było grać 17...c5.", "The decisive mistake. 17...c5 was needed."],
+"19w Rf6": ["!!", "Wieża na f6 blokuje pionka i grozi matem na h7.", "The rook on f6 blocks the pawn and threatens mate on h7."],
+"21w Ne2": ["", "Czarne się poddały.", "Black resigned."]
+},
+"rbyrne-fischer": {
+"0": ["", "Mistrzostwa USA 1963/64. Fischer atakuje z pozornie spokojnej pozycji.", "US Championship 1963/64. Fischer strikes from a seemingly quiet position."],
+"15b Nxf2": ["!!", "Ofiara skoczka rozbija pozycję króla.", "A knight sacrifice breaks up the king's position."],
+"18b Nxg2": ["!", "Druga figura uderza w króla.", "A second piece hits the king."],
+"19b d4": ["!", "Otwiera przekątną dla gońca.", "This opens the long diagonal for the bishop."],
+"21b Qd7": ["", "Białe się poddały, choć nie każdy widz od razu rozumiał dlaczego.", "White resigned, though not every spectator saw why at once."]
+},
+"tal-larsen10": {
+"0": ["", "Bled 1965, mecz pretendentów, decydująca partia nr 10.", "Bled 1965, candidates match, the deciding game 10."],
+"16w Nd5": ["!?", "Ofiara skoczka w stylu Tala: otwiera linie na króla.", "A typical Tal sacrifice that opens lines to the king."],
+"20w Bxf5": ["!", "Kolejne ofiary odsłaniają króla czarnych.", "More sacrifices expose the black king."],
+"34w Bc5": ["!", "Goniec odciąga hetmana od obrony.", "The bishop pulls the queen away from the defence."],
+"37w Qf7": ["", "Czarne się poddały. Tal wygrał mecz.", "Black resigned and Tal won the match."]
+},
+"spassky-petrosian19": {
+"0": ["", "Moskwa 1966, mecz o mistrzostwo świata, partia nr 19.", "Moscow 1966, world championship match, game 19."],
+"18w Be5": ["!", "Białe wymieniają najlepszego gońca czarnych.", "White trades off Black's best bishop."],
+"22w Qxf4": ["", "Po wymianie hetmanów zaczyna się długa gra pozycyjna.", "With queens off, a long positional struggle begins."],
+"42w Ne6": ["!", "Skoczek dostaje wymarzone pole.", "The knight finds a dream square."],
+"64w Rxh4": ["!", "Białe mają wolnego pionka h i przewagę materiału.", "White emerges with extra material and a passed h-pawn."],
+"68w h4": ["", "Czarne się poddały.", "Black resigned."]
+},
+"petrosian-spassky10": {
+"0": ["", "Moskwa 1966, mecz o mistrzostwo świata, partia nr 10.", "Moscow 1966, world championship match, game 10."],
+"20w gxf4": ["!", "Petrosjan otwiera pozycję i szykuje ofiary.", "Petrosian opens the position and prepares to sacrifice."],
+"24w Rxf4": ["!", "Ofiara jakości daje białym dwie przekątne.", "An exchange sacrifice hands White the diagonals."],
+"29w Bxf7+": ["!", "Goniec uderza na f7 i przygotowuje finał.", "The bishop strikes on f7 and sets up the finish."],
+"30w Qh8+": ["!", "Ofiara hetmana: po 30...Kxh8 skoczek na f7 odzyskuje go z wygraną. Czarne się poddały.", "A queen offer: after 30...Kxh8 the knight fork on f7 wins it back. Black resigned."]
+},
+"fischer-myag": {
+"0": ["", "Turniej międzystrefowy w Susie 1967. Pokazowy atak królewsko-indyjski.", "Sousse Interzonal 1967. A model King's Indian Attack."],
+"8w e5": ["!", "Pion na e5 wyznacza kierunek ataku: skrzydło królewskie.", "The pawn on e5 sets the direction of the attack: the kingside."],
+"23w Bf6": ["!!", "Goniec wbija się przy królu czarnych.", "The bishop drives in next to the black king."],
+"28w Rh4": ["!", "Wszystko celuje w h7.", "Everything is aimed at h7."],
+"31w Qxh7+": ["!", "Czarne się poddały: po biciu następuje mat.", "Black resigned: capturing leads to mate."]
+},
+"spassky-fischer70": {
+"0": ["", "Olimpiada w Siegen 1970. Spasski jako mistrz świata wygrywa z Fischerem.", "Siegen Olympiad 1970. World champion Spassky beats Fischer."],
+"16w g4": ["!", "Śmiałe zdobywanie przestrzeni przed własnym królem.", "A bold grab of space in front of his own king."],
+"28w Nf6+": ["!", "Skoczek wchodzi do obozu czarnych.", "The knight invades."],
+"34b Rd8": ["?", "Lepsze było 34...Hb6.", "34...Qb6 was better."],
+"39w Rf8+": ["", "Czarne się poddały.", "Black resigned."]
+},
+"larsen-spassky": {
+"0": ["", "Belgrad 1970, mecz ZSRR kontra reszta świata.", "Belgrade 1970, the USSR versus the Rest of the World match."],
+"1w b3": ["!?", "Larsen lubił niecodzienne debiuty.", "Larsen loved unusual openings."],
+"11b h5": ["!", "Czarne atakują bez zwłoki.", "Black attacks without delay."],
+"14b Rh1": ["!!", "Wieża na h1: znakomita ofiara.", "The rook goes to h1: a superb sacrifice."],
+"16w Rf1": ["??", "Przyspiesza koniec. Trzeba było grać 16.Wg1.", "This hastens the end. 16.Rg1 was necessary."],
+"17b gxf1=Q+": ["", "Białe się poddały po zaledwie 17 ruchach.", "White resigned after only 17 moves."]
+},
+"fischer-petrosian": {
+"0": ["", "Buenos Aires 1971, mecz pretendentów, partia nr 7.", "Buenos Aires 1971, candidates match, game 7."],
+"22w Nxd7+": ["!", "Dobrego skoczka za słabego gońca: decyzja, którą analizuje się do dziś.", "Trading a great knight for a poor bishop: a much studied decision."],
+"24w Rc7": ["!", "Wieża na siódmej linii krępuje czarne.", "The rook on the seventh rank ties Black up."],
+"31w Ree7": ["!", "Dwie wieże na siódmej linii.", "Both rooks on the seventh rank."],
+"34w Bc4": ["", "Czarne się poddały.", "Black resigned."]
+},
+"fischer-larsen": {
+"0": ["", "Denver 1971, pierwsza partia meczu, który Fischer wygrał 6:0.", "Denver 1971, the first game of a match Fischer won 6-0."],
+"7w a4": ["", "Ostry wariant obrony francuskiej, obie strony grają na wygraną.", "A sharp French Defence: both sides play to win."],
+"18w f4": ["!", "Białe poświęcają piony za atak na króla w centrum.", "White sacrifices pawns to attack the king in the centre."],
+"23w Rxe5": ["", "Ofiara jakości usuwa najlepszego obrońcę.", "An exchange sacrifice removes the key defender."],
+"39b Qc5": ["?", "Przegrywa szybciej. Lepsze było 39...Hb4.", "This loses faster. 39...Qb4 was better."],
+"41w Bb6": ["", "Czarne się poddały.", "Black resigned."]
+},
+"spassky-fischer13": {
+"0": ["", "Reykjavík 1972, mecz o mistrzostwo świata, partia nr 13.", "Reykjavik 1972, world championship match, game 13."],
+"1b Nf6": ["", "Obrona Alechina, rzadkość w meczach o tytuł.", "Alekhine's Defence, rare in title matches."],
+"13b Nbxa4": ["!?", "Czarne biorą pionka i podejmują ryzyko.", "Black grabs a pawn and accepts the risk."],
+"38b a3": ["!", "Czarne mają figurę mniej, ale groźne wolne piony.", "Black is a piece down but has dangerous passed pawns."],
+"61b h2": ["", "Niezwykły obraz: czarne piony kontra wieża i goniec.", "An amazing sight: black pawns against rook and bishop."],
+"69w Rd1+": ["?", "Przegapia remis. Trzeba było szachować z pola c3.", "This misses the draw: 69.Rc3+ was the move."],
+"74b f2": ["", "Białe się poddały.", "White resigned."]
+},
+"spassky-fischer3": {
+"0": ["", "Reykjavík 1972, partia nr 3, grana w osobnym pokoju. Fischer przegrywał 0:2.", "Reykjavik 1972, game 3, played in a back room. Fischer was 0-2 down."],
+"11b Nh5": ["!?", "Zaskakujący ruch: czarne godzą się na zdublowane piony dla inicjatywy.", "A surprising move, accepting doubled pawns for activity."],
+"41w Qd4": ["?", "Pogarsza i tak trudną pozycję.", "This makes a hard position worse."],
+"41b Bd3+": ["", "Partię odłożono, a Spasski poddał się przed wznowieniem. Pierwsza wygrana Fischera z nim.", "The game was adjourned and Spassky resigned before resuming: Fischer's first win over him."]
+},
+"karpov-korchnoi": {
+"0": ["", "Moskwa 1974, finał pretendentów, partia nr 2. Wariant smoczy.", "Moscow 1974, candidates final, game 2: the Dragon."],
+"14w h5": ["!", "Pion za otwartą linię h.", "A pawn to open the h-file."],
+"17w Bh6": ["!", "Białe wymieniają gońca, najlepszego obrońcę czarnego króla.", "White trades off the Dragon bishop, the king's best defender."],
+"19w Rd3": ["!!", "Spokojny ruch, który osłania c3 i szykuje atak.", "A calm move that guards c3 and prepares the attack."],
+"23b Bc6": ["", "Pozycji czarnych nie da się już długo bronić.", "Black's position is close to collapse."],
+"27w Qh8+": ["", "Czarne się poddały.", "Black resigned."]
+},
+"karpov-unzicker": {
+"0": ["", "Olimpiada w Nicei 1974. Karpow powoli dusi przeciwnika.", "Nice Olympiad 1974. Karpov slowly squeezes his opponent."],
+"24w Ba7": ["!!", "Słynny ruch: goniec blokuje linię a, by wieże mogły się podwoić.", "The famous move: the bishop blocks the a-file while the rooks double."],
+"31w f5": ["!", "Białe zdobywają przestrzeń na obu skrzydłach.", "White gains space on both wings."],
+"41w Bxf7+": ["!", "Czas na przełom: figury wchodzą przez białe pola.", "Time to break through on the light squares."],
+"44w Nh5": ["", "Czarne się poddały.", "Black resigned."]
+},
+"kasparov-portisch": {
+"0": ["", "Nikšić 1983. Młody Kasparow oddaje oba gońce.", "Niksic 1983. The young Kasparov gives up both bishops."],
+"19w Bxh7+": ["!!", "Pierwszy goniec rozbija roszadę.", "The first bishop smashes the castled position."],
+"21w Bxg7": ["!!", "Drugi goniec: król zostaje bez osłony.", "The second bishop leaves the king naked."],
+"25w Nd7+": ["!", "Skoczek wymusza oddanie materiału.", "The knight forces Black to return material."],
+"30b Ne5": ["?", "Decydujący błąd. Lepsze było 30...Sd6.", "The decisive error. 30...Nd6 was better."],
+"35w Qb3+": ["", "Czarne się poddały.", "Black resigned."]
+},
+"karpov-kasparov24": {
+"0": ["", "Moskwa 1985, ostatnia partia meczu. Karpow musiał wygrać, by zachować tytuł.", "Moscow 1985, the last game of the match. Karpov had to win to keep his title."],
+"25b f5": ["!", "Kasparow sam przechodzi do kontrataku.", "Kasparov goes over to the counter-attack."],
+"36w Rxd6": ["?", "Karpow przegapia lepsze 36.Hxb8.", "Karpov misses the better 36.Qxb8."],
+"40w e5": ["??", "Przegrywa. Trzeba było grać 40.g6.", "The losing move. 40.g6 was required."],
+"42b Nd4+": ["", "Białe się poddały. Kasparow został najmłodszym mistrzem świata w historii do tamtej pory.", "White resigned. Kasparov became the youngest undisputed world champion up to then."]
+},
+"kasparov-karpov16-86": {
+"0": ["", "Leningrad 1986, mecz o mistrzostwo świata, partia nr 16.", "Leningrad 1986, world championship match, game 16."],
+"16w d5": ["!", "Początek bardzo ostrej walki na obu skrzydłach.", "A very sharp fight on both wings begins."],
+"28w Bxh6": ["!", "Atak na króla rusza mimo działań czarnych na drugim skrzydle.", "The king attack starts despite Black's play on the other wing."],
+"33b Qxa3": ["?", "Lepsze było 33...d2.", "33...d2 was better."],
+"37w d6+": ["!", "Pion d wkracza z szachem i rozstrzyga.", "The d-pawn advances with check and decides."],
+"41w Nxf7": ["", "Czarne się poddały.", "Black resigned."]
+},
+"seville24": {
+"0": ["", "Sewilla 1987, ostatnia partia. Kasparow musiał wygrać, by obronić tytuł.", "Seville 1987, the final game. Kasparov had to win to keep his title."],
+"31w Ne5": ["!?", "Białe oddają pionka, grając na niedoczas i inicjatywę.", "White gives up a pawn, playing for initiative in time trouble."],
+"33w Qd1": ["?", "Silnik widzi tu lepsze 33.Gh5.", "The engine sees the better 33.Bh5."],
+"33b Ne7": ["?", "Karpow w niedoczasie nie wykorzystuje szansy. Lepsze 33...Sc5.", "Short of time, Karpov misses his chance: 33...Nc5."],
+"57w e5": ["!", "Po długim manewrowaniu pionki ruszają.", "After long manoeuvring the pawns advance."],
+"64w Kg2": ["", "Czarne się poddały. Mecz 12:12, tytuł został przy Kasparowie.", "Black resigned. The match ended 12-12 and Kasparov kept the title."]
+},
+"fischer-spassky92": {
+"0": ["", "Sveti Stefan 1992. Fischer wraca do gry po dwudziestu latach.", "Sveti Stefan 1992. Fischer returns after twenty years."],
+"18w d5": ["!", "Spokojne przejęcie przestrzeni.", "A calm grab of space."],
+"22w Ra3": ["!", "Wieże szykują się do podwojenia na linii a.", "The rooks prepare to double on the a-file."],
+"36w g4": ["!", "Uderzenie na drugim skrzydle.", "A blow on the other wing."],
+"50w Qe5": ["", "Czarne się poddały. Fischer zagrał jak za dawnych lat.", "Black resigned. Fischer played as in the old days."]
+},
+"karpov-topalov": {
+"0": ["", "Linares 1994. Karpow wygrał ten turniej z ogromną przewagą.", "Linares 1994, a tournament Karpov won by a huge margin."],
+"20w Rxe6": ["!!", "Ofiara wieży rozbija osłonę króla.", "A rook sacrifice tears the king's cover apart."],
+"21w Rxg6+": ["!", "I druga ofiara: hetman z gońcem przejmują planszę.", "And a second one: queen and bishop take over."],
+"28w Rxd4": ["!", "Kolejna ofiara jakości utrzymuje atak.", "Another exchange sacrifice keeps the attack going."],
+"39w Kg2": ["", "Czarne się poddały.", "Black resigned."]
+},
+"kasparov-anand10": {
+"0": ["", "Nowy Jork 1995, mecz o mistrzostwo świata na 107. piętrze World Trade Center, partia nr 10.", "New York 1995, world championship match on the 107th floor of the World Trade Center, game 10."],
+"14w Bc2": ["!!", "Domowa nowinka: białe pozwalają zabrać wieżę.", "A home-prepared novelty: White lets the rook go."],
+"19w Bh6": ["!", "Czarny król utknął w centrum.", "The black king is stuck in the centre."],
+"21w Bxh8": ["", "Białe odzyskują materiał i przechodzą do korzystnej końcówki.", "White regains material and reaches a winning ending."],
+"38w Rd6": ["", "Czarne się poddały. Kasparow obronił później tytuł.", "Black resigned. Kasparov went on to keep his title."]
+},
+"deepblue96": {
+"0": ["", "Filadelfia 1996. Komputer pierwszy raz pokonuje mistrza świata w partii klasycznej.", "Philadelphia 1996. A computer beats the world champion in a classical game for the first time."],
+"23w d5": ["!", "Silne przełamanie w centrum.", "A strong central break."],
+"32b Re8": ["?", "Lepsze było 32...Wg5.", "32...Rg5 was better."],
+"35w Nxf7+": ["!", "Skoczek zdejmuje osłonę czarnego króla.", "The knight strips the black king."],
+"37w Rxh7+": ["", "Kasparow się poddał. Cały mecz i tak wygrał.", "Kasparov resigned, though he still won the match."]
+},
+"topalov-shirov": {
+"0": ["", "Linares 1998. Partia słynna z jednego ruchu w końcówce.", "Linares 1998. Famous for a single endgame move."],
+"26w Bd2": ["?", "Białe wypuszczają przewagę. Silnik wolał 26.Wf3.", "White lets the advantage slip. The engine prefers 26.Rf3."],
+"47b Bh3": ["!!", "Legendarny ruch: goniec oddaje się, by król zyskał drogę do f5.", "The legendary move: the bishop is given up to open the king's path to f5."],
+"49b Ke4": ["!", "Król i piony są silniejsze od gońca białych.", "King and pawns outplay White's bishop."],
+"53b Kb3": ["", "Białe się poddały.", "White resigned."]
+},
+"kramnik-kasparov2000": {
+"0": ["", "Londyn 2000, mecz o mistrzostwo świata, partia nr 2.", "London 2000, world championship match, game 2."],
+"11w Rxb7": ["", "Białe biorą pionka kosztem struktury przed królem.", "White takes a pawn at the cost of the kingside structure."],
+"19w Rxe7": ["!", "Wieża na siódmej linii daje białym przewagę.", "The rook on the seventh gives White the edge."],
+"27w e6": ["!", "Pion rozbija piony czarnych.", "The pawn wrecks Black's structure."],
+"39b Ke7": ["?", "Lepsze było 39...Kg7.", "39...Kg7 was better."],
+"40w Bd5": ["", "Czarne się poddały. Kramnik wygrał mecz i przejął koronę.", "Black resigned. Kramnik won the match and the crown."]
+},
+"kramnik-anand": {
+"0": ["", "Bonn 2008, mecz o mistrzostwo świata, partia nr 5.", "Bonn 2008, world championship match, game 5."],
+"11w Nxb5": ["!?", "Ostra ofiara z wariantu merańskiego.", "A sharp sacrifice in the Meran Variation."],
+"15b Rg8": ["!", "Czarne wykorzystują otwartą linię g.", "Black makes use of the open g-file."],
+"29w Nxd4": ["??", "Przeoczenie taktyczne.", "A tactical oversight."],
+"34b Ne3": ["!!", "Decydujący cios: po 35.fxe3 fxe3 pion dochodzi do przemiany.", "The winning blow: after 35.fxe3 fxe3 the pawn cannot be stopped."],
+"35b fxe3": ["", "Białe się poddały.", "White resigned."]
+},
+"topalov-anand12": {
+"0": ["", "Sofia 2010, ostatnia partia meczu przy remisowym stanie.", "Sofia 2010, the last game of the match with the score level."],
+"31w exf5": ["?!", "Topałow gra ryzykownie, chcąc uniknąć dogrywki.", "Topalov takes risks to avoid a tiebreak."],
+"31b e4": ["!", "Czarne otwierają drogę do białego króla.", "Black opens the way to the white king."],
+"34b Qe8": ["!", "Hetman przenosi się do ataku.", "The queen swings over to the attack."],
+"56b Qg7": ["", "Białe się poddały. Anand obronił tytuł.", "White resigned and Anand kept his title."]
+},
+"carlsen-anand6": {
+"0": ["", "Ćennaj 2013, mecz o mistrzostwo świata, partia nr 6.", "Chennai 2013, world championship match, game 6."],
+"45w Rd5": ["", "Równa końcówka wieżowa, ale Carlsen dalej stawia problemy.", "A level rook ending, but Carlsen keeps posing problems."],
+"60w Ra4": ["?", "Decydujący błąd Ananda. Lepsze 60.b4.", "Anand's decisive slip. 60.b4 was correct."],
+"60b h3": ["!", "Czarne oddają pionka, by drugi mógł dojść do przemiany.", "Black gives up one pawn so that the other can queen."],
+"67b Rg1": ["", "Białe się poddały.", "White resigned."]
+},
+"carlsen-anand5": {
+"0": ["", "Ćennaj 2013, mecz o mistrzostwo świata, partia nr 5.", "Chennai 2013, world championship match, game 5."],
+"15w Qxd8+": ["", "Carlsen chętnie wymienia hetmany i gra długą końcówkę.", "Carlsen happily swaps queens and plays the long game."],
+"35w Rh6": ["!", "Wieża krąży i szuka słabości.", "The rook roams, hunting weaknesses."],
+"52w a4": ["!", "Dwa wolne piony na skrzydłach to za dużo.", "Two passed pawns on the wings prove too much."],
+"58w h4": ["", "Czarne się poddały. Pierwsza wygrana w meczu.", "Black resigned: the first decisive game of the match."]
+},
+"aronian-anand": {
+"0": ["", "Wijk aan Zee 2013. Anand przypomina styl „Nieśmiertelnej” Rubinsteina.", "Wijk aan Zee 2013. A game often compared to Rubinstein's Immortal."],
+"12b c5": ["!", "Czarne pozwalają wziąć pionka h7, bo szykują kontratak.", "Black lets the h7 pawn go and prepares a counter-attack."],
+"15b Bc5": ["!!", "Goniec ignoruje zagrożone figury.", "The bishop ignores the hanging pieces."],
+"16b Nde5": ["!!", "Skoczki zalewają skrzydło królewskie.", "The knights flood the kingside."],
+"23b Be3": ["", "Cichy ruch kończy partię: białe się poddały.", "A quiet move ends it: White resigned."]
+},
+"carlsen-karjakin": {
+"0": ["", "Nowy Jork 2016, czwarta partia dogrywki w szybkim tempie, w dniu urodzin Carlsena.", "New York 2016, the fourth rapid tiebreak game, on Carlsen's birthday."],
+"29b Nf4": ["", "Karjakin szuka kontrgry, bo remis mu nie wystarcza.", "Karjakin seeks counterplay, since a draw is not enough."],
+"49w Rc8+": ["", "Zaczyna się słynne zakończenie.", "The famous finish begins."],
+"49b Kh7": ["", "Żadna odpowiedź nie ratuje czarnych.", "No reply saves Black."],
+"50w Qh6+": ["!!", "Ofiara hetmana z matem w następnym ruchu. Carlsen obronił tytuł.", "A queen sacrifice with mate next move. Carlsen kept his title."]
+},
+"carlsen-nepo6": {
+"0": ["", "Dubaj 2021, mecz o mistrzostwo świata, partia nr 6: 136 ruchów.", "Dubai 2021, world championship match, game 6: 136 moves."],
+"26w Qxc8": ["!?", "Carlsen oddaje hetmana za dwie wieże i wytrąca partię z równowagi.", "Carlsen trades the queen for two rooks and unbalances the game."],
+"33w Rd1": ["?", "W niedoczasie obie strony się mylą. Lepsze było 33.Wcc2.", "Both sides err in time trouble. 33.Rcc2 was better."],
+"80w Rxf7+": ["!", "Carlsen upraszcza do wieży, skoczka i dwóch pionów przeciw hetmanowi.", "Carlsen simplifies to rook, knight and two pawns against the queen."],
+"133b Qg6": ["?", "Po wielu godzinach obrona pęka. Lepsze 133...Hb7.", "After many hours the defence cracks. 133...Qb7 was better."],
+"136w Ng7": ["", "Czarne się poddały. Najdłuższa partia w historii meczów o tytuł.", "Black resigned: the longest game in world title match history."]
 }
 }
