@@ -10,6 +10,7 @@ import { onlinePanel } from './online-panel.js';
 import { TIME_CONTROLS } from '../app/clock.js';
 import { classicsPanel } from './classics-panel.js';
 import { openTrainSheet } from './train-sheet.js';
+import { openGameVideoSheet } from './video-sheet.js';
 
 async function copy(text, okMsg) {
     try { await navigator.clipboard.writeText(text); toast(okMsg); }
@@ -36,6 +37,7 @@ export function openGameSheet() {
 
     const content = [
         el('button', { class: 'btn block primary', onclick: () => openTrainSheet() }, '🎯 Trening i zadania'),
+        timeline.length ? el('button', { class: 'btn block', onclick: () => openGameVideoSheet() }, '🎬 Film z tej partii') : '',
         el('div', { class: 'group' }, el('h3', {}, 'Wczytaj'),
             el('button', { class: 'btn block primary', onclick: () => fileInput.click() }, '📂 Otwórz plik PGN'),
             fileInput, pgn,

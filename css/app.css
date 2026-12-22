@@ -498,3 +498,11 @@ body.training #info-panel, body.training #btn-info, body.training #eval, body.tr
 @keyframes pz-run { from { width: 100%; } to { width: 0; } }
 body.puzzle-video .train-panel, body.puzzle-video .moves-empty { display: none; }
 body.puzzle-video.training.is-recording .board-wrap { width: min(100%, calc(100dvh - 370px)); }
+.game-row { display: flex; gap: 6px; flex: none; }
+.game-row .game-item { flex: 1; min-width: 0; }
+.game-row[hidden] { display: none; }
+.game-film { flex: none; width: 46px; border: 0; border-radius: 12px; background: var(--surface-2); font-size: 18px; }
+body.pz-game .meta, body.pz-game .ip-analysis, body.pz-game .progress { display: none !important; }
+body.pz-game .pz-count:empty { display: none; }
+body.pz-game.gv-pause .moves, body.pz-game.gv-pause #info-panel { display: none !important; }
+body.pz-game.gv-pause .eval { visibility: hidden; }
