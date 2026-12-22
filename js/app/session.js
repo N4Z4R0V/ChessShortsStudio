@@ -230,9 +230,12 @@ export function toggleClock() {
 
 bus.on('flag', (loser) => {
     abortAI();
-    timeline.headers.Result = loser === 'w' ? '0-1' : '1-0';
+    // przeciwnik z samym królem nie może dać mata: remis
+    const winner = loser === 'w' ? 'b' : 'w';
+    const bare = timeline.chess.board().flat().filter(p => p && p.color === winner).length === 1;
+    timeline.headers.Result = bare ? '1/2-1/2' : winner === 'w' ? '1-0' : '0-1';
     positionChanged('jump');
-    bus.emit('flagged', loser);
+    bus.emit('flagged', { loser, draw: bare });
 });
 
 // czas zapisuje się także przy zamykaniu aplikacji
