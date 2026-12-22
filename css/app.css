@@ -60,7 +60,7 @@ button:disabled { opacity: .35; cursor: default; }
 .icon-btn.primary { background: var(--accent); color: var(--accent-ink); width: 56px; }
 .icon-btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
 .modes { flex: 1; display: flex; background: var(--surface); border-radius: 12px; padding: 3px; min-width: 0; }
-.mode-btn { flex: 1; border: 0; background: none; padding: 9px 2px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mode-btn { flex: 1 1 auto; border: 0; background: none; padding: 9px 2px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mode-btn.active { background: var(--accent); color: var(--accent-ink); }
 
 /* ------------------------------------------------------------ scena */
@@ -507,3 +507,13 @@ body.pz-game .meta, body.pz-game .ip-analysis, body.pz-game .progress { display:
 body.pz-game .pz-count:empty { display: none; }
 body.pz-game.gv-pause .moves, body.pz-game.gv-pause #info-panel { display: none !important; }
 body.pz-game.gv-pause .eval { visibility: hidden; }
+@media (max-width: 400px) { .topbar { gap: 4px; padding-left: 8px; padding-right: 8px; } .mode-btn { font-size: 11.5px; padding-left: 1px; padding-right: 1px; } }
+
+/* ------------------------------------------------------------ historia i analiza */
+.game-film.arm { background: var(--danger); color: #fff; }
+.rv-bar { width: 100%; }
+.rv-bar i { width: 0; animation: none; }
+.rv-row { display: flex; gap: 14px; align-items: center; }
+.rv-row b { flex: 1; }
+.rv-bad { color: var(--danger); font-weight: 800; }
+.rv-list { max-height: 45vh; }

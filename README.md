@@ -20,6 +20,8 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 - **Efekty** (osobna zakładka z podglądem): animacje ruchu, smuga i poświata figury, efekty bicia, lądowania, szacha i mata (eksplozja, piorun, konfetti, balony i inne), tło nad planszą (śnieg, deszcz, świetliki), 14 stylów strzałki i 13 stylów podświetlenia.
 - **Telefon**: ekran nie gaśnie, gdy partia się odtwarza, nagrywa lub trwa gra; własny kolor aplikacji.
 - **Zegar** w grze z kolegą i komputerem (także po starcie z edytora): od 1 do 60 minut, z premią za ruch, zatrzymywany dotknięciem.
+- **Historia partii** (☰): gry z kolegą i komputerem zapisują się same.
+- **Analiza całej partii** (☰ lub 🔍 w historii): błędy `?!`, `?`, `??`, lepsze ruchy i zadania z własnych błędów.
 - **Trening** (☰ → Trening i zadania): powtarzanie wybranej partii lub pliku PGN białymi albo czarnymi (zły ruch wraca), 51 zadań na mata w 1–3 i własne zadania z pliku .json.
 - **Film z zadania** (🎬 w panelu zadania): nagłówek, odliczanie i rozwiązanie — do nagrania w aplikacji albo nagrywarką ekranu w telefonie.
 - **Film z partii** (🎬 przy słynnej partii albo w ☰): nagłówek, ruchy z opisami i zagadka „znajdź ruch” przed kluczowym momentem.
