@@ -9,7 +9,7 @@ import { Board, parseFen, pieceUrl } from './board.js';
 import { ICONS } from './icons.js';
 import { t } from '../core/i18n.js';
 import { findOpening } from '../chess/opening.js';
-import * as engine from '../chess/engine.js';
+import { analyze } from '../chess/analysis.js';
 
 const VALUES = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
 const START_COUNT = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
@@ -304,7 +304,7 @@ export function initStage(refs) {
         const fen = timeline.fen;
         evalTimer = setTimeout(async () => {
             try {
-                const r = await engine.evaluate(fen);
+                const r = await analyze(fen, () => token !== evalToken);
                 if (token !== evalToken || !r) return;
                 evalSeen = true;
                 if (r.mate !== undefined) setEval(r.mate > 0 ? 100 : 0, `#${Math.abs(r.mate)}`);

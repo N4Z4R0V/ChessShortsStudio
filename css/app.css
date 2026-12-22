@@ -287,3 +287,27 @@ body.is-recording .moves { flex: 1; font-size: 16px; }
 .game-item:hover { filter: brightness(1.12); }
 .game-item b { font-size: 14px; }
 .game-item small { color: var(--muted); font-size: 12px; }
+
+/* ------------------------------------------------------------ panel z informacjami o partii (w miejscu napisów) */
+.info-panel { flex: none; position: relative; min-height: 76px; max-height: 148px; overflow-y: auto; background: var(--surface); border-radius: 12px; padding: 8px 40px 8px 12px; font-size: 13px; line-height: 1.35; display: flex; flex-direction: column; gap: 4px; }
+.ip-analysis { display: flex; flex-direction: column; gap: 3px; }
+.ip-head { display: flex; align-items: baseline; gap: 10px; }
+.ip-eval { font-size: 17px; font-variant-numeric: tabular-nums; }
+.ip-verdict { font-weight: 600; }
+.ip-verdict.good { color: var(--accent-text); }
+.ip-verdict.meh { color: #d9a400; }
+.ip-verdict.bad { color: #f08a24; }
+.ip-verdict.awful { color: #f0524b; }
+.ip-line { color: var(--muted); }
+.ip-comment { font-size: 14px; }
+.ip-comment i { color: var(--muted); }
+.ip-edit { position: absolute; right: 6px; top: 6px; border: 0; background: none; padding: 4px; min-width: 30px; min-height: 30px; font-size: 16px; }
+body.info-on .board-wrap { width: min(100%, var(--board-max), calc(100dvh - 430px)); }
+body.info-on.is-recording .board-wrap { width: min(100%, calc(100dvh - 350px)); }
+body.is-recording .info-panel { font-size: 15px; padding-right: 12px; max-height: 170px; }
+body.is-recording .ip-comment { font-size: 17px; }
+body.is-recording .ip-eval { font-size: 20px; }
+/* gdy lektor właśnie pokazuje napis, ma on to miejsce dla siebie */
+body.info-on .subtitle:not(.show) { display: none; }
+body.info-on .subtitle.show + .info-panel { display: none; }
+.icon-btn#btn-info.active { color: var(--accent-text); }

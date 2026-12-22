@@ -58,7 +58,11 @@ function onLine(e) {
     if (!current) return;
     if (line.startsWith('info') && !/multipv [2-9]/.test(line)) {
         const s = parseScore(line);
-        if (s) current.score = s;
+        if (s) {
+            current.score = s;
+            const pv = / pv (.+)$/.exec(line);
+            if (pv) current.pv = pv[1].trim().split(' ');
+        }
     } else if (line.startsWith('bestmove')) {
         const job = current;
         current = null;
@@ -105,10 +109,11 @@ export async function bestMove(fen, level = 3) {
 
 // Ocena z punktu widzenia białych: { cp } albo { mate } (mate > 0: białe matują)
 export async function evaluate(fen) {
-    const job = await submit({ kind: 'eval', fen, skill: 20, movetime: 250, depth: 12 });
+    const job = await submit({ kind: 'eval', fen, skill: 20, movetime: 400, depth: 14 });
     if (!job.score) return null;
     const sign = fen.split(' ')[1] === 'w' ? 1 : -1;
-    return job.score.mate !== undefined ? { mate: sign * job.score.mate } : { cp: sign * job.score.cp };
+    const pv = job.pv || [];
+    return job.score.mate !== undefined ? { mate: sign * job.score.mate, pv } : { cp: sign * job.score.cp, pv };
 }
 
 export function cancel() {

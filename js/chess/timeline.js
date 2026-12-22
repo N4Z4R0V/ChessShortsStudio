@@ -2,6 +2,7 @@
 // Pozycję w dowolnym punkcie odczytujemy z FEN (bez cofania/ponawiania ruchów w chess.js),
 // więc skoki, cofanie i nowe odgałęzienia nie mogą się rozjechać.
 import { START_FEN } from '../core/config.js';
+import { parseHeaders, parseMovetext, writeMovetext } from './pgn.js';
 
 const Chess = window.Chess;
 
@@ -14,6 +15,7 @@ export class Timeline {
         this.plies = [];          // { san, from, to, promotion, piece, captured, color, fen }
         this.index = -1;          // -1 = pozycja początkowa
         this.annotations = {};    // index -> '!!' | '!' | '!?' | '?!' | '?' | '??'
+        this.comments = {};       // index -> tekst; -1 = komentarz przed pierwszym ruchem
         this._chessAt = null;
     }
 
@@ -22,22 +24,25 @@ export class Timeline {
     // Zwraca true/false; przy błędzie stan nie jest zmieniany.
     loadPGN(text) {
         const first = splitGames(text)[0] || '';
-        const c = new Chess();
-        if (!c.load_pgn(first, { sloppy: true })) return false;
-        const headers = c.header();
-        const fen = headers.FEN && c.validate_fen(headers.FEN).valid ? headers.FEN : START_FEN;
-        const sans = c.history();
-        if (!sans.length && fen === START_FEN) return false;
+        const headers = parseHeaders(first);
+        const fen = headers.FEN && new Chess().validate_fen(headers.FEN).valid ? headers.FEN : START_FEN;
+        const { moves, intro } = parseMovetext(first);
+        if (!moves.length && fen === START_FEN) return false;
 
         const replay = new Chess(fen);
-        const plies = [];
-        for (const san of sans) {
+        const plies = [], annotations = {}, comments = {};
+        if (intro) comments[-1] = intro;
+        for (const { san, ann, comment } of moves) {
             const m = replay.move(san, { sloppy: true });
-            if (!m) break;
+            if (!m) return false;
+            if (ann) annotations[plies.length] = ann;
+            if (comment) comments[plies.length] = comment;
             plies.push(toPly(m, replay.fen()));
         }
         this.reset(fen, headers);
         this.plies = plies;
+        this.annotations = annotations;
+        this.comments = comments;
         this.index = -1;
         return true;
     }
@@ -83,6 +88,7 @@ export class Timeline {
         if (!m) return null;
         this.plies.length = this.index + 1;
         for (const k of Object.keys(this.annotations)) if (+k > this.index) delete this.annotations[k];
+        for (const k of Object.keys(this.comments)) if (+k > this.index) delete this.comments[k];
         const ply = toPly(m, game.fen());
         this.plies.push(ply);
         this.index = this.plies.length - 1;
@@ -94,6 +100,7 @@ export class Timeline {
         const target = Math.max(-1, this.index - n);
         this.plies.length = target + 1;
         for (const k of Object.keys(this.annotations)) if (+k > target) delete this.annotations[k];
+        for (const k of Object.keys(this.comments)) if (+k > target) delete this.comments[k];
         this.index = target;
     }
 
@@ -117,15 +124,17 @@ export class Timeline {
     // ---- Eksport ----
 
     toPGN() {
-        const g = new Chess(this.startFen);
         const h = { Event: '?', Site: '?', Date: today(), Round: '-', White: '?', Black: '?', ...this.headers };
         if (this.startFen !== START_FEN) { h.SetUp = '1'; h.FEN = this.startFen; }
-        for (const p of this.plies) g.move({ from: p.from, to: p.to, promotion: p.promotion });
         const st = new Timeline(); st.startFen = this.startFen; st.plies = this.plies; st.index = this.plies.length - 1;
         const s = st.status();
         h.Result = h.Result && h.Result !== '*' ? h.Result : s.checkmate ? (s.winner === 'w' ? '1-0' : '0-1') : s.over ? '1/2-1/2' : '*';
-        for (const [k, v] of Object.entries(h)) g.header(k, String(v));
-        return g.pgn({ max_width: 80, newline_char: '\n' });
+        const tags = Object.entries(h).map(([k, v]) => `[${k} "${String(v).replace(/(["\\])/g, '\\$1')}"]`).join('\n');
+        const fields = this.startFen.split(' ');
+        return tags + '\n\n' + writeMovetext({
+            sans: this.plies.map(p => p.san), annotations: this.annotations, comments: this.comments,
+            firstNumber: +fields[5] || 1, blackStarts: fields[1] === 'b', result: h.Result
+        });
     }
 }
 

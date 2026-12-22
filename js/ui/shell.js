@@ -37,7 +37,8 @@ export function buildShell(root) {
         iconBtn('btn-play', 'play', 'Odtwarzaj / pauza', 'primary'),
         iconBtn('btn-next', 'next', 'Dalej'),
         iconBtn('btn-last', 'last', 'Na koniec'),
-        iconBtn('btn-flip', 'flip', 'Obróć planszę'));
+        iconBtn('btn-flip', 'flip', 'Obróć planszę'),
+        iconBtn('btn-info', 'info', 'Ocena i komentarze'));
 
     const stage = el('main', { class: 'stage' },
         meta,
@@ -48,6 +49,7 @@ export function buildShell(root) {
         controls,
         el('div', { class: 'editor-panel chrome', id: 'editor-panel', hidden: true }),
         el('div', { id: 'subtitle', class: 'subtitle', 'aria-live': 'polite' }),
+        el('div', { id: 'info-panel', class: 'info-panel', hidden: true }),
         el('section', { class: 'moves', id: 'moves', 'aria-label': 'Lista ruchów' }));
 
     const extras = [

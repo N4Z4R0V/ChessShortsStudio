@@ -6,6 +6,7 @@ import { t } from './core/i18n.js';
 import { buildShell } from './ui/shell.js';
 import { initStage } from './ui/stage.js';
 import { initEditor } from './ui/editor.js';
+import { initInfoPanel } from './ui/info-panel.js';
 import { openSettings } from './ui/settings-sheet.js';
 import { openGameSheet, openNewGameSheet } from './ui/game-sheet.js';
 import { restore, session, setMode, positionChanged, maybeAIMove } from './app/session.js';
@@ -18,6 +19,7 @@ const refs = buildShell($('#app'));
 const hadGame = restore();
 const stage = initStage(refs);
 initEditor(stage.board);
+initInfoPanel($('#info-panel'), $('#btn-info'));
 
 $('#btn-settings').onclick = () => openSettings();
 $('#btn-game').onclick = () => openGameSheet();

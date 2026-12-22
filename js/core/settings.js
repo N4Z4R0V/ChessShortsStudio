@@ -39,6 +39,11 @@ export const SCHEMA = [
             { key: 'showLegal', type: 'toggle', label: 'Pokaż legalne ruchy', default: true },
             { key: 'shake', type: 'toggle', label: 'Drżenie planszy przy biciu', default: true },
             { key: 'vignette', type: 'toggle', label: 'Czerwona poświata przy szachu', default: true }
+        ]},
+        { title: 'Panel pod planszą', items: [
+            { key: 'infoPanel', type: 'toggle', label: 'Pokaż panel z informacjami o partii', default: false },
+            { key: 'infoEval', type: 'toggle', label: 'Ocena silnika i najlepsza linia', default: true, showIf: s => s.infoPanel },
+            { key: 'infoComments', type: 'toggle', label: 'Komentarze i symbole ruchów', default: true, showIf: s => s.infoPanel }
         ]}
     ]},
     { id: 'sound', title: 'Dźwięk', groups: [

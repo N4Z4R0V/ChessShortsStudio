@@ -165,7 +165,7 @@ function save() {
                 humanColor: session.humanColor,
                 startFen: timeline.startFen, headers: timeline.headers,
                 moves: timeline.plies.map(p => p.from + p.to + (p.promotion || '')),
-                index: timeline.index, annotations: timeline.annotations
+                index: timeline.index, annotations: timeline.annotations, comments: timeline.comments
             }));
         } catch { /* pełny magazyn */ }
     }, 300);
@@ -181,6 +181,7 @@ export function restore() {
         }
         timeline.go(Math.min(s.index ?? -1, timeline.length - 1));
         timeline.annotations = s.annotations || {};
+        timeline.comments = s.comments || {};
         session.mode = ['analyze', 'friend', 'computer'].includes(s.mode) ? s.mode : 'analyze';
         session.humanColor = s.humanColor || 'w';
         return true;
@@ -194,3 +195,10 @@ export function annotate(index, symbol) {
 }
 
 settings.on('aiColor', (c) => { if (session.mode === 'computer') setMode('computer'); });
+
+export function setComment(index, text) {
+    const clean = text.trim();
+    if (clean) timeline.comments[index] = clean; else delete timeline.comments[index];
+    bus.emit('annotations');
+    save();
+}
