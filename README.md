@@ -15,6 +15,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 
 ## Funkcje
 
+- **Pobieranie partii z internetu**: ostatnie partie gracza z Lichess i Chess.com albo partia z linku Lichess, bez konta.
 - **Analiza partii**: wczytaj PGN (plik lub wklejony tekst), odtwarzaj z regulowaną szybkością, przeskakuj po liście ruchów, oceniaj ruchy (`!!`, `!`, `?` … przez przytrzymanie). Nazwa debiutu z bazy Lichess, offline. Nagłówek partii pokazuje turniej, datę, miejsce, rundę i wynik.
 - **Z kolegą** i **z komputerem** (Stockfish 18 WASM, 4 poziomy, wybór koloru), cofanie ruchów, okno promocji.
 - **Edytor pozycji** z FEN i grą od ustawionej pozycji.

@@ -133,7 +133,7 @@ function toPly(m, fenAfter) {
     return { san: m.san, from: m.from, to: m.to, promotion: m.promotion, piece: m.piece, captured: m.captured, color: m.color, flags: m.flags, fen: fenAfter };
 }
 
-function splitGames(text) {
+export function splitGames(text) {
     text = text.replace(/\r/g, '').trim();
     const parts = text.split(/\n\s*\n(?=\[Event )/);
     return parts;

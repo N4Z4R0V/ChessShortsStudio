@@ -6,6 +6,7 @@ import { LEVELS } from '../core/config.js';
 import { toast } from '../core/toast.js';
 import { timeline, session, loadPGN, loadFEN, setMode } from '../app/session.js';
 import { openSheet, closeSheet, choiceRow } from './sheet.js';
+import { onlinePanel } from './online-panel.js';
 
 async function copy(text, okMsg) {
     try { await navigator.clipboard.writeText(text); toast(okMsg); }
@@ -37,6 +38,7 @@ export function openGameSheet() {
             el('button', { class: 'btn block', onclick: () => { if (loadPGN(pgn.value)) closeSheet(); } }, 'Wczytaj wklejony PGN'),
             fen,
             el('button', { class: 'btn block', onclick: () => { if (loadFEN(fen.value)) closeSheet(); } }, 'Ustaw pozycję z FEN')),
+        onlinePanel(),
         el('div', { class: 'group' }, el('h3', {}, 'Zawodnicy'),
             el('label', { class: 'set-row' }, el('span', {}, 'Białe'), white),
             el('label', { class: 'set-row' }, el('span', {}, 'Czarne'), black)),

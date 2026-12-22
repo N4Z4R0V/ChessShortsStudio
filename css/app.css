@@ -276,3 +276,11 @@ body.is-recording .moves { flex: 1; font-size: 16px; }
 .clip-status { color: var(--accent-text); font-weight: 600; font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .clip-btns { display: flex; gap: 6px; flex: none; }
 .btn.small { flex: none; min-height: 34px; padding: 6px 14px; border-radius: 999px; font-size: 13px; }
+
+/* lista partii pobranych z internetu */
+.game-list { display: flex; flex-direction: column; gap: 8px; }
+.game-list:empty { display: none; }
+.game-item { display: flex; flex-direction: column; gap: 3px; text-align: left; border: 0; border-radius: 12px; padding: 10px 12px; background: var(--surface-2); color: var(--text); min-height: 44px; }
+.game-item:hover { filter: brightness(1.12); }
+.game-item b { font-size: 14px; }
+.game-item small { color: var(--muted); font-size: 12px; }
