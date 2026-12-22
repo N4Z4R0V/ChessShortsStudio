@@ -1,0 +1,91 @@
+{
+"immortal": {
+"0": ["", "Londyn 1851, partia towarzyska. Anderssen odda gońca, obie wieże i hetmana.", "London 1851, a casual game. Anderssen will give up a bishop, both rooks and the queen."],
+"11w Rg1": ["!", "Białe zostawiają gońca na b5 i stawiają na szybki atak.", "White leaves the b5 bishop to its fate and goes for a fast attack."],
+"18w Bd6": ["!?", "Słynny ruch: białe oddają obie wieże. Piękny, choć czarne miały obronę.", "The famous move, giving up both rooks. Beautiful, although Black had a defence."],
+"18b Bxg1": ["?", "Czarne biorą wieżę. Silnik wolał najpierw 18...Qxa1+.", "Black takes a rook. The engine prefers 18...Qxa1+ first."],
+"20b Na6": ["??", "Po tym ruchu jest już mat. Obronę dawało 20...Ga6.", "Now it is a forced mate. 20...Ba6 would have defended."],
+"22w Qf6+": ["!!", "Ofiara hetmana odciąga skoczka od pola e7.", "The queen sacrifice pulls the knight away from e7."],
+"23w Be7+": ["", "Mat trzema lekkimi figurami. Czarne mają ogromną przewagę materiału.", "Mate with three minor pieces, although Black is far ahead in material."]
+},
+"evergreen": {
+"0": ["", "Berlin 1852. Steinitz nazwał ją „wiecznie zielonym” liściem w wieńcu Anderssena.", "Berlin 1852. Steinitz called it the evergreen leaf in Anderssen's laurel wreath."],
+"4w b4": ["!?", "Gambit Evansa: pion za tempo i silne centrum.", "The Evans Gambit: a pawn for time and a strong centre."],
+"17w Nf6+": ["!?", "Ofiara skoczka otwiera linie do króla. Silnik wolał spokojniejsze 17.Wad1.", "A knight sacrifice to open lines. The engine prefers the quieter 17.Rad1."],
+"19w Rad1": ["!!", "Cichy ruch przed burzą: białe pozwalają czarnym bić na f3.", "A quiet move before the storm: White lets Black capture on f3."],
+"19b Qxf3": ["?", "Czarne grożą matem, ale przeoczyły kombinację. Lepsze było 19...Wg4.", "Black threatens mate but misses the combination. 19...Rg4 was better."],
+"20b Nxe7": ["??", "Po tym biciu jest mat. Trzeba było uciekać królem: 20...Kd8.", "This capture allows mate. The king had to move: 20...Kd8."],
+"21w Qxd7+": ["!!", "Ofiara hetmana: król zostaje wyciągnięty pod podwójny szach.", "A queen sacrifice drags the king into a double check."],
+"24w Bxe7+": ["", "Mat. Dwa gońce wystarczyły.", "Checkmate. The two bishops were enough."]
+},
+"opera": {
+"0": ["", "Paryż 1858, partia w loży opery: Morphy przeciw księciu i hrabiemu.", "Paris 1858, played in an opera box: Morphy against a duke and a count."],
+"3b Bg4": ["?!", "Związanie, które czarne będą musiały oddać za skoczka.", "A pin that Black will soon have to trade for the knight."],
+"7w Qb3": ["!", "Podwójny atak na f7 i b7.", "A double attack on f7 and b7."],
+"10w Nxb5": ["!", "Ofiara skoczka nie pozwala czarnym dokończyć rozwoju.", "A knight sacrifice stops Black from finishing development."],
+"13w Rxd7": ["!", "Ofiara jakości: każda figura białych włącza się do ataku.", "An exchange sacrifice: every white piece joins the attack."],
+"16w Qb8+": ["!!", "Ofiara hetmana zmusza skoczka do opuszczenia d7.", "The queen sacrifice forces the knight off d7."],
+"17w Rd8+": ["", "Mat wieżą i gońcem. Wzór szybkiego rozwoju.", "Mate with rook and bishop. A model of rapid development."]
+},
+"bardeleben": {
+"0": ["", "Hastings 1895. 59-letni Steinitz, były mistrz świata, przeciw von Bardelebenowi.", "Hastings 1895. The former world champion Steinitz, aged 59, faces von Bardeleben."],
+"17w d5": ["!", "Ofiara pionka zwalnia pole d4 dla skoczka.", "A pawn sacrifice that frees the d4 square for the knight."],
+"19w Ne6": ["!", "Skoczek na e6 paraliżuje pozycję czarnych.", "The knight on e6 paralyses Black's position."],
+"22w Rxe7+": ["!!", "Wieży nie wolno bić: 22...Hxe7 traci na 23.Wxc8+.", "The rook cannot be taken: 22...Qxe7 loses to 23.Rxc8+."],
+"23w Rf7+": ["!", "Wieża krąży po siódmej linii i nadal nie można jej wziąć.", "The rook runs along the seventh rank and still cannot be captured."],
+"25w Rxh7+": ["!", "Czarne wyszły z sali bez poddania partii. Steinitz pokazał widzom wymuszonego mata.", "Black left the room without resigning. Steinitz showed the spectators the forced mate."]
+},
+"rotlewi": {
+"0": ["", "Łódź 1907. Najsłynniejsze zwycięstwo Akiby Rubinsteina.", "Łódź 1907. Akiba Rubinstein's most famous win."],
+"21b Qh4": ["!", "Hetman grozi matem na h2.", "The queen threatens mate on h2."],
+"22w g3": ["?", "Osłabia króla. Silnik wolał 22.h3.", "This weakens the king. The engine prefers 22.h3."],
+"22b Rxc3": ["!!", "Początek kombinacji: czarne oddają hetmana.", "The combination begins: Black gives up the queen."],
+"23b Rd2": ["!!", "Kolejna ofiara odciąga hetmana od obrony.", "Another offer pulls the queen away from the defence."],
+"25b Rh3": ["!!", "Przed matem na h2 nie ma obrony. Białe się poddały.", "There is no defence against mate on h2. White resigned."]
+},
+"byrne-fischer": {
+"0": ["", "Nowy Jork 1956. Bobby Fischer ma 13 lat.", "New York 1956. Bobby Fischer is 13 years old."],
+"11w Bg5": ["?", "Goniec rusza się drugi raz, a król stoi w centrum. Lepsze 11.Ge2.", "The bishop moves a second time with the king still in the centre. 11.Be2 was better."],
+"11b Na4": ["!!", "Zaskakujący skok na brzeg. Wziąć skoczka jest niebezpiecznie.", "A stunning leap to the edge. Taking the knight is dangerous."],
+"13b Nxe4": ["!", "Czarne otwierają pozycję przeciw królowi w centrum.", "Black opens the position against the king in the centre."],
+"17b Be6": ["!!", "Ofiara hetmana, dzięki której partię nazwano partią stulecia.", "The queen sacrifice that made this the Game of the Century."],
+"18w Bxb6": ["?", "Białe biorą hetmana i wpadają w „młynek” szachów.", "White takes the queen and walks into a windmill of checks."],
+"23b axb6": ["", "Za hetmana czarne mają wieżę, dwa gońce i pion.", "For the queen Black has a rook, two bishops and a pawn."],
+"41b Rc2+": ["", "Mat. Wszystkie czarne figury pracują razem.", "Checkmate, with all of Black's pieces working together."]
+},
+"fischer-spassky6": {
+"0": ["", "Reykjavík 1972, mecz o mistrzostwo świata, partia nr 6.", "Reykjavik 1972, world championship match, game 6."],
+"1w c4": ["!", "Niespodzianka: Fischer prawie zawsze grał 1.e4.", "A surprise: Fischer almost always played 1.e4."],
+"20w e4": ["!", "Białe rozbijają centrum czarnych.", "White breaks up Black's centre."],
+"26w f5": ["!", "Atak na króla rusza.", "The attack on the king is under way."],
+"31w e6": ["!", "Pion dzieli pozycję czarnych na pół.", "The pawn cuts Black's position in two."],
+"38w Rxf6": ["!", "Ofiara jakości niszczy osłonę króla.", "An exchange sacrifice destroys the king's shelter."],
+"41w Qf4": ["", "Spasski poddał się i bił brawo razem z publicznością. Fischer objął prowadzenie w meczu.", "Spassky resigned and joined the audience in applause. Fischer took the lead in the match."]
+},
+"karpov-kasparov16": {
+"0": ["", "Moskwa 1985, mecz o mistrzostwo świata, partia nr 16.", "Moscow 1985, world championship match, game 16."],
+"8b d5": ["!?", "Odważny gambit Kasparowa: pion za aktywne figury.", "Kasparov's bold gambit: a pawn for active pieces."],
+"16b Nd3": ["!!", "Skoczek-ośmiornica: z d3 paraliżuje całą pozycję białych.", "The octopus knight: from d3 it ties up White's whole position."],
+"17w Nab1": ["?!", "Białe cofają figury, zamiast uwolnić się od skoczka.", "White retreats instead of getting rid of the knight."],
+"30b Qxd6": ["!", "Czarne zbierają groźnego pionka i mają dużą przewagę.", "Black rounds up the dangerous pawn and is clearly winning."],
+"34b Nf2+": ["!", "Skoczek wraca do gry z szachem i rozstrzyga.", "The knight comes back with check and decides the game."],
+"40b Re1+": ["", "Białe się poddały.", "White resigned."]
+},
+"deepblue97": {
+"0": ["", "Nowy Jork 1997, ostatnia, 6. partia meczu Kasparowa z komputerem Deep Blue.", "New York 1997, the sixth and final game of Kasparov's match against Deep Blue."],
+"7b h6": ["?", "Fatalna kolejność ruchów w znanym wariancie.", "A fatal move order in a well-known line."],
+"8w Nxe6": ["!", "Ofiara skoczka: czarny król traci roszadę.", "A knight sacrifice that stops Black from castling."],
+"10w Bg6+": ["", "Król czarnych zostaje uwięziony w centrum.", "The black king is stuck in the centre."],
+"18w Rxe7": ["!", "Kolejna ofiara otwiera drogę do króla.", "Another sacrifice opens the way to the king."],
+"19w c4": ["!", "Kasparow poddał się. Komputer po raz pierwszy wygrał mecz z mistrzem świata.", "Kasparov resigned. A computer had won a match against the world champion for the first time."]
+},
+"kasparov-topalov": {
+"0": ["", "Wijk aan Zee 1999. Jedna z najpiękniejszych kombinacji w historii.", "Wijk aan Zee 1999. One of the most beautiful combinations ever played."],
+"24w Rxd4": ["!!", "Ofiara wieży wyciąga czarnego króla z kryjówki.", "A rook sacrifice to drag the black king out of hiding."],
+"24b cxd4": ["?", "Przyjęcie ofiary jest błędem. Lepsze było 24...Kb6.", "Accepting is a mistake. 24...Kb6 was better."],
+"25w Re7+": ["!!", "Druga ofiara wieży. Król rusza w długą wędrówkę.", "A second rook offer, and the king starts a long walk."],
+"28w Qc3": ["?!", "Silnik wolał 28.Wa7, z dużo większą przewagą.", "The engine prefers 28.Ra7, keeping a much bigger advantage."],
+"36w Bf1": ["!!", "Cichy ruch gońcem przy królu czarnych na d1.", "A quiet bishop move with the black king already on d1."],
+"44w Qa7": ["", "Topałow się poddał. Jego król przeszedł z b8 aż do e1.", "Topalov resigned. His king had travelled from b8 all the way to e1."]
+}
+}

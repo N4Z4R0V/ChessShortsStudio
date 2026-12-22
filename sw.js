@@ -1,5 +1,5 @@
 // Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
-const VERSION = 'v17';
+const VERSION = 'v18';
 const CACHE = `css-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
@@ -8,7 +8,7 @@ const SHELL = [
   'js/app/session.js', 'js/app/player.js',
   'js/ui/icons.js', 'js/ui/shell.js', 'js/ui/board.js', 'js/ui/stage.js', 'js/ui/sheet.js', 'js/ui/settings-sheet.js', 'js/ui/game-sheet.js', 'js/ui/online-panel.js', 'js/ui/classics-panel.js', 'js/ui/editor.js', 'js/ui/info-panel.js',
   'js/media/index.js', 'js/media/audio.js', 'js/media/voice.js', 'js/media/cinematic.js', 'js/media/recorder.js', 'js/media/clips.js', 'js/core/blobstore.js', 'js/media/mixbus.js', 'js/media/espeak.js', 'js/media/piper.js', 'js/media/soundsets.js', 'js/media/ambience.js', 'js/media/synthmusic.js',
-  'lib/chess.min.js', 'lib/Tone.js', 'assets/openings.tsv', 'assets/games/classics.json',
+  'lib/chess.min.js', 'lib/Tone.js', 'assets/openings.tsv', 'assets/games/classics.json', 'assets/games/notes.json',
   'icons/icon-192.png', 'icons/icon-512.png'
 ];
 const STATIC = /\/(assets\/(audio|pieces)|lib|icons)\//;

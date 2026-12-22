@@ -4,24 +4,47 @@ import { lang } from '../core/i18n.js';
 import { toast } from '../core/toast.js';
 import { loadPGN } from '../app/session.js';
 import { closeSheet } from './sheet.js';
+import { settings } from '../core/settings.js';
+import { Timeline } from '../chess/timeline.js';
 
-let cache = null;
+let cache = null, notes = {};
 async function classics() {
     if (cache) return cache;
     const res = await fetch('assets/games/classics.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return (cache = await res.json());
+    const data = await res.json();
+    // opisy są dodatkiem: bez nich lista nadal działa
+    notes = await fetch('assets/games/notes.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    return (cache = data);
 }
 
 const tag = (pgn, name) => new RegExp(`\\[${name} "([^"]*)"\\]`).exec(pgn)?.[1] || '';
 // bez znaków diakrytycznych, żeby „spasski” i „Spasski” oraz „mysłow” i „myslow” pasowały
 const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
 
+// PGN z wplecionymi komentarzami i symbolami; klucz opisu to "18w Bd6" (numer, kolor, ruch) albo "0"
+export function withNotes(pgn, list, language) {
+    const tl = new Timeline();
+    if (!list || !tl.loadPGN(pgn)) return pgn;
+    for (const [key, [symbol, pl, en]] of Object.entries(list)) {
+        const i = key === '0' ? -1 : (parseInt(key, 10) - 1) * 2 + (/^\d+b/.test(key) ? 1 : 0);
+        tl.comments[i] = language === 'pl' ? pl : en;
+        if (symbol && i >= 0) tl.annotations[i] = symbol;
+    }
+    return tl.toPGN();
+}
+
+function load(g) {
+    if (!loadPGN(withNotes(g.pgn, notes[g.id], lang))) return;
+    if (notes[g.id]) settings.set('infoPanel', true);   // żeby opisy było widać od razu
+    closeSheet();
+}
+
 function gameButton(g) {
     const title = lang === 'pl' ? g.pl : g.en;
     const players = `${tag(g.pgn, 'White')} – ${tag(g.pgn, 'Black')}`;
-    const button = el('button', { class: 'game-item', onclick: () => { if (loadPGN(g.pgn)) closeSheet(); } },
-        el('b', {}, title),
+    const button = el('button', { class: 'game-item', onclick: () => load(g) },
+        el('b', {}, notes[g.id] ? `${title} 💬` : title),
         el('small', {}, `${players} · ${g.year} · ${tag(g.pgn, 'Result')}`));
     button.dataset.find = plain(`${g.pl} ${g.en} ${players} ${g.year}`);
     return button;
