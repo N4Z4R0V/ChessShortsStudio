@@ -14,6 +14,9 @@ export const SCHEMA = [
             { key: 'speed', type: 'range', label: 'Szybkość', min: 0.25, max: 5, step: 0.05, default: 1, format: v => `${(+v).toFixed(2)}×` },
             { key: 'progressBar', type: 'toggle', label: 'Pasek postępu partii', default: true }
         ]},
+        { title: 'Ekran', items: [
+            { key: 'keepAwake', type: 'toggle', label: 'Nie wygaszaj ekranu podczas gry', default: true }
+        ]},
         { title: 'Gra z komputerem', items: [
             { key: 'aiLevel', type: 'select', label: 'Poziom', default: 3, number: true, options: LEVELS.map(l => ({ value: l.value, label: l.label })) },
             { key: 'aiColor', type: 'select', label: 'Grasz jako', default: 'w', options: opts([['w', 'Białe'], ['b', 'Czarne']]) }
@@ -27,6 +30,7 @@ export const SCHEMA = [
     { id: 'look', title: 'Wygląd', groups: [
         { title: 'Motyw', items: [
             { key: 'theme', type: 'select', label: 'Tryb', default: 'dark', options: opts([['dark', 'Ciemny'], ['light', 'Jasny'], ['auto', 'Systemowy']]) },
+            { key: 'accentColor', type: 'accent', label: 'Kolor aplikacji', default: '#3ddc97' },
             { key: 'boardSize', type: 'range', label: 'Maks. rozmiar planszy', min: 300, max: 640, step: 10, default: 480, format: v => `${v}px` }
         ]},
         { title: 'Plansza', items: [
@@ -43,19 +47,24 @@ export const SCHEMA = [
             { type: 'fxdemo' }
         ]},
         { title: 'Ruch figur', items: [
-            { key: 'moveAnim', type: 'select', label: 'Animacja ruchu', default: 'smooth', options: opts([['smooth', 'Płynna'], ['hop', 'Skok łukiem'], ['spring', 'Sprężysta'], ['instant', 'Bez animacji']]) },
+            { key: 'moveAnim', type: 'select', label: 'Animacja ruchu', default: 'smooth', options: opts([['smooth', 'Płynna'], ['hop', 'Skok łukiem'], ['spring', 'Sprężysta'], ['spin', 'Obrót'], ['slam', 'Uderzenie z góry'], ['instant', 'Bez animacji']]) },
             { key: 'trail', type: 'toggle', label: 'Smuga za figurą', default: false },
-            { key: 'landFx', type: 'select', label: 'Po postawieniu figury', default: 'none', options: opts([['none', 'Brak'], ['ripple', 'Fala'], ['sparks', 'Iskry'], ['dust', 'Kurz']]) }
+            { key: 'pieceGlow', type: 'toggle', label: 'Poświata ruszonej figury', default: false },
+            { key: 'landFx', type: 'select', label: 'Po postawieniu figury', default: 'none', options: opts([['none', 'Brak'], ['ripple', 'Fala'], ['sparks', 'Iskry'], ['dust', 'Kurz'], ['twinkle', 'Błyski'], ['stars', 'Gwiazdki'], ['hearts', 'Serca'], ['bubbles', 'Bąbelki'], ['petals', 'Płatki']]) }
         ]},
         { title: 'Bicie', items: [
-            { key: 'captureFx', type: 'select', label: 'Efekt bicia', default: 'shards', options: opts([['none', 'Brak'], ['shards', 'Odłamki'], ['flash', 'Błysk'], ['ring', 'Fala uderzeniowa'], ['smoke', 'Dym']]) },
+            { key: 'captureFx', type: 'select', label: 'Efekt bicia', default: 'shards', options: opts([['none', 'Brak'], ['shards', 'Odłamki'], ['flash', 'Błysk'], ['ring', 'Fala uderzeniowa'], ['smoke', 'Dym'], ['explosion', 'Eksplozja'], ['flyaway', 'Zbita figura odlatuje'], ['lightning', 'Piorun'], ['stars', 'Gwiazdki'], ['hearts', 'Serca'], ['splash', 'Plusk'], ['coins', 'Monety']]) },
             { key: 'shake', type: 'toggle', label: 'Drżenie planszy przy biciu', default: true }
         ]},
         { title: 'Szach i mat', items: [
             { key: 'banners', type: 'toggle', label: 'Duży napis SZACH / MAT', default: true },
             { key: 'vignette', type: 'toggle', label: 'Czerwona poświata przy szachu', default: true },
-            { key: 'mateFx', type: 'select', label: 'Efekt przy macie', default: 'confetti', options: opts([['none', 'Brak'], ['confetti', 'Konfetti'], ['fireworks', 'Fajerwerki']]) },
+            { key: 'checkFx', type: 'select', label: 'Efekt przy szachu', default: 'alarm', options: opts([['none', 'Brak'], ['alarm', 'Czerwone kręgi'], ['zap', 'Piorun'], ['zoom', 'Przybliżenie planszy']]) },
+            { key: 'mateFx', type: 'select', label: 'Efekt przy macie', default: 'confetti', options: opts([['none', 'Brak'], ['confetti', 'Konfetti'], ['fireworks', 'Fajerwerki'], ['starfall', 'Deszcz gwiazd'], ['lovefall', 'Serca'], ['balloons', 'Balony'], ['coinfall', 'Deszcz monet'], ['storm', 'Burza z piorunami']]) },
             { key: 'fallenKing', type: 'toggle', label: 'Zamatowany król się przewraca', default: true }
+        ]},
+        { title: 'Tło nad planszą', items: [
+            { key: 'ambientFx', type: 'select', label: 'Efekt w tle', default: 'none', options: opts([['none', 'Brak'], ['snow', 'Śnieg'], ['rain', 'Deszcz'], ['petals', 'Płatki'], ['bubbles', 'Bąbelki'], ['fireflies', 'Świetliki'], ['twinkle', 'Błyski']]) }
         ]},
         { title: 'Wskazówki', items: [
             { key: 'showLastMove', type: 'toggle', label: 'Podświetl ostatni ruch', default: true },

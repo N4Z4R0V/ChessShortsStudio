@@ -17,7 +17,8 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 
 - **Panel pod planszą** (przycisk 💬): ocena silnika w pionkach, najlepsza linia, siła ostatniego ruchu oraz komentarze i symbole (!, ?, !?) z PGN lub dopisane w aplikacji; zapisują się w eksporcie PGN.
 - **Wygląd i dźwięk**: 25 plansz (także słoje, marmur, granit), 26 zestawów figur ([licencje](assets/pieces/LICENSES.md)), 12 zestawów dźwięków ruchów, 12 atmosfer i 9 utworów generowanych w aplikacji.
-- **Efekty** (osobna zakładka z podglądem): animacja ruchu (płynna, skok łukiem, sprężysta), smuga, efekty bicia i lądowania, napisy SZACH / MAT, konfetti lub fajerwerki przy macie, przewracający się król, style podświetlenia.
+- **Efekty** (osobna zakładka z podglądem): animacje ruchu, smuga i poświata figury, efekty bicia, lądowania, szacha i mata (eksplozja, piorun, konfetti, balony i inne), tło nad planszą (śnieg, deszcz, świetliki), style podświetlenia.
+- **Telefon**: ekran nie gaśnie, gdy partia się odtwarza, nagrywa lub trwa gra; własny kolor aplikacji.
 - **Słynne partie**: 58 wbudowanych klasyków (od Nieśmiertelnej partii po mecze Carlsena) z wyszukiwarką, działają offline. Każda ma opisy kluczowych ruchów po polsku i angielsku.
 - **Pobieranie partii z internetu**: ostatnie partie gracza z Lichess i Chess.com albo partia z linku Lichess, bez konta.
 - **Analiza partii**: wczytaj PGN (plik lub wklejony tekst), odtwarzaj z regulowaną szybkością, przeskakuj po liście ruchów, oceniaj ruchy (`!!`, `!`, `?` … przez przytrzymanie). Nazwa debiutu z bazy Lichess, offline. Nagłówek partii pokazuje turniej, datę, miejsce, rundę i wynik.

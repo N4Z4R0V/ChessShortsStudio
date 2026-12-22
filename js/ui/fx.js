@@ -3,29 +3,54 @@
 import { el } from '../core/util.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const COLORS = ['#3ddc97', '#ff9100', '#ffd54f', '#4fc3f7', '#ff5c8a', '#b388ff'];
+const TEXT = '\uFE0E';   // znaki jako tekst (kolorowany), nie emoji
+const STAR = '★' + TEXT, HEART = '♥' + TEXT, FLAKE = '❄' + TEXT, SPARKLE = '✦' + TEXT;
 
-function add(layer, cls, x, y, size, vars = {}, ms = 700) {
+function add(layer, cls, x, y, size, vars = {}, ms = 700, glyph = '') {
     const n = el('i', { class: 'fxp ' + cls });
-    Object.assign(n.style, { left: x + '%', top: y + '%', width: size + 'px', height: size + 'px' });
+    Object.assign(n.style, { left: x + '%', top: y + '%' });
+    if (glyph) { n.textContent = glyph; n.style.fontSize = size + 'px'; }
+    else Object.assign(n.style, { width: size + 'px', height: size + 'px' });
     for (const [k, v] of Object.entries(vars)) n.style.setProperty('--' + k, v);
     layer.append(n);
-    setTimeout(() => n.remove(), ms + 80);
+    if (ms) setTimeout(() => n.remove(), ms + 80);
     return n;
 }
 
 // count cząsteczek rozlatujących się z punktu
-function scatter(layer, cls, x, y, count, radius, size, colors, ms) {
+function scatter(layer, cls, x, y, count, radius, size, colors, ms, glyph = '') {
     for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2 + rnd(-.3, .3), r = radius * rnd(.55, 1.15);
         add(layer, cls, x, y, size * rnd(.6, 1.3), {
             dx: `${Math.cos(a) * r}px`, dy: `${Math.sin(a) * r}px`, rot: `${rnd(-360, 360)}deg`,
             c: colors[i % colors.length], t: `${ms}ms`
-        }, ms);
+        }, ms, glyph);
     }
 }
 
-export function playFx(layer, kind, x = 50, y = 50) {
+// deszcz (z góry) lub unoszenie (z dołu) przez całą planszę
+function shower(layer, cls, count, size, colors, { up = false, glyph = '' } = {}) {
+    const w = layer.clientWidth || 320;
+    for (let i = 0; i < count; i++) {
+        const ms = rnd(1500, 2600), delay = rnd(0, 600);
+        const travel = w * (layer.clientHeight && layer.clientWidth ? layer.clientHeight / layer.clientWidth : 1);
+        add(layer, cls, rnd(2, 98), up ? 106 : -6, size * rnd(.7, 1.3), {
+            dx: `${rnd(-40, 40)}px`, dy: `${(up ? -1 : 1) * travel * rnd(.85, 1.25)}px`, rot: `${up ? rnd(-20, 20) : rnd(-720, 720)}deg`,
+            c: pick(colors), t: `${ms}ms`, delay: `${delay}ms`
+        }, ms + delay, glyph);
+    }
+}
+
+function bolt(layer, x, y) {
+    const n = add(layer, 'fx-bolt', x, 0, 0, {}, 450);
+    n.style.width = (layer.clientWidth || 320) / 9 + 'px';
+    n.style.height = Math.max(y, 12) + '%';
+    add(layer, 'fx-flash', x, y, (layer.clientWidth || 320) / 4, { t: '450ms' }, 450);
+}
+
+export function playFx(layer, kind, x = 50, y = 50, { image = '' } = {}) {
     const cell = (layer.clientWidth || 320) / 8;
     switch (kind) {
         // bicie
@@ -33,22 +58,41 @@ export function playFx(layer, kind, x = 50, y = 50) {
         case 'shards': scatter(layer, 'fx-shard', x, y, 16, cell * 1.3, cell * .2, ['#fff3d6', '#ffb74d', '#ff7043', '#e0e0e0'], 620); break;
         case 'ring': add(layer, 'fx-ring', x, y, cell, { t: '550ms', c: '#ff5252' }, 550); add(layer, 'fx-ring', x, y, cell * .6, { t: '700ms', c: '#ffd54f' }, 700); break;
         case 'smoke': scatter(layer, 'fx-smoke', x, y, 9, cell * .7, cell * .8, ['#cfd3dc', '#9aa0ad'], 800); break;
+        case 'explosion': playFx(layer, 'flash', x, y); playFx(layer, 'shards', x, y); playFx(layer, 'smoke', x, y); playFx(layer, 'ring', x, y); break;
+        case 'stars': scatter(layer, 'fx-glyph', x, y, 12, cell * 1.2, cell * .42, ['#ffd54f', '#fff59d', '#ffffff'], 750, STAR); break;
+        case 'hearts': scatter(layer, 'fx-glyph', x, y, 10, cell, cell * .4, ['#ff5c8a', '#ff1744', '#ff8a80'], 850, HEART); break;
+        case 'splash': scatter(layer, 'fx-drop', x, y, 18, cell * 1.2, cell * .17, ['#4fc3f7', '#81d4fa', '#e1f5fe'], 650); add(layer, 'fx-ring', x, y, cell, { t: '550ms', c: '#4fc3f7' }, 550); break;
+        case 'coins': scatter(layer, 'fx-coin', x, y, 12, cell * 1.2, cell * .28, ['#ffca28'], 750); break;
+        case 'lightning': bolt(layer, x, y); break;
+        case 'flyaway':
+            if (image) {
+                const n = add(layer, 'fx-fly-piece', x, y, cell, { dx: `${(x < 50 ? -1 : 1) * cell * rnd(3, 5)}px`, dy: `${-cell * rnd(2, 4)}px`, rot: `${(x < 50 ? -1 : 1) * 720}deg`, t: '900ms' }, 900);
+                n.style.backgroundImage = image;
+            }
+            break;
         // lądowanie figury
         case 'ripple': add(layer, 'fx-ring', x, y, cell, { t: '500ms', c: '#ffffff' }, 500); break;
         case 'sparks': scatter(layer, 'fx-spark', x, y, 10, cell * .95, cell * .12, ['#fff59d', '#ffffff', '#ffca28'], 500); break;
         case 'dust': scatter(layer, 'fx-smoke', x, y + 4, 7, cell * .55, cell * .38, ['#d7c3a0', '#bfa880'], 550); break;
-        // mat
-        case 'confetti': {
-            const w = layer.clientWidth || 320;
-            for (let i = 0; i < 90; i++) {
-                const ms = rnd(1500, 2600);
-                add(layer, 'fx-confetti', rnd(0, 100), -4, rnd(6, 11), {
-                    dx: `${rnd(-40, 40)}px`, dy: `${w * rnd(.8, 1.2)}px`, rot: `${rnd(-720, 720)}deg`,
-                    c: COLORS[i % COLORS.length], t: `${ms}ms`, delay: `${rnd(0, 500)}ms`
-                }, ms + 500);
-            }
+        case 'bubbles': scatter(layer, 'fx-bubble', x, y, 8, cell * .8, cell * .26, ['#b3e5fc'], 800); break;
+        case 'petals': scatter(layer, 'fx-petal', x, y, 9, cell * .85, cell * .24, ['#f8bbd0', '#f48fb1', '#fce4ec'], 800); break;
+        case 'twinkle': scatter(layer, 'fx-glyph', x, y, 7, cell * .75, cell * .34, ['#ffffff', '#b3e5fc', '#ffd54f'], 700, SPARKLE); break;
+        // szach
+        case 'alarm': [0, 180, 360].forEach(d => setTimeout(() => add(layer, 'fx-ring', x, y, cell, { t: '600ms', c: '#ff1744' }, 600), d)); break;
+        case 'zap': bolt(layer, x, y); scatter(layer, 'fx-spark', x, y, 12, cell, cell * .12, ['#e1f5fe', '#4fc3f7'], 500); break;
+        case 'zoom': {
+            const host = layer.parentElement;
+            host.classList.remove('fx-zoom'); void host.offsetWidth; host.classList.add('fx-zoom');
+            setTimeout(() => host.classList.remove('fx-zoom'), 700);
             break;
         }
+        // mat
+        case 'confetti': shower(layer, 'fx-confetti', 90, 9, COLORS); break;
+        case 'starfall': shower(layer, 'fx-fallglyph', 45, cell * .5, ['#ffd54f', '#fff59d', '#ffffff'], { glyph: STAR }); break;
+        case 'lovefall': shower(layer, 'fx-fallglyph', 40, cell * .5, ['#ff5c8a', '#ff1744', '#ff8a80'], { up: true, glyph: HEART }); break;
+        case 'balloons': shower(layer, 'fx-balloon', 18, cell * .6, COLORS, { up: true }); break;
+        case 'coinfall': shower(layer, 'fx-coin fall', 45, cell * .32, ['#ffca28']); break;
+        case 'storm': [0, 260, 620, 900].forEach(d => setTimeout(() => bolt(layer, rnd(12, 88), rnd(45, 95)), d)); break;
         case 'fireworks':
             [0, 350, 700, 1050].forEach((d, i) => setTimeout(() =>
                 scatter(layer, 'fx-spark', rnd(20, 80), rnd(18, 60), 26, cell * 1.9, cell * .14, [COLORS[i], '#ffffff'], 900), d));
@@ -64,4 +108,36 @@ export function trail(layer, image, from, to) {
             { o: String(.18 + k * .35), t: '520ms', delay: `${i * 40}ms` }, 700);
         n.style.backgroundImage = image;
     }
+}
+
+// ------------------------------------------------------------ stałe tło nad planszą
+
+const AMBIENT = {
+    snow:      { every: 220, cls: 'amb-fall', glyph: FLAKE, size: .32, colors: ['#ffffff', '#e1f5fe'], ms: 6000 },
+    petals:    { every: 420, cls: 'amb-fall amb-petal', size: .2, colors: ['#f8bbd0', '#f48fb1'], ms: 6500 },
+    rain:      { every: 60, cls: 'amb-rain', size: .05, colors: ['#b3e5fc'], ms: 800 },
+    fireflies: { every: 380, cls: 'amb-firefly', size: .1, colors: ['#eeff41', '#ffd54f'], ms: 3500, inside: true },
+    twinkle:   { every: 300, cls: 'amb-twinkle', glyph: SPARKLE, size: .34, colors: ['#ffffff', '#ffd54f'], ms: 1600, inside: true },
+    bubbles:   { every: 380, cls: 'amb-rise amb-bubble', size: .24, colors: ['#b3e5fc'], ms: 5000 }
+};
+const timers = new WeakMap();
+
+export function setAmbient(layer, kind) {
+    clearInterval(timers.get(layer));
+    layer.querySelectorAll('.amb').forEach(n => n.remove());
+    const a = AMBIENT[kind];
+    if (!a) return;
+    let attached = false;
+    const timer = setInterval(() => {
+        if (!layer.isConnected) { if (attached) clearInterval(timer); return; }
+        attached = true;
+        if (document.hidden || !layer.clientWidth) return;
+        const w = layer.clientWidth, cell = w / 8, h = layer.clientHeight || w;
+        const up = a.cls.includes('amb-rise');
+        add(layer, 'amb ' + a.cls, rnd(0, 100), a.inside ? rnd(8, 92) : up ? 104 : -4, cell * a.size * rnd(.7, 1.3), {
+            c: pick(a.colors), t: `${a.ms * rnd(.8, 1.2)}ms`, dx: `${rnd(-cell, cell)}px`,
+            dy: `${a.inside ? rnd(-cell, cell) : (up ? -1 : 1) * h * 1.12}px`, rot: `${rnd(-360, 360)}deg`
+        }, a.ms * 1.2, a.glyph);
+    }, a.every);
+    timers.set(layer, timer);
 }

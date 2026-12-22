@@ -10,7 +10,7 @@ import { ICONS } from './icons.js';
 import { t } from '../core/i18n.js';
 import { findOpening } from '../chess/opening.js';
 import { analyze } from '../chess/analysis.js';
-import { playFx, trail } from './fx.js';
+import { playFx, trail, setAmbient } from './fx.js';
 
 const VALUES = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
 const START_COUNT = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
@@ -37,7 +37,22 @@ export function initStage(refs) {
         const t = settings.get('theme');
         root.dataset.theme = t === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
         document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'dark' ? '#0b0d13' : '#edf0f6');
+        applyAccent();
     };
+    let accent = settings.get('accentColor');
+    function applyAccent() {
+        const c = settings.get('accentColor'), dark = root.dataset.theme !== 'light', light = luminance(c);
+        root.style.setProperty('--accent', c);
+        root.style.setProperty('--accent-ink', light > .32 ? '#0b0d13' : '#ffffff');
+        // tekst w kolorze akcentu musi być czytelny na tle motywu
+        root.style.setProperty('--accent-text', dark ? (light < .2 ? `color-mix(in srgb, ${c} 55%, white)` : c) : `color-mix(in srgb, ${c} 62%, black)`);
+    }
+    settings.on('accentColor', (v) => {
+        // podświetlenie ruchu idzie za kolorem aplikacji, dopóki nie wybrano mu osobnego
+        if (settings.get('highlightColor') === accent) settings.set('highlightColor', v);
+        accent = v;
+        applyAccent();
+    });
     settings.on('theme', applyTheme, { run: true });
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => settings.get('theme') === 'auto' && applyTheme());
 
@@ -52,6 +67,8 @@ export function initStage(refs) {
     settings.on('highlightColor', (v) => root.style.setProperty('--hl', v), { run: true });
     settings.on('highlightStyle', (v) => { refs.board.dataset.hl = v; }, { run: true });
     settings.on('moveAnim', (v) => { refs.board.dataset.anim = v; }, { run: true });
+    settings.on('pieceGlow', (v) => refs.board.classList.toggle('piece-glow', v), { run: true });
+    settings.on('ambientFx', (v) => setAmbient(board.fxEl, v), { run: true });
     settings.on('showCoords', (v) => refs.board.classList.toggle('no-coords', !v), { run: true });
     settings.on('showEval', (v) => { refs.evalBar.hidden = !v; if (v) updateEval(); }, { run: true });
     settings.on('progressBar', (v) => { $q('#progress').hidden = !v; }, { run: true });
@@ -337,7 +354,8 @@ export function initStage(refs) {
     let fxTimers = [];
     function clearFx() {
         fxTimers.forEach(clearTimeout); fxTimers = [];
-        board.fxEl.querySelectorAll('.fxp').forEach(n => n.remove());
+        board.fxEl.querySelectorAll('.fxp:not(.amb)').forEach(n => n.remove());
+        board.piecesEl.querySelectorAll('.moved').forEach(n => n.classList.remove('moved'));
         board.piecesEl.querySelectorAll('.fallen').forEach(n => n.classList.remove('fallen'));
     }
 
@@ -354,7 +372,13 @@ export function initStage(refs) {
         if (settings.get('trail') && moving) trail(board.fxEl, moving.style.backgroundImage, board.center(ply.from), to);
         // efekty startują, gdy figura doleci na pole
         const kind = settings.get(ply.captured ? 'captureFx' : 'landFx');
-        fxTimers.push(setTimeout(() => playFx(board.fxEl, kind, to.x, to.y), 200));
+        moving?.classList.add('moved');
+        const taken = ply.captured ? `url(${pieceUrl((ply.color === 'w' ? 'b' : 'w') + ply.captured.toUpperCase())})` : '';
+        fxTimers.push(setTimeout(() => playFx(board.fxEl, kind, to.x, to.y, { image: taken }), kind === 'flyaway' ? 60 : 200));
+        if (status.check && !status.checkmate) {
+            const king = kingSquare(parseFen(timeline.fen), status.turn);
+            if (king) { const k = board.center(king); fxTimers.push(setTimeout(() => playFx(board.fxEl, settings.get('checkFx'), k.x, k.y), 250)); }
+        }
         if (status.checkmate) fxTimers.push(setTimeout(() => playFx(board.fxEl, settings.get('mateFx')), 450));
     }
     settings.on('vignette', () => setVignette(timeline.status().check));
@@ -396,6 +420,11 @@ export function initStage(refs) {
     renderPosition({ reason: 'load', ply: null });
 
     return { board, refresh, banner, clearBanner };
+}
+
+function luminance(hex) {
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
+    return .2126 * r + .7152 * g + .0722 * b;
 }
 
 function hexToRgba(hex, a) {

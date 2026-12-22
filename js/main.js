@@ -12,6 +12,8 @@ import { openGameSheet, openNewGameSheet } from './ui/game-sheet.js';
 import { restore, session, setMode, positionChanged, maybeAIMove } from './app/session.js';
 import { preloadOpenings } from './chess/opening.js';
 import { settings } from './core/settings.js';
+import { initPickers } from './ui/picker.js';
+import { initWakeLock } from './core/wake.js';
 
 if (location.protocol === 'file:') { const w = $('#file-warning'); w.innerHTML = t('Otwarto z pliku (file://). Uruchom <b>start.bat</b> i wejdź na <b>http://localhost:8080</b>.'); w.hidden = false; }
 
@@ -20,6 +22,8 @@ const hadGame = restore();
 const stage = initStage(refs);
 initEditor(stage.board);
 initInfoPanel($('#info-panel'), $('#btn-info'));
+initPickers();
+initWakeLock();
 
 $('#btn-settings').onclick = () => openSettings();
 $('#btn-game').onclick = () => openGameSheet();
