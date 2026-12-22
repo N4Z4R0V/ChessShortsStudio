@@ -4,6 +4,7 @@ import { BOARD_THEMES, PIECE_SETS } from '../core/config.js';
 import { el } from '../core/util.js';
 import { pieceUrl } from './board.js';
 import { playFx, setAmbient } from './fx.js';
+import { drawArrow } from './arrows.js';
 
 const sq = (dark, piece) => el('div', { class: 'sq ' + (dark ? 'dark' : 'light') }, ...(piece ? [piece] : []));
 
@@ -116,4 +117,25 @@ export function accentPicker(item) {
         custom.value = v;
     });
     return el('div', { class: 'set-row' }, el('span', {}, item.label), row);
+}
+
+// podświetlenie pól i strzałka na małej planszy (ruch skoczka, żeby było widać też kąt)
+export function hintPreview() {
+    const board = miniBoard([[], [], [], []].map(() => Array(8).fill(null)));
+    const cells = board.querySelectorAll('.sq');
+    const from = cells[25], to = cells[19];      // ruch skoczka o dwa pola w bok i jedno w górę
+    to.append(pieceNode('wN'));
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'arrows');
+    svg.setAttribute('viewBox', '0 0 100 50');
+    board.append(svg);
+    const wrap = el('div', { class: 'fx-demo' }, board);
+    live(wrap, ['showLastMove', 'highlightStyle', 'showArrow', 'arrowStyle', 'pieceSet'], () => {
+        board.dataset.hl = settings.get('highlightStyle');
+        for (const c of [from, to]) c.classList.toggle('last', settings.get('showLastMove'));
+        to.querySelector('b').style.backgroundImage = `url(${pieceUrl('wN')})`;
+        const show = settings.get('showArrow');
+        drawArrow(svg, show ? { x: 18.75, y: 43.75 } : null, show ? { x: 43.75, y: 31.25 } : null, settings.get('arrowStyle'));
+    });
+    return wrap;
 }

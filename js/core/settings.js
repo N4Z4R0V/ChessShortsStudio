@@ -4,6 +4,7 @@ import { AMBIENCE_OPTIONS } from '../media/ambience.js';
 import { SYNTH_TRACKS } from '../media/synthmusic.js';
 import { STORAGE, LEVELS, PIECE_SETS, BOARD_THEMES, MUSIC_LIBRARY, PIPER_OPTIONS } from './config.js';
 import { TIME_CONTROLS } from '../app/clock.js';
+import { ARROW_STYLES } from '../ui/arrows.js';
 
 const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
 
@@ -67,11 +68,13 @@ export const SCHEMA = [
             { key: 'ambientFx', type: 'select', label: 'Efekt w tle', default: 'none', options: opts([['none', 'Brak'], ['snow', 'Śnieg'], ['rain', 'Deszcz'], ['petals', 'Płatki'], ['bubbles', 'Bąbelki'], ['fireflies', 'Świetliki'], ['twinkle', 'Błyski']]) }
         ]},
         { title: 'Wskazówki', items: [
+            { type: 'hintpreview' },
             { key: 'showLastMove', type: 'toggle', label: 'Podświetl ostatni ruch', default: true },
-            { key: 'highlightStyle', type: 'select', label: 'Styl podświetlenia', default: 'fill', showIf: s => s.showLastMove, options: opts([['fill', 'Wypełnienie z ramką'], ['frame', 'Sama ramka'], ['glow', 'Pulsująca poświata']]) },
-            { key: 'highlightColor', type: 'color', label: 'Kolor podświetlenia', default: '#3ddc97' },
+            { key: 'highlightStyle', type: 'select', label: 'Styl podświetlenia', default: 'fill', showIf: s => s.showLastMove, options: opts([['fill', 'Wypełnienie z ramką'], ['frame', 'Sama ramka'], ['glow', 'Pulsująca poświata'], ['circle', 'Koło'], ['ring', 'Pierścień'], ['dot', 'Kropka'], ['corners', 'Narożniki'], ['rounded', 'Zaokrąglony kwadrat'], ['diamond', 'Romb'], ['hexagon', 'Sześciokąt'], ['star', 'Gwiazda'], ['radial', 'Miękkie światło'], ['stripes', 'Paski']]) },
+            { key: 'highlightColor', type: 'accent', label: 'Kolor podświetlenia', default: '#3ddc97' },
             { key: 'showArrow', type: 'toggle', label: 'Strzałka ostatniego ruchu', default: true },
-            { key: 'arrowColor', type: 'color', label: 'Kolor strzałki', default: '#ff9100' },
+            { key: 'arrowColor', type: 'accent', label: 'Kolor strzałki', default: '#ff9100', showIf: s => s.showArrow },
+            { key: 'arrowStyle', type: 'select', label: 'Styl strzałki', default: 'classic', showIf: s => s.showArrow, options: opts(ARROW_STYLES) },
             { key: 'showLegal', type: 'toggle', label: 'Pokaż legalne ruchy', default: true }
         ]}
     ]},

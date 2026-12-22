@@ -4,6 +4,7 @@ import { bus } from '../core/bus.js';
 import { settings } from '../core/settings.js';
 import { el } from '../core/util.js';
 import { timeline, session, canHumanMove, legalMovesFrom, needsPromotion, humanMove } from '../app/session.js';
+import { drawArrow } from './arrows.js';
 
 const FILES = 'abcdefgh';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -40,7 +41,6 @@ export class Board {
         this.arrowEl = document.createElementNS(SVG_NS, 'svg');
         this.arrowEl.setAttribute('class', 'arrows');
         this.arrowEl.setAttribute('viewBox', '0 0 100 100');
-        this.arrowEl.innerHTML = `<defs><marker id="arrowhead" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 z" fill="var(--arrow-color)"/></marker></defs>`;
         this.piecesEl = el('div', { class: 'pieces' });
         this.fxEl = el('div', { class: 'fx' });
         this.promoEl = el('div', { class: 'promo', hidden: true });
@@ -108,15 +108,9 @@ export class Board {
     }
 
     drawArrow(ply) {
-        this.arrowEl.querySelectorAll('line').forEach(l => l.remove());
-        if (!ply || !settings.get('showArrow')) return;
-        const a = this.xy(ply.from), b = this.xy(ply.to);
-        const line = document.createElementNS(SVG_NS, 'line');
-        const set = (k, v) => line.setAttribute(k, v);
-        set('x1', a.x * 12.5 + 6.25); set('y1', a.y * 12.5 + 6.25);
-        set('x2', b.x * 12.5 + 6.25); set('y2', b.y * 12.5 + 6.25);
-        set('class', 'arrow-line'); set('marker-end', 'url(#arrowhead)');
-        this.arrowEl.append(line);
+        const center = (sq) => { const p = this.xy(sq); return { x: p.x * 12.5 + 6.25, y: p.y * 12.5 + 6.25 }; };
+        const show = ply && settings.get('showArrow');
+        drawArrow(this.arrowEl, show ? center(ply.from) : null, show ? center(ply.to) : null, settings.get('arrowStyle'));
     }
 
     showHints(sq) {

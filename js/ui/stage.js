@@ -73,7 +73,7 @@ export function initStage(refs) {
     settings.on('showEval', (v) => { refs.evalBar.hidden = !v; if (v) updateEval(); }, { run: true });
     settings.on('progressBar', (v) => { $q('#progress').hidden = !v; }, { run: true });
     settings.on('pieceSet', () => { board.refreshPieceImages(); renderCards(); renderMoves(true); }, { run: false });
-    settings.on(['showLastMove', 'showArrow'], () => board.markLastMove(timeline.lastMove));
+    settings.on(['showLastMove', 'showArrow', 'arrowStyle'], () => board.markLastMove(timeline.lastMove));
     settings.on('showLegal', () => board.showHints(board.selected));
     settings.on('orientation', (v) => { board.setOrientation(v === 'black'); board.markLastMove(timeline.lastMove); renderCards(); updateEval(); }, { run: true });
 
