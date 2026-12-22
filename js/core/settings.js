@@ -28,11 +28,8 @@ export const SCHEMA = [
         ]}
     ]},
     { id: 'look', title: 'Wygląd', groups: [
-        { title: 'Motyw', items: [
-            { key: 'accentColor', type: 'accent', label: 'Kolor aplikacji', default: '#3ddc97' },
-            { key: 'boardSize', type: 'range', label: 'Maks. rozmiar planszy', min: 300, max: 640, step: 10, default: 480, format: v => `${v}px` }
-        ]},
         { title: 'Plansza', items: [
+            { key: 'boardSize', type: 'range', label: 'Maks. rozmiar planszy', min: 300, max: 640, step: 10, default: 480, format: v => `${v}px` },
             { type: 'boardpreview' },
             { key: 'boardTheme', type: 'swatches', kind: 'board', label: 'Kolory', default: 'wood', options: Object.entries(BOARD_THEMES).map(([value, t]) => ({ value, label: t.label })) },
             { key: 'pieceSet', type: 'swatches', kind: 'pieces', label: 'Figury', default: 'cburnett', options: opts(PIECE_SETS) },
@@ -159,7 +156,8 @@ export const SCHEMA = [
             { key: 'language', type: 'select', label: 'Język', default: 'en', options: [{ value: 'en', label: 'English' }, { value: 'pl', label: 'Polski' }] }
         ]},
         { title: 'Motyw', items: [
-            { key: 'theme', type: 'select', label: 'Tryb', default: 'dark', options: opts([['dark', 'Ciemny'], ['light', 'Jasny'], ['auto', 'Systemowy']]) }
+            { key: 'theme', type: 'select', label: 'Tryb', default: 'dark', options: opts([['dark', 'Ciemny'], ['light', 'Jasny'], ['auto', 'Systemowy']]) },
+            { key: 'accentColor', type: 'accent', label: 'Kolor aplikacji', default: '#3ddc97' },
         ]},
         { title: 'Wersja', items: [
             { type: 'info', id: 'version-info' }
