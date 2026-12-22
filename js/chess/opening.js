@@ -32,3 +32,31 @@ export async function findOpening(sans) {
 }
 
 export const preloadOpenings = () => { load(); };
+
+export const bare = (san) => san.replace(/[+#!?]+$/, '');
+
+// drzewo ruchów z teorii dla linii zaczynających się od `base`; weight = ile linii przechodzi przez węzeł
+export async function openingTree(base) {
+    await load();
+    if (!table) return null;
+    const root = { next: {}, weight: 0, name: '' };
+    for (const o of table) {
+        if (!base.every((san, i) => bare(o.sans[i] || '') === bare(san))) continue;
+        let node = root;
+        node.weight++;
+        for (const san of o.sans) {
+            node = node.next[bare(san)] ||= { next: {}, weight: 0, name: '' };
+            node.weight++;
+        }
+        node.name = o.name;
+    }
+    return root.weight ? root : null;
+}
+
+// wszystkie nazwy z bazy, każda z najkrótszą linią
+export async function allOpenings() {
+    await load();
+    const byName = new Map();
+    for (const o of table || []) if (!byName.has(o.name) || o.sans.length < byName.get(o.name).sans.length) byName.set(o.name, o);
+    return [...byName.values()];
+}

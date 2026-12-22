@@ -27,12 +27,13 @@ export function initTrainView(board) {
         if (!run) return;
         const total = run.line.filter((_, i) => (run.kind === 'game' ? run.line[i].color === run.side : i % 2 === 0)).length;
         const made = run.line.slice(0, run.at).filter((_, i) => (run.kind === 'game' ? run.line[i].color === run.side : i % 2 === 0)).length;
-        info.textContent = t('Ruchy: {a}/{b} · błędy: {m} · podpowiedzi: {h}', { a: made, b: total, m: run.mistakes, h: run.hints });
+        if (run.kind === 'opening') info.textContent = [run.variation, t('ruchów: {n}', { n: run.line.slice(0, run.at).filter(m => m.color === run.side).length }), t('błędy: {m} · podpowiedzi: {h}', { m: run.mistakes, h: run.hints })].filter(Boolean).join(' · ');
+        else         info.textContent = t('Ruchy: {a}/{b} · błędy: {m} · podpowiedzi: {h}', { a: made, b: total, m: run.mistakes, h: run.hints });
     }
 
     function heading(run) {
         const side = t(run.side === 'w' ? 'Grasz białymi' : 'Grasz czarnymi');
-        if (run.kind === 'game') return `${run.title || t('Partia')} · ${side}`;
+        if (run.kind !== 'puzzle') return `${run.title || t('Partia')} · ${side}`;
         const p = run.puzzle;
         const goal = p.mate ? t('Mat w {n}', { n: p.mate }) : t('Znajdź najlepszy ruch');
         const label = run.daily ? t('Zadanie dnia') : t(run.review ? 'Powtórka {n}/{all}' : 'Zadanie {n}/{all}', { n: run.index + 1, all: run.list.length });
@@ -53,7 +54,7 @@ export function initTrainView(board) {
         else if (e.state === 'good') set(t('✓ Dobrze: {m}', { m: e.san }), 'good');
         else if (e.state === 'shown') set(t('Ruch to {m}', { m: e.san }));
         else if (e.state === 'bad') {
-            set(t('✗ Błąd: {m}. Spróbuj inaczej.', { m: e.san }), 'bad');
+            set(t(run.kind === 'opening' ? '✗ {m} nie jest z teorii. Spróbuj inaczej.' : '✗ Błąd: {m}. Spróbuj inaczej.', { m: e.san }), 'bad');
             const cell = board.sqEl(e.square);
             cell?.classList.add('wrong');
             setTimeout(() => cell?.classList.remove('wrong'), 900);
@@ -65,7 +66,8 @@ export function initTrainView(board) {
             set(t(e.to ? 'Zagraj na zaznaczone pole' : 'Rusz zaznaczoną figurą'));
         } else if (e.state === 'done') {
             const clean = !run.mistakes && !run.hints;
-            set((clean ? t('🏆 Bezbłędnie!') : t('✓ Ukończone')) + (run.puzzle?.note ? ' ' + run.puzzle.note : ''), 'good');
+            const tail = run.kind === 'opening' ? ' · ' + t('Koniec linii z bazy.') : run.puzzle?.note ? ' ' + run.puzzle.note : '';
+            set((clean ? t('🏆 Bezbłędnie!') : t('✓ Ukończone')) + tail, 'good');
         }
         progress();
     });

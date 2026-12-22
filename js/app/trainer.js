@@ -6,6 +6,7 @@ import { Timeline } from '../chess/timeline.js';
 import { hasMate, forcedAfter, mateKeys, mateLine } from '../chess/mate.js';
 import { timeline, session, enterTraining, leaveTraining, playScripted, revertMove, loadPGN } from './session.js';
 import { failed, solvedClean, dailySolved } from './progress.js';
+import { openingTree, bare } from '../chess/opening.js';
 
 const SOLVED_KEY = 'css.solved.v1';
 const DELAY = 650;
@@ -81,6 +82,7 @@ function begin(next) {
     if (savedOrientation === null) savedOrientation = settings.get('orientation');
     run = { at: 0, mistakes: 0, hints: 0, busy: false, done: false, ...next };
     enterTraining(run.startFen, run.headers);
+    if (run.kind === 'opening') plan();
     settings.set('orientation', run.side === 'w' ? 'white' : 'black');
     say('turn');
     reply(900);
@@ -107,9 +109,43 @@ export function startPuzzle(list, index, opts = {}) {
     return true;
 }
 
+// ---------------------------------------------------------------- debiuty
+
+// ruch, którego teraz oczekujemy: gracz — najczęstszy z teorii, przeciwnik — losowy (częstsze częściej)
+function plan() {
+    run.line.length = run.at;
+    const entries = Object.entries(run.node.next);
+    if (!entries.length) return;
+    let pick = entries.reduce((a, b) => (b[1].weight > a[1].weight ? b : a));
+    if (timeline.chess.turn() !== run.side) {
+        let r = Math.random() * entries.reduce((sum, e) => sum + e[1].weight, 0);
+        pick = entries.find(e => (r -= e[1].weight) < 0) || pick;
+    }
+    const m = timeline.chess.moves({ verbose: true }).find(x => bare(x.san) === pick[0]);
+    if (m) run.line.push({ from: m.from, to: m.to, promotion: m.promotion, san: m.san, color: m.color });
+}
+
+// po każdym przyjętym ruchu schodzimy w drzewie
+function advance(san) {
+    run.at++;
+    if (run.kind !== 'opening') return;
+    run.node = run.node.next[bare(san)];
+    if (run.node.name) run.variation = run.node.name;
+    plan();
+}
+
+// base: ruchy SAN wybranego debiutu; side: 'w' | 'b'
+export async function startOpening(base, side, title) {
+    const tree = await openingTree(base);
+    if (!tree) return false;
+    begin({ kind: 'opening', side, base, title, tree, node: tree, line: [], variation: '', startFen: new window.Chess().fen(), headers: {} });
+    return true;
+}
+
 export const restart = () => {
     if (!run) return;
     if (run.kind === 'game') startGame(run.pgn, run.side, run.title);
+    else if (run.kind === 'opening') startOpening(run.base, run.side, run.title);
     else startPuzzle(run.list, run.index, run);
 };
 export const nextPuzzle = () => run?.kind === 'puzzle' && startPuzzle(run.list, (run.index + 1) % run.list.length, { review: run.review });
@@ -148,7 +184,7 @@ function reply(delay = DELAY) {
     run.busy = true;
     later(() => {
         playScripted(move);
-        run.at++;
+        advance(move.san);
         run.busy = false;
         if (run.at >= run.line.length) finish(); else say('turn', { reply: move.san });
     }, delay);
@@ -172,8 +208,9 @@ function attempt({ from, to, promotion }) {
     const ply = playScripted({ from, to, promotion });
     if (!ply) return null;
     const exact = ply.from === expected.from && ply.to === expected.to && (ply.promotion || '') === (expected.promotion || '');
-    if (exact || alternative(fenBefore, ply.san)) {
-        run.at++;
+    const theory = run.kind === 'opening' && !!run.node.next[bare(ply.san)];
+    if (exact || theory || alternative(fenBefore, ply.san)) {
+        advance(ply.san);
         if (run.at >= run.line.length || timeline.status().checkmate) finish();
         else { say('good', { san: ply.san }); reply(); }
     } else {
@@ -206,7 +243,7 @@ export function showMove() {
     run.shown = true;
     stumble();
     playScripted(move);
-    run.at++;
+    advance(move.san);
     if (run.at >= run.line.length) finish(); else { say('shown', { san: move.san }); reply(); }
 }
 

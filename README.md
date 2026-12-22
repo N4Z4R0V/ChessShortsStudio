@@ -28,6 +28,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 - **Film z partii** (☰): nagłówek, ruchy z opisami i zagadka „znajdź ruch” przed kluczowym momentem.
 - **Do publikacji**: style napisów, miniatura 1080×1920 i gotowy opis z hashtagami.
 - **Codzienny trening**: zadanie dnia z serią kolejnych dni i powtórki zadań z błędami.
+- **Trening debiutów**: popularne debiuty i cała baza nazw Lichess, przeciwnik zmienia warianty.
 
 Format własnych zadań: `{"puzzles":[{"title":"…","fen":"…","solution":"Qf6+ Nxf6 Be7#","mate":2}]}`. Wystarczy `fen` i `solution` (SAN albo UCI); dla mata w 1–2 zamiast rozwiązania można podać samo `mate`.
 - **Słynne partie**: 58 wbudowanych klasyków (od Nieśmiertelnej partii po mecze Carlsena) z wyszukiwarką, działają offline. Każda ma opisy kluczowych ruchów po polsku i angielsku.

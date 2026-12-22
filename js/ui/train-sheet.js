@@ -5,7 +5,8 @@ import { settings } from '../core/settings.js';
 import { toast } from '../core/toast.js';
 import { splitGames } from '../chess/timeline.js';
 import { timeline } from '../app/session.js';
-import { startGame, startPuzzle, parsePuzzles, solvedSet, puzzleId } from '../app/trainer.js';
+import { allOpenings } from '../chess/opening.js';
+import { startGame, startPuzzle, startOpening, parsePuzzles, solvedSet, puzzleId } from '../app/trainer.js';
 import { reviewState, dailyState, dailyIndex } from '../app/progress.js';
 import { openSheet, closeSheet, choiceRow } from './sheet.js';
 
@@ -118,6 +119,43 @@ function puzzleGroup() {
         el('button', { class: 'btn block', onclick: () => downloadBlob(new Blob([JSON.stringify(EXAMPLE, null, 2)], { type: 'application/json' }), 'zadania-przyklad.json') }, '💾 Przykładowy plik .json'));
 }
 
+// ---------------------------------------------------------------- debiuty
+
+const POPULAR = [
+    ['Partia włoska', 'e4 e5 Nf3 Nc6 Bc4'], ['Partia hiszpańska', 'e4 e5 Nf3 Nc6 Bb5'], ['Partia szkocka', 'e4 e5 Nf3 Nc6 d4'],
+    ['Gambit królewski', 'e4 e5 f4'], ['Obrona sycylijska', 'e4 c5'], ['Obrona francuska', 'e4 e6'], ['Obrona Caro-Kann', 'e4 c6'],
+    ['Obrona skandynawska', 'e4 d5'], ['Gambit hetmański', 'd4 d5 c4'], ['System londyński', 'd4 d5 Bf4'],
+    ['Obrona królewsko-indyjska', 'd4 Nf6 c4 g6'], ['Obrona Nimzo-indyjska', 'd4 Nf6 c4 e6 Nc3 Bb4'], ['Partia angielska', 'c4']
+];
+let openingSide = 'w';
+
+const numbered = (sans) => sans.map((san, i) => (i % 2 ? san : `${i / 2 + 1}.${san}`)).join(' ');
+
+function openingGroup() {
+    const list = el('div', { class: 'train-list' });
+    const search = el('input', { type: 'text', placeholder: 'Szukaj w bazie, np. Najdorf', autocomplete: 'off', spellcheck: 'false' });
+    let all = null;
+
+    const item = (title, sans) => el('button', { class: 'train-item', onclick: async () => begin(await startOpening(sans, openingSide, title)) },
+        el('b', {}, title), el('span', {}, numbered(sans)));
+    const show = async () => {
+        const q = search.value.trim().toLowerCase();
+        if (!q) { list.replaceChildren(...POPULAR.map(([name, moves]) => item(t(name), moves.split(' ')))); return; }
+        all ||= await allOpenings();
+        if (q !== search.value.trim().toLowerCase()) return;
+        const found = all.filter(o => o.name.toLowerCase().includes(q)).slice(0, 40);
+        list.replaceChildren(...found.map(o => item(o.name, o.sans)));
+        if (!found.length) list.append(el('div', { class: 'info' }, 'Nic nie znaleziono'));
+    };
+    search.oninput = show;
+    show();
+
+    return el('div', { class: 'group' }, el('h3', {}, 'Debiuty'),
+        el('div', { class: 'info' }, 'Graj ruchy z teorii. Przeciwnik za każdym razem może wybrać inny wariant. Nazwy w bazie są po angielsku.'),
+        choiceRow([['w', '♔ Białe'], ['b', '♚ Czarne']], openingSide, (v) => { openingSide = v; }),
+        search, list);
+}
+
 // ---------------------------------------------------------------- na dziś
 
 function todayGroup() {
@@ -137,5 +175,5 @@ function todayGroup() {
 }
 
 export function openTrainSheet() {
-    openSheet({ title: 'Trening', content: [todayGroup(), puzzleGroup(), gameGroup()] });
+    openSheet({ title: 'Trening', content: [todayGroup(), openingGroup(), puzzleGroup(), gameGroup()] });
 }
