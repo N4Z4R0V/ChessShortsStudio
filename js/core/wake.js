@@ -16,7 +16,7 @@ export function initWakeLock() {
     const wanted = () => {
         if (!settings.get('keepAwake') || document.visibilityState !== 'visible') return false;
         if (player.playing || document.body.classList.contains('is-recording') || Date.now() < lingerUntil) return true;
-        const gaming = (session.mode === 'computer' || session.mode === 'friend') && !timeline.status().over;
+        const gaming = ['computer', 'friend', 'train'].includes(session.mode) && !timeline.status().over;
         return clock.running || (gaming && Date.now() - lastActivity < IDLE_LIMIT);
     };
 

@@ -458,3 +458,21 @@ path.arrow-core { stroke: #fff; opacity: .95; }
 @keyframes arrowbead { 50% { opacity: .3; } }
 .mini-board .arrows { width: 100%; height: 100%; z-index: 4; }
 .mini-board .sq b { z-index: 3; }
+
+/* ------------------------------------------------------------ trening */
+.train-panel { flex: none; display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-radius: 12px; padding: 10px 12px; }
+.train-title { font-size: 12px; color: var(--muted); line-height: 1.35; }
+.train-msg { font-size: 16px; font-weight: 800; line-height: 1.35; min-height: 22px; }
+.train-msg.good { color: var(--accent-text); }
+.train-msg.bad { color: var(--danger); }
+.train-info { font-size: 12px; color: var(--muted); }
+.train-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.train-btns .btn { flex: 1 1 auto; }
+/* podpowiedzi silnika zdradzałyby rozwiązanie */
+body.training #info-panel, body.training #btn-info, body.training #eval, body.training #progress { display: none !important; }
+.sq.wrong::after { content: ""; position: absolute; inset: 0; background: rgba(255, 60, 60, .7) !important; box-shadow: none; clip-path: none; border: 0; border-radius: 0; animation: none !important; }
+.train-list { display: flex; flex-direction: column; gap: 4px; max-height: 230px; overflow-y: auto; flex: none; }
+.train-item { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; border: 0; border-radius: 10px; background: var(--surface-2); padding: 8px 12px; flex: none; }
+.train-item b { font-size: 14px; }
+.train-item span { font-size: 12px; color: var(--muted); }
+.train-item.done b { color: var(--accent-text); }

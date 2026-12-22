@@ -48,6 +48,7 @@ export function buildShell(root) {
         el('div', { class: 'progress', id: 'progress' }, el('i', { id: 'progress-fill' })),
         controls,
         el('div', { class: 'editor-panel chrome', id: 'editor-panel', hidden: true }),
+        el('div', { class: 'train-panel', id: 'train-panel', hidden: true }),
         el('div', { id: 'subtitle', class: 'subtitle', 'aria-live': 'polite' }),
         el('div', { id: 'info-panel', class: 'info-panel', hidden: true }),
         el('section', { class: 'moves', id: 'moves', 'aria-label': 'Lista ruchów' }));

@@ -90,7 +90,7 @@ export function initStage(refs) {
         lastReason = reason;
         const status = timeline.status();
         const map = parseFen(timeline.fen);
-        const animate = (reason === 'step' || reason === 'move') && !document.hidden;
+        const animate = (reason === 'step' || reason === 'move' || reason === 'revert') && !document.hidden;
         board.setPieces(map, { move: timeline.lastMove, animate });
         board.showHints(null);
         board.hidePromotion();
@@ -265,6 +265,7 @@ export function initStage(refs) {
     function renderControls() {
         const analyzing = session.mode === 'analyze';
         for (const b of [els.play, els.first, els.next, els.last]) b.hidden = !analyzing;
+        els.prev.hidden = session.mode === 'train';
         els.prev.disabled = timeline.atStart;
         els.first.disabled = timeline.atStart;
         els.next.disabled = timeline.atEnd;

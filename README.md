@@ -20,6 +20,9 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 - **Efekty** (osobna zakładka z podglądem): animacje ruchu, smuga i poświata figury, efekty bicia, lądowania, szacha i mata (eksplozja, piorun, konfetti, balony i inne), tło nad planszą (śnieg, deszcz, świetliki), 14 stylów strzałki i 13 stylów podświetlenia.
 - **Telefon**: ekran nie gaśnie, gdy partia się odtwarza, nagrywa lub trwa gra; własny kolor aplikacji.
 - **Zegar** w grze z kolegą i komputerem (także po starcie z edytora): od 1 do 60 minut, z premią za ruch, zatrzymywany dotknięciem.
+- **Trening** (☰ → Trening i zadania): powtarzanie wybranej partii lub pliku PGN białymi albo czarnymi (zły ruch wraca), 51 zadań na mata w 1–3 i własne zadania z pliku .json.
+
+Format własnych zadań: `{"puzzles":[{"title":"…","fen":"…","solution":"Qf6+ Nxf6 Be7#","mate":2}]}`. Wystarczy `fen` i `solution` (SAN albo UCI); dla mata w 1–2 zamiast rozwiązania można podać samo `mate`.
 - **Słynne partie**: 58 wbudowanych klasyków (od Nieśmiertelnej partii po mecze Carlsena) z wyszukiwarką, działają offline. Każda ma opisy kluczowych ruchów po polsku i angielsku.
 - **Pobieranie partii z internetu**: ostatnie partie gracza z Lichess i Chess.com albo partia z linku Lichess, bez konta.
 - **Analiza partii**: wczytaj PGN (plik lub wklejony tekst), odtwarzaj z regulowaną szybkością, przeskakuj po liście ruchów, oceniaj ruchy (`!!`, `!`, `?` … przez przytrzymanie). Nazwa debiutu z bazy Lichess, offline. Nagłówek partii pokazuje turniej, datę, miejsce, rundę i wynik.

@@ -7,7 +7,7 @@ import * as engine from '../chess/engine.js';
 import { toast } from '../core/toast.js';
 import { clock } from './clock.js';
 
-export const MODES = ['analyze', 'friend', 'computer', 'editor'];
+export const MODES = ['analyze', 'friend', 'computer', 'editor', 'train'];
 
 export const timeline = new Timeline();
 
@@ -15,7 +15,8 @@ export const session = {
     mode: 'analyze',
     humanColor: 'w',      // w trybie 'computer': kolor gracza
     thinking: false,
-    version: 0            // numer zmiany pozycji; odrzuca spóźnione odpowiedzi silnika
+    version: 0,           // numer zmiany pozycji; odrzuca spóźnione odpowiedzi silnika
+    trainer: null         // ustawia app/trainer.js (ruchy w trybie 'train')
 };
 
 let aiToken = 0;
@@ -67,7 +68,7 @@ export function go(index, { animate = true } = {}) {
     return true;
 }
 export const next = () => go(timeline.index + 1);
-export const prev = () => { if (session.mode === 'analyze' || session.mode === 'editor') return go(timeline.index - 1, { animate: false }); return undo(); };
+export const prev = () => { if (session.mode === 'train') return false; if (session.mode === 'analyze' || session.mode === 'editor') return go(timeline.index - 1, { animate: false }); return undo(); };
 
 // Cofnięcie w trybach gry: z komputerem cofamy parę ruchów, żeby tura wróciła do gracza
 export function undo() {
@@ -86,6 +87,7 @@ export function undo() {
 
 export function canHumanMove() {
     if (clock.flagged) return false;
+    if (session.mode === 'train') return !!session.trainer?.canMove();
     if (session.mode === 'friend') return true;
     if (session.mode === 'computer') return !session.thinking && timeline.chess.turn() === session.humanColor && !timeline.status().over;
     return false;
@@ -104,6 +106,7 @@ export function needsPromotion(from, to) {
 // Ruch człowieka; zwraca ply albo null
 export function humanMove(from, to, promotion) {
     if (!canHumanMove()) return null;
+    if (session.mode === 'train') return session.trainer.attempt({ from, to, promotion });
     return applyMove({ from, to, promotion });
 }
 
@@ -168,6 +171,7 @@ export function positionChanged(reason) {
 
 let saveTimer = null;
 function save() {
+    if (session.mode === 'train') return;   // trening nie nadpisuje zapisanej partii
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
         try {
@@ -246,3 +250,26 @@ window.addEventListener('pagehide', () => {
         if (s) localStorage.setItem(STORAGE.game, JSON.stringify({ ...s, clock: clock.save() }));
     } catch { /* pełny magazyn */ }
 });
+
+// ---------------------------------------------------------------- trening (app/trainer.js)
+
+export function enterTraining(startFen, headers) {
+    abortAI();
+    clearTimeout(saveTimer);
+    clock.clear();
+    session.mode = 'train';
+    timeline.reset(startFen, headers);
+    bus.emit('mode', 'train');
+    bus.emit('headers', timeline.headers);
+    positionChanged('load');
+}
+
+export function playScripted(move) {
+    const ply = timeline.play({ from: move.from, to: move.to, promotion: move.promotion });
+    if (ply) positionChanged('move');
+    return ply;
+}
+
+export function revertMove() {
+    if (timeline.takeBack(1) !== false) positionChanged('revert');
+}

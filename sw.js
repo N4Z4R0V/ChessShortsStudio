@@ -1,14 +1,14 @@
 // Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
-const VERSION = 'v26';
+const VERSION = 'v27';
 const CACHE = `css-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/main.js', 'js/core/bus.js', 'js/core/i18n.js', 'js/core/util.js', 'js/core/toast.js', 'js/core/config.js', 'js/core/settings.js', 'js/core/pwa.js',
   'js/chess/timeline.js', 'js/chess/engine.js', 'js/chess/opening.js', 'js/chess/online.js', 'js/chess/pgn.js', 'js/chess/analysis.js',
-  'js/app/session.js', 'js/app/clock.js', 'js/ui/clock-view.js', 'js/app/player.js',
+  'js/app/session.js', 'js/app/trainer.js', 'js/chess/mate.js', 'js/ui/train-view.js', 'js/ui/train-sheet.js', 'js/app/clock.js', 'js/ui/clock-view.js', 'js/app/player.js',
   'js/ui/icons.js', 'js/ui/shell.js', 'js/ui/board.js', 'js/ui/stage.js', 'js/ui/fx.js', 'js/ui/arrows.js', 'js/ui/previews.js', 'js/ui/picker.js', 'js/core/wake.js', 'js/ui/sheet.js', 'js/ui/settings-sheet.js', 'js/ui/game-sheet.js', 'js/ui/online-panel.js', 'js/ui/classics-panel.js', 'js/ui/editor.js', 'js/ui/info-panel.js',
   'js/media/index.js', 'js/media/audio.js', 'js/media/voice.js', 'js/media/cinematic.js', 'js/media/recorder.js', 'js/media/clips.js', 'js/core/blobstore.js', 'js/media/mixbus.js', 'js/media/espeak.js', 'js/media/piper.js', 'js/media/soundsets.js', 'js/media/ambience.js', 'js/media/synthmusic.js',
-  'lib/chess.min.js', 'lib/Tone.js', 'assets/openings.tsv', 'assets/games/classics.json', 'assets/games/notes.json',
+  'lib/chess.min.js', 'lib/Tone.js', 'assets/openings.tsv', 'assets/games/classics.json', 'assets/games/notes.json', 'assets/puzzles.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 const STATIC = /\/(assets\/(audio|pieces)|lib|icons)\//;

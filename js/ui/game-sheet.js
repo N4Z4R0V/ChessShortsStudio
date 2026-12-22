@@ -9,6 +9,7 @@ import { openSheet, closeSheet, choiceRow } from './sheet.js';
 import { onlinePanel } from './online-panel.js';
 import { TIME_CONTROLS } from '../app/clock.js';
 import { classicsPanel } from './classics-panel.js';
+import { openTrainSheet } from './train-sheet.js';
 
 async function copy(text, okMsg) {
     try { await navigator.clipboard.writeText(text); toast(okMsg); }
@@ -34,6 +35,7 @@ export function openGameSheet() {
     white.oninput = black.oninput = saveNames;
 
     const content = [
+        el('button', { class: 'btn block primary', onclick: () => openTrainSheet() }, '🎯 Trening i zadania'),
         el('div', { class: 'group' }, el('h3', {}, 'Wczytaj'),
             el('button', { class: 'btn block primary', onclick: () => fileInput.click() }, '📂 Otwórz plik PGN'),
             fileInput, pgn,
