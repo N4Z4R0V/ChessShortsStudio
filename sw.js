@@ -1,5 +1,5 @@
 // Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
-const VERSION = 'v36';
+const VERSION = 'v37';
 const CACHE = `css-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',

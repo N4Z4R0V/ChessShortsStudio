@@ -206,9 +206,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .choice { flex: 1; border: 2px solid var(--line); background: var(--surface-2); border-radius: 12px; padding: 12px 6px; font-weight: 700; }
 .choice.active { border-color: var(--accent); color: var(--accent-text); }
 
-#toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: var(--surface-2); color: var(--text); padding: 10px 18px; border-radius: 22px; box-shadow: var(--shadow); opacity: 0; transition: .25s; z-index: 1600; pointer-events: none; font-size: 14px; max-width: 90vw; text-align: center; }
+#toast { position: fixed; left: 50%; top: calc(10px + env(safe-area-inset-top)); transform: translate(-50%, -20px); background: var(--surface-2); color: var(--text); padding: 10px 18px; border-radius: 22px; box-shadow: var(--shadow); opacity: 0; transition: .25s; z-index: 1600; pointer-events: none; font-size: 14px; max-width: 90vw; text-align: center; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 #toast.error { background: #6d1d1d; color: #fff; }
+body.is-recording #toast { top: auto; bottom: calc(24px + env(safe-area-inset-bottom)); }
 
 /* ------------------------------------------------------------ nagrywanie, napisy, odliczanie */
 .subtitle { display: none; flex: none; width: 100%; min-height: 70px; align-items: center; justify-content: center; text-align: center; background: var(--surface); color: var(--text); padding: 8px 14px; border-radius: 12px; font-size: 17px; font-weight: 700; line-height: 1.3; }

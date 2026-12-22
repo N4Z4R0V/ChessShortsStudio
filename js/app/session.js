@@ -173,7 +173,10 @@ let saveTimer = null;
 function save() {
     if (session.mode === 'train') return;   // trening nie nadpisuje zapisanej partii
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
+    saveTimer = setTimeout(writeGame, 300);
+}
+
+function writeGame() {
         try {
             localStorage.setItem(STORAGE.game, JSON.stringify({
                 mode: session.mode === 'editor' ? 'analyze' : session.mode,
@@ -182,8 +185,7 @@ function save() {
                 moves: timeline.plies.map(p => p.from + p.to + (p.promotion || '')),
                 index: timeline.index, annotations: timeline.annotations, comments: timeline.comments, clock: clock.save()
             }));
-        } catch { /* pełny magazyn */ }
-    }, 300);
+    } catch { /* pełny magazyn */ }
 }
 
 export function restore() {
@@ -256,6 +258,7 @@ window.addEventListener('pagehide', () => {
 export function enterTraining(startFen, headers) {
     abortAI();
     clearTimeout(saveTimer);
+    if (session.mode !== 'train') writeGame();   // do tej partii wrócimy po zadaniu
     clock.clear();
     session.mode = 'train';
     timeline.reset(startFen, headers);
@@ -272,4 +275,14 @@ export function playScripted(move) {
 
 export function revertMove() {
     if (timeline.takeBack(1) !== false) positionChanged('revert');
+}
+
+// powrót do partii otwartej przed treningiem
+export function leaveTraining() {
+    abortAI();
+    if (!restore()) { session.mode = 'analyze'; timeline.reset(); }
+    bus.emit('mode', session.mode);
+    bus.emit('headers', timeline.headers);
+    positionChanged('load');
+    if (session.mode === 'computer') maybeAIMove();
 }

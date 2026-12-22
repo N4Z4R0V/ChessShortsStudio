@@ -3,7 +3,18 @@ import { bus } from '../core/bus.js';
 import { el } from '../core/util.js';
 import { ICONS } from './icons.js';
 
-let scrim = null, sheet = null, onCloseCb = null;
+let scrim = null, sheet = null, onCloseCb = null, ignorePop = false;
+
+// otwarty arkusz ma własny wpis w historii, więc „wstecz” w telefonie zamyka jego, a nie aplikację
+if (history.state?.sheet) history.replaceState(null, '');
+addEventListener('popstate', () => {
+    if (ignorePop) { ignorePop = false; return; }
+    closeSheet();
+});
+// po zamknięciu przyciskiem wpis trzeba zdjąć (chyba że zaraz otwiera się kolejny arkusz)
+const dropEntry = () => setTimeout(() => {
+    if (!sheet && history.state?.sheet) { ignorePop = true; history.back(); }
+}, 0);
 
 export function openSheet({ title, content, onClose = null, tabs = null }) {
     closeSheet();
@@ -19,6 +30,7 @@ export function openSheet({ title, content, onClose = null, tabs = null }) {
         tabs || '', body);
     document.body.append(sheet);
     document.body.classList.add('sheet-open');
+    if (!history.state?.sheet) history.pushState({ sheet: true }, '');
     onCloseCb = onClose;
     const s = sheet; setTimeout(() => { if (sheet === s) { scrim.classList.add('show'); s.classList.add('show'); } }, 20);
     return { sheet, body };
@@ -33,6 +45,7 @@ export function closeSheet() {
     setTimeout(() => s.remove(), 300);
     cb?.();
     bus.emit('sheet:closed');
+    dropEntry();
 }
 
 export const isSheetOpen = () => !!sheet;

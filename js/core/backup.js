@@ -75,7 +75,7 @@ function confirmSheet(data) {
     const box = el('input', { type: 'checkbox', checked: true, onchange: () => { withSettings = box.checked; } });
     openSheet({ title: 'Wczytaj kopię', content: [el('div', { class: 'group' },
         el('div', { class: 'info' }, t('Kopia z {d}: partie {g}, własne zadania {p}, rozwiązane {s}.', { d: String(data.date || '').slice(0, 10), g: count(data.history), p: count(data.puzzles), s: count(data.solved) })),
-        el('label', { class: 'set-row' }, el('span', {}, 'Wczytaj też ustawienia i własne dźwięki'), box),
+        el('label', { class: 'set-row inline' }, el('span', {}, 'Wczytaj też ustawienia i własne dźwięki'), el('span', { class: 'switch' }, box, el('i'))),
         el('div', { class: 'info' }, 'Partie i zadania zostaną dodane do obecnych. Nic nie zniknie.'),
         el('button', { class: 'btn block primary', onclick: async () => {
             try {

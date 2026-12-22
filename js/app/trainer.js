@@ -4,7 +4,7 @@ import { bus } from '../core/bus.js';
 import { settings } from '../core/settings.js';
 import { Timeline } from '../chess/timeline.js';
 import { hasMate, forcedAfter, mateKeys, mateLine } from '../chess/mate.js';
-import { timeline, session, enterTraining, playScripted, revertMove, loadPGN, loadFEN } from './session.js';
+import { timeline, session, enterTraining, leaveTraining, playScripted, revertMove, loadPGN } from './session.js';
 
 const SOLVED_KEY = 'css.solved.v1';
 const DELAY = 650;
@@ -112,12 +112,12 @@ export const restart = () => {
 };
 export const nextPuzzle = () => run?.kind === 'puzzle' && startPuzzle(run.list, (run.index + 1) % run.list.length);
 
-// wyjście: cała partia (albo pozycja z zadania) ląduje w analizie
+// wyjście: powtarzana partia ląduje w analizie, po zadaniu wraca to, co było otwarte wcześniej
 export function exitTraining() {
     if (!run) return;
-    const { kind, pgn, startFen } = run;
+    const { kind, pgn } = run;
     if (kind === 'game') loadPGN(pgn);
-    else { loadPGN(`[SetUp "1"]\n[FEN "${startFen}"]\n\n*`) || loadFEN(startFen); }
+    else leaveTraining();
 }
 
 // ---------------------------------------------------------------- przebieg
