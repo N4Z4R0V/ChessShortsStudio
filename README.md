@@ -20,12 +20,12 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 - **Efekty** (osobna zakładka z podglądem): animacje ruchu, smuga i poświata figury, efekty bicia, lądowania, szacha i mata (eksplozja, piorun, konfetti, balony i inne), tło nad planszą (śnieg, deszcz, świetliki), 14 stylów strzałki i 13 stylów podświetlenia.
 - **Telefon**: ekran nie gaśnie, gdy partia się odtwarza, nagrywa lub trwa gra; własny kolor aplikacji.
 - **Zegar** w grze z kolegą i komputerem (także po starcie z edytora): od 1 do 60 minut, z premią za ruch, zatrzymywany dotknięciem.
-- **Historia partii** (☰): gry z kolegą i komputerem zapisują się same.
+- **Moje partie** (☰): gry z kolegą i komputerem zapisują się same.
 - **Kopia danych** (⚙ → Aplikacja): jeden plik z historią, zadaniami, postępami i ustawieniami, do przeniesienia między telefonem a komputerem.
-- **Analiza całej partii** (☰ lub 🔍 w historii): błędy `?!`, `?`, `??`, lepsze ruchy i zadania z własnych błędów.
+- **Analiza całej partii** (☰ lub przy zapisanej partii): błędy `?!`, `?`, `??`, lepsze ruchy i zadania z własnych błędów.
 - **Trening** (☰ → Trening i zadania): powtarzanie wybranej partii lub pliku PGN białymi albo czarnymi (zły ruch wraca), 51 zadań na mata w 1–3 i własne zadania z pliku .json.
 - **Film z zadania** (🎬 w panelu zadania): nagłówek, odliczanie i rozwiązanie — do nagrania w aplikacji albo nagrywarką ekranu w telefonie.
-- **Film z partii** (🎬 przy słynnej partii albo w ☰): nagłówek, ruchy z opisami i zagadka „znajdź ruch” przed kluczowym momentem.
+- **Film z partii** (☰): nagłówek, ruchy z opisami i zagadka „znajdź ruch” przed kluczowym momentem.
 
 Format własnych zadań: `{"puzzles":[{"title":"…","fen":"…","solution":"Qf6+ Nxf6 Be7#","mate":2}]}`. Wystarczy `fen` i `solution` (SAN albo UCI); dla mata w 1–2 zamiast rozwiązania można podać samo `mate`.
 - **Słynne partie**: 58 wbudowanych klasyków (od Nieśmiertelnej partii po mecze Carlsena) z wyszukiwarką, działają offline. Każda ma opisy kluczowych ruchów po polsku i angielsku.

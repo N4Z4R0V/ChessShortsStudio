@@ -14,7 +14,7 @@ export function initPWA() {
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; bus.emit('info:refresh'); });
     window.addEventListener('appinstalled', () => { deferred = null; toast('Zainstalowano aplikację'); bus.emit('info:refresh'); });
 
-    infoProviders['backup-help'] = () => 'Zapisz albo wyślij kopię na jednym urządzeniu, a na drugim ją wczytaj. Kopia zawiera historię partii, własne zadania, postępy, ustawienia i własne dźwięki.';
+    infoProviders['backup-help'] = () => 'Zapisz albo wyślij kopię na jednym urządzeniu, a na drugim ją wczytaj. Kopia zawiera zapisane partie, własne zadania, postępy, ustawienia i własne dźwięki.';
     infoProviders['install-info'] = () => standalone() ? 'Aplikacja działa jako zainstalowana.'
         : deferred ? 'Możesz zainstalować aplikację na tym urządzeniu.'
         : 'Instalacja: w Chrome/Edge użyj menu przeglądarki → „Zainstaluj aplikację”; w Safari (iOS) „Udostępnij” → „Do ekranu początkowego”.';

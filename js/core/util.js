@@ -1,4 +1,5 @@
 import { t } from './i18n.js';
+import { withIcon } from '../ui/icons.js';
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 export const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 export const $ = (sel, root = document) => root.querySelector(sel);
@@ -19,7 +20,8 @@ export function el(tag, attrs = {}, ...children) {
     }
     for (const c of children.flat()) {
         if (c == null || c === false) continue;
-        node.append(c.nodeType ? c : document.createTextNode(typeof c === 'string' ? t(c) : String(c)));
+        if (c.nodeType) node.append(c);
+        else node.append(...(typeof c === 'string' ? withIcon(t(c)) : [String(c)]));
     }
     return node;
 }

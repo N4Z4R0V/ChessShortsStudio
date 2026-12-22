@@ -39,7 +39,7 @@ export function openGameSheet() {
 
     const content = [
         el('button', { class: 'btn block primary', onclick: () => openTrainSheet() }, '🎯 Trening i zadania'),
-        el('button', { class: 'btn block', onclick: () => openHistorySheet() }, '📜 Historia partii'),
+        el('button', { class: 'btn block', onclick: () => openHistorySheet() }, '📜 Moje partie'),
         timeline.length ? el('button', { class: 'btn block', onclick: () => openReview() }, '🔍 Analiza całej partii') : '',
         timeline.length ? el('button', { class: 'btn block', onclick: () => openGameVideoSheet() }, '🎬 Film z tej partii') : '',
         el('div', { class: 'group' }, el('h3', {}, 'Wczytaj'),

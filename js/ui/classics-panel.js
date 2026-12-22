@@ -4,7 +4,6 @@ import { lang } from '../core/i18n.js';
 import { toast } from '../core/toast.js';
 import { loadPGN } from '../app/session.js';
 import { closeSheet } from './sheet.js';
-import { openGameVideoSheet } from './video-sheet.js';
 import { settings } from '../core/settings.js';
 import { Timeline } from '../chess/timeline.js';
 
@@ -46,13 +45,10 @@ function gameButton(g) {
     const title = lang === 'pl' ? g.pl : g.en;
     const players = `${tag(g.pgn, 'White')} – ${tag(g.pgn, 'Black')}`;
     const button = el('button', { class: 'game-item', onclick: () => load(g) },
-        el('b', {}, notes[g.id] ? `${title} 💬` : title),
+        el('b', {}, title, notes[g.id] ? el('span', { class: 'mark' }, '💬') : ''),
         el('small', {}, `${players} · ${g.year} · ${tag(g.pgn, 'Result')}`));
-    // 🎬 obok partii: wczytaj i od razu przygotuj film
-    const film = el('button', { class: 'game-film', 'aria-label': 'Film z partii', title: 'Film z partii', onclick: () => { if (load(g)) openGameVideoSheet(title); } }, '🎬');
-    const row = el('div', { class: 'game-row' }, button, film);
-    row.dataset.find = plain(`${g.pl} ${g.en} ${players} ${g.year}`);
-    return row;
+    button.dataset.find = plain(`${g.pl} ${g.en} ${players} ${g.year}`);
+    return button;
 }
 
 export function classicsPanel() {

@@ -2,6 +2,7 @@
 import { bus } from '../core/bus.js';
 import { el, $ } from '../core/util.js';
 import { t } from '../core/i18n.js';
+import { withIcon } from './icons.js';
 import { training, hint, showMove, restart, nextPuzzle, exitTraining } from '../app/trainer.js';
 import { openVideoSheet } from './video-sheet.js';
 
@@ -19,7 +20,7 @@ export function initTrainView(board) {
     panel.append(el('div', { class: 'train-head' }, title, videoBtn), msg, info, el('div', { class: 'train-btns' },
         hintBtn, showBtn, btn('↺', 'Od nowa', restart), btn('⇅', 'Obróć', flip), nextBtn, btn('✕', 'Zakończ', exitTraining)));
 
-    const set = (text, kind = '') => { msg.textContent = text; msg.className = 'train-msg ' + kind; };
+    const set = (text, kind = '') => { msg.replaceChildren(...withIcon(text)); msg.className = 'train-msg ' + kind; };
 
     function progress() {
         const run = training();

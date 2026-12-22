@@ -1,5 +1,6 @@
 // Edytor pozycji: paleta bierek, FEN, strona na ruchu; stąd można zacząć grę z kolegą lub komputerem.
 import { bus } from '../core/bus.js';
+import { icon } from './icons.js';
 import { el, $ } from '../core/util.js';
 import { toast } from '../core/toast.js';
 import { START_FEN } from '../core/config.js';
@@ -24,7 +25,7 @@ export function initEditor(board) {
     for (const code of CODES) {
         if (!code) { palette.append(el('span')); continue; }
         const b = el('button', { class: 'pal-btn', dataset: { code }, 'aria-label': code, onclick: () => { tool = code; markTool(); } });
-        if (code === 'ERASE') b.textContent = '🗑'; else b.style.backgroundImage = `url(${pieceUrl(code)})`;
+        if (code === 'ERASE') b.append(icon('trash')); else b.style.backgroundImage = `url(${pieceUrl(code)})`;
         palette.append(b);
     }
     const markTool = () => palette.querySelectorAll('.pal-btn').forEach(b => b.classList.toggle('active', b.dataset.code === tool));

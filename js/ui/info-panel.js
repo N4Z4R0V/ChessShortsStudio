@@ -93,7 +93,7 @@ export function initInfoPanel(panel, toggleButton) {
         const i = timeline.index;
         const on = settings.get('infoComments');
         const symbol = i >= 0 ? timeline.annotations[i] : '';
-        const text = timeline.comments[i] || '';
+        const text = (timeline.comments[i] || '').replace(/^⚙ /, '');   // znacznik analizy nie jest pokazywany
         commentEl.textContent = '';
         commentEl.hidden = !on || !(symbol || text);
         edit.hidden = !on;

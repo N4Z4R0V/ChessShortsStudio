@@ -1,5 +1,6 @@
 // Zegary na kartach graczy. Dotknięcie zegara zatrzymuje i wznawia czas.
 import { bus } from '../core/bus.js';
+import { withIcon } from './icons.js';
 import { el, $$ } from '../core/util.js';
 import { clock } from '../app/clock.js';
 import { session, toggleClock } from '../app/session.js';
@@ -25,7 +26,7 @@ export function initClockView() {
             node.hidden = !show;
             if (!show || !color) return;
             const ms = clock.left(color);
-            node.textContent = (clock.paused ? '⏸ ' : '') + format(ms);
+            node.replaceChildren(...withIcon((clock.paused ? '⏸ ' : '') + format(ms)));
             node.classList.toggle('low', ms < 20000);
             node.classList.toggle('flag', clock.flagged === color);
         });
