@@ -1,5 +1,5 @@
 // Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
-const VERSION = 'v33';
+const VERSION = 'v34';
 const CACHE = `css-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
@@ -15,7 +15,7 @@ const STATIC = /\/(assets\/(audio|pieces)|lib|icons)\//;
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(async (c) => {
-    await c.addAll(SHELL);
+    await c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })));
     // silnik jest duży: dodajemy go „po cichu”, brak nie blokuje instalacji
     await Promise.allSettled(['lib/stockfish/stockfish-18-lite-single.js', 'lib/stockfish/stockfish-18-lite-single.wasm'].map(u => c.add(u)));
   }).then(() => self.skipWaiting()));
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || req.headers.has('range')) return;       // muzyka (Range) idzie prosto do sieci
   const url = new URL(req.url);
-  if (url.origin !== location.origin || url.pathname.includes('/assets/music/')) return;
+  if (url.origin !== location.origin || url.pathname.includes('/assets/music/') || url.searchParams.has('check')) return;
 
   if (STATIC.test(url.pathname)) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (e) => {
     })));
     return;
   }
-  e.respondWith(fetch(req).then(res => {
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return res;
   }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));

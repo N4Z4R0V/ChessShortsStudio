@@ -26,8 +26,39 @@ export function initPWA() {
         bus.emit('info:refresh');
     });
     bus.on('action:reset-settings', () => { if (confirm(t('Przywrócić wszystkie ustawienia domyślne?'))) { settings.reset(); toast('Przywrócono ustawienia'); } });
+    bus.on('action:update-app', updateApp);
 }
 import { settings } from './settings.js';
 
 infoProviders['version-info'] = () => `Chess Shorts Studio v${APP_VERSION}`;
 settings.on('language', () => setTimeout(() => location.reload(), 150));
+
+// „Sprawdź aktualizację”: porównuje wersję na serwerze, pobiera nową i przeładowuje aplikację
+let updating = false;
+async function updateApp() {
+    if (updating) return;
+    updating = true;
+    try {
+        // parametr „check” omija service workera, więc pytamy naprawdę serwer
+        const res = await fetch(`js/core/config.js?check=${Date.now()}`, { cache: 'no-store' });
+        const latest = res.ok && /APP_VERSION = '([^']+)'/.exec(await res.text())?.[1];
+        if (!latest) throw new Error('brak wersji');
+        if (latest === APP_VERSION) { toast('Masz najnowszą wersję ({v})', { vars: { v: APP_VERSION } }); return; }
+        toast('Pobieram wersję {v}…', { vars: { v: latest } });
+        const reg = await navigator.serviceWorker?.getRegistration();
+        if (reg) {
+            const switched = new Promise((resolve) => {
+                navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true });
+                setTimeout(resolve, 20000);
+            });
+            await reg.update();
+            if (reg.installing || reg.waiting) await switched;
+        }
+        location.reload();
+    } catch (e) {
+        console.warn(e);
+        toast('Nie udało się sprawdzić aktualizacji. Czy jest internet?', { error: true });
+    } finally {
+        updating = false;
+    }
+}

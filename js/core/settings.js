@@ -167,6 +167,7 @@ export const SCHEMA = [
             { key: 'accentColor', type: 'accent', label: 'Kolor aplikacji', default: '#3ddc97' },
         ]},
         { title: 'Wersja', items: [
+            { type: 'action', id: 'update-app', label: '⟳ Sprawdź aktualizację' },
             { type: 'info', id: 'version-info' }
         ]},
         { title: 'Instalacja', items: [
