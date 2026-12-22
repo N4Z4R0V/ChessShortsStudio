@@ -34,6 +34,7 @@ export function buildShell(root) {
     const controls = el('div', { class: 'controls chrome' },
         iconBtn('btn-first', 'first', 'Na początek'),
         iconBtn('btn-prev', 'prev', 'Cofnij'),
+        el('button', { class: 'btn new-game', id: 'btn-new', hidden: true }, '🔄 Nowa gra'),
         iconBtn('btn-play', 'play', 'Odtwarzaj / pauza', 'primary'),
         iconBtn('btn-next', 'next', 'Dalej'),
         iconBtn('btn-last', 'last', 'Na koniec'),

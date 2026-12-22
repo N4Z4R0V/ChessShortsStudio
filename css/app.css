@@ -142,6 +142,7 @@ button:disabled { opacity: .35; cursor: default; }
 .controls { display: flex; justify-content: center; align-items: center; gap: 6px; flex: none; }
 .controls .icon-btn { flex: 1; max-width: 70px; }
 .controls .icon-btn.primary { max-width: 90px; }
+.controls .new-game { flex: 2; max-width: 190px; white-space: nowrap; }
 
 /* ------------------------------------------------------------ lista ruchów */
 .moves { position: relative; flex: 1; min-height: 70px; overflow-y: auto; background: var(--surface); border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 3px 4px; font-size: 14px; }

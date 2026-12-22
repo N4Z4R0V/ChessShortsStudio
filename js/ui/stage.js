@@ -5,6 +5,7 @@ import { BOARD_THEMES } from '../core/config.js';
 import { $, $$, el, fmtDuration } from '../core/util.js';
 import { timeline, session, go, next, prev, setMode, MODES, annotate } from '../app/session.js';
 import { player } from '../app/player.js';
+import { clock } from '../app/clock.js';
 import { Board, parseFen, pieceUrl } from './board.js';
 import { ICONS } from './icons.js';
 import { t } from '../core/i18n.js';
@@ -116,7 +117,7 @@ export function initStage(refs) {
     }
 
     bus.on('position', renderPosition);
-    bus.on('flagged', ({ draw }) => banner(draw ? t('Remis').toUpperCase() : 'KONIEC CZASU', draw ? 'draw' : 'mate', 0));
+    bus.on('flagged', ({ draw }) => { banner(draw ? t('Remis').toUpperCase() : 'KONIEC CZASU', draw ? 'draw' : 'mate', 0); renderControls(); });
     bus.on('annotations', () => renderMoves(true));
     bus.on('headers', () => { renderCards(); renderMeta(); });
     bus.on('mode', () => {
@@ -272,6 +273,10 @@ export function initStage(refs) {
         els.last.disabled = timeline.atEnd;
         els.play.disabled = timeline.length === 0;
         els.prev.setAttribute('aria-label', t(analyzing ? 'Cofnij' : 'Cofnij ruch'));
+        const playing = session.mode === 'computer' || session.mode === 'friend';
+        const again = $q('#btn-new');
+        again.hidden = !playing;
+        again.classList.toggle('primary', playing && (timeline.status().over || !!clock.flagged));
     }
 
     function renderMeta() {
@@ -396,10 +401,12 @@ export function initStage(refs) {
     $q('#btn-next').onclick = () => next();
     $q('#btn-last').onclick = () => go(timeline.length - 1, { animate: false });
     $q('#btn-flip').onclick = () => settings.set('orientation', settings.get('orientation') === 'white' ? 'black' : 'white');
+    $q('#btn-new').onclick = () => bus.emit('ui:new-game', session.mode);
 
     $$('.mode-btn').forEach(b => b.addEventListener('click', () => {
         const mode = b.dataset.mode;
-        if (mode === session.mode) return;
+        // ponowne dotknięcie aktywnej zakładki gry też otwiera okno nowej partii
+        if (mode === session.mode && mode !== 'computer' && mode !== 'friend') return;
         if (mode === 'computer' || mode === 'friend') bus.emit('ui:new-game', mode);   // okno wyboru nowej gry
         else setMode(mode, { keepGame: true });
     }));
