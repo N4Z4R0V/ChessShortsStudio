@@ -170,6 +170,12 @@ export const SCHEMA = [
             { type: 'action', id: 'update-app', label: '⟳ Sprawdź aktualizację' },
             { type: 'info', id: 'version-info' }
         ]},
+        { title: 'Kopia i przenoszenie danych', items: [
+            { type: 'action', id: 'backup-save', label: '💾 Zapisz kopię' },
+            { type: 'action', id: 'backup-share', label: '📤 Wyślij kopię' },
+            { type: 'action', id: 'backup-load', label: '📂 Wczytaj kopię' },
+            { type: 'info', id: 'backup-help' }
+        ]},
         { title: 'Instalacja', items: [
             { type: 'info', id: 'install-info' },
             { type: 'action', id: 'install-app', label: '⬇ Zainstaluj aplikację' }

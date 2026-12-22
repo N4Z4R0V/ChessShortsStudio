@@ -17,6 +17,7 @@ import { initWakeLock } from './core/wake.js';
 import { initClockView } from './ui/clock-view.js';
 import { initTrainView } from './ui/train-view.js';
 import { initHistory } from './app/history.js';
+import { initBackup } from './core/backup.js';
 
 if (location.protocol === 'file:') { const w = $('#file-warning'); w.innerHTML = t('Otwarto z pliku (file://). Uruchom <b>start.bat</b> i wejdź na <b>http://localhost:8080</b>.'); w.hidden = false; }
 
@@ -30,6 +31,7 @@ initWakeLock();
 initClockView();
 initTrainView(stage.board);
 initHistory();
+initBackup();
 
 $('#btn-settings').onclick = () => openSettings();
 $('#btn-game').onclick = () => openGameSheet();

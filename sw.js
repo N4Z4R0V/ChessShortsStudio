@@ -1,9 +1,9 @@
 // Service worker: powłoka aplikacji sieć-najpierw (zawsze świeży kod), zasoby statyczne cache-najpierw.
-const VERSION = 'v34';
+const VERSION = 'v35';
 const CACHE = `css-${VERSION}`;
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
-  'js/main.js', 'js/core/bus.js', 'js/core/i18n.js', 'js/core/util.js', 'js/core/toast.js', 'js/core/config.js', 'js/core/settings.js', 'js/core/pwa.js',
+  'js/main.js', 'js/core/bus.js', 'js/core/i18n.js', 'js/core/util.js', 'js/core/toast.js', 'js/core/config.js', 'js/core/settings.js', 'js/core/pwa.js', 'js/core/backup.js',
   'js/chess/timeline.js', 'js/chess/engine.js', 'js/chess/opening.js', 'js/chess/online.js', 'js/chess/pgn.js', 'js/chess/analysis.js',
   'js/app/session.js', 'js/app/trainer.js', 'js/chess/mate.js', 'js/ui/train-view.js', 'js/ui/train-sheet.js', 'js/ui/video-sheet.js', 'js/app/history.js', 'js/chess/review.js', 'js/ui/history-sheet.js', 'js/ui/review-sheet.js', 'js/media/puzzle-video.js', 'js/app/clock.js', 'js/ui/clock-view.js', 'js/app/player.js',
   'js/ui/icons.js', 'js/ui/shell.js', 'js/ui/board.js', 'js/ui/stage.js', 'js/ui/fx.js', 'js/ui/arrows.js', 'js/ui/previews.js', 'js/ui/picker.js', 'js/core/wake.js', 'js/ui/sheet.js', 'js/ui/settings-sheet.js', 'js/ui/game-sheet.js', 'js/ui/online-panel.js', 'js/ui/classics-panel.js', 'js/ui/editor.js', 'js/ui/info-panel.js',
