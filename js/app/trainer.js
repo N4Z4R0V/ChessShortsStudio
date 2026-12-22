@@ -176,6 +176,9 @@ function attempt({ from, to, promotion }) {
     return ply;
 }
 
+// film z zadania sam gra ruchy, gracz nie może wtedy ruszać
+export const hold = () => { stopTimers(); if (run) run.busy = true; };
+
 // pierwsza podpowiedź: figura; druga: pole docelowe
 export function hint() {
     if (!run || run.busy || run.done) return;

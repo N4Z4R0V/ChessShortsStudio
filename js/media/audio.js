@@ -238,4 +238,12 @@ export function initAudio() {
 }
 
 export const stopAllAudio = () => { stopAmbient(); stopMusic(true); };
+export const startBackground = () => { startAmbient(); startMusic(); };
+export const endBackground = () => { stopAmbient(); endMusic(2000); };
+
+// tyknięcie odliczania (ostatnie sekundy wyżej)
+export async function playTick(high) {
+    await unlockAudio();
+    if (eng && settings.get('soundVolume') > 0) eng.piano.triggerAttackRelease(high ? 'A5' : 'A4', '32n', Tone.now());
+}
 export const MUSIC_TRACKS = MUSIC_LIBRARY;

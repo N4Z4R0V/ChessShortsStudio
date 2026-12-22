@@ -26,6 +26,7 @@ function release(res) {
     res.streams?.forEach(s => s.getTracks().forEach(t => { t.onended = null; t.stop(); }));
     res.ctx?.close().catch(() => {});
     if (res.mixed) endMix();
+    res.cleanup?.();
     document.body.classList.remove('is-recording');
     document.getElementById('rec-dot')?.classList.remove('show');
 }
@@ -45,16 +46,31 @@ function countdown(seconds, abortSignal) {
     });
 }
 
-export async function startRecording() {
+// zwykłe nagranie partii; inne filmy (np. z zadania) podają własny przebieg
+const gameJob = {
+    check: () => { if (timeline.length) return true; toast('Najpierw wczytaj partię (PGN)', { error: true }); return false; },
+    before: () => { if (session.mode !== 'analyze') setMode('analyze', { keepGame: true }); player.stop(); },
+    prepare: () => { if (settings.get('recAutoRestart')) go(-1, { animate: false }); },
+    // koniec: partia + outro + chwila ciszy
+    play: () => new Promise((resolve) => {
+        const off = bus.on('player', ({ playing, reason }) => {
+            if (playing || reason !== 'end') return;
+            off();
+            whenEnded().then(resolve);
+        });
+        player.start();
+    })
+};
+
+export async function startRecording(job = gameJob) {
     if (isRecording()) return;
     if (!navigator.mediaDevices?.getDisplayMedia || typeof MediaRecorder === 'undefined') { toast('Ta przeglądarka nie obsługuje nagrywania ekranu', { error: true }); return; }
-    if (!timeline.length) { toast('Najpierw wczytaj partię (PGN)', { error: true }); return; }
-    if (session.mode !== 'analyze') setMode('analyze', { keepGame: true });
+    if (!job.check()) return;
     closeSheet();
-    player.stop();
+    job.before();
 
     const abort = new AbortController();
-    const res = { streams: [], ctx: null, recorder: null };
+    const res = { streams: [], ctx: null, recorder: null, cleanup: job.cleanup };
     counting = { cancel: () => abort.abort() };
 
     try {
@@ -98,7 +114,7 @@ export async function startRecording() {
 
         display.getVideoTracks()[0].onended = () => { counting ? abort.abort() : finish(); };
 
-        if (settings.get('recAutoRestart')) go(-1, { animate: false });
+        job.prepare();
         const proceed = await countdown(settings.get('recDelay'), abort.signal);
         counting = null;
         if (!proceed) { release(res); toast('Anulowano nagrywanie'); return; }
@@ -116,22 +132,16 @@ export async function startRecording() {
             else toast('Nagranie jest puste', { error: true });
         };
         res.recorder = recorder;
-        active = { res, cancelled: false };
+        const run = active = { res, cancelled: false };
 
         document.body.classList.add('is-recording');
         if (settings.get('recIndicator')) document.getElementById('rec-dot').classList.add('show');
         recorder.start(1000);
         await sleep(300);
-        player.start();
-
-        // koniec: partia + outro + chwila ciszy
-        const onEnd = ({ playing, reason }) => {
-            if (playing || reason !== 'end') return;
-            off();
-            (async () => { await whenEnded(); await sleep(1500); finish(); })();
-        };
-        const off = bus.on('player', onEnd);
-        active.off = off;
+        await job.play();
+        if (active !== run) return;   // przerwane wcześniej
+        await sleep(1500);
+        if (active === run) finish();
     } catch (e) {
         counting = null;
         release(res);
@@ -144,7 +154,6 @@ export async function startRecording() {
 export function finish() {
     if (!active) return;
     const a = active;
-    a.off?.();
     player.stop('manual');
     stopAllAudio();
     stopVoice();
@@ -154,7 +163,7 @@ export function finish() {
 
 export function initRecorder() {
     initAudioInputs();
-    bus.on('action:start-recording', startRecording);
+    bus.on('action:start-recording', () => startRecording());
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         if (counting) counting.cancel(); else if (active) finish();

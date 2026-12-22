@@ -483,3 +483,18 @@ body.training #info-panel, body.training #btn-info, body.training #eval, body.tr
 .train-item b { font-size: 14px; }
 .train-item span { font-size: 12px; color: var(--muted); }
 .train-item.done b { color: var(--accent-text); }
+
+/* ------------------------------------------------------------ film z zadania */
+.train-head { display: flex; gap: 8px; align-items: flex-start; }
+.train-head .train-title { flex: 1; }
+.train-video { flex: none; }
+.pz-head { flex: none; text-align: center; }
+.pz-title { font-size: clamp(20px, 6.5vw, 30px); font-weight: 900; line-height: 1.2; color: var(--accent-text); }
+.pz-sub { font-size: 14px; color: var(--muted); }
+.pz-count { flex: none; min-height: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.pz-count b { font-size: 52px; font-weight: 900; line-height: 1; }
+.pz-bar { width: 70%; height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.pz-bar i { display: block; height: 100%; background: var(--accent); animation: pz-run linear forwards; }
+@keyframes pz-run { from { width: 100%; } to { width: 0; } }
+body.puzzle-video .train-panel, body.puzzle-video .moves-empty { display: none; }
+body.puzzle-video.training.is-recording .board-wrap { width: min(100%, calc(100dvh - 370px)); }

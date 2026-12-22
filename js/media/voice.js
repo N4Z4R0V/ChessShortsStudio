@@ -209,3 +209,28 @@ export function initVoice() {
     settings.on('subtitlesEnabled', (on) => { document.body.classList.toggle('subs-on', on); if (!on) showSubtitle(''); }, { run: true });
     window.addEventListener('pagehide', stopVoice);
 }
+
+// jedno zdanie poza partią (nagłówek filmu z zadania); czyta tylko przy włączonym lektorze
+export async function sayOnce(text) {
+    stopVoice();
+    if (!settings.get('voiceEnabled') || !text.trim()) return;
+    const my = token;
+    try {
+        if (useEspeak()) {
+            await builtinLoad();
+            const buf = await builtinSynth(text, settings.get('voiceRate'));
+            if (my === token) await playBuffer(buf, settings.get('voiceVolume'));
+        } else if (synth) {
+            await new Promise((resolve) => {
+                const u = new SpeechSynthesisUtterance(text);
+                const voice = voices().find(v => v.name === settings.get('voiceName'));
+                if (voice) { u.voice = voice; u.lang = voice.lang; }
+                u.rate = settings.get('voiceRate');
+                u.volume = settings.get('voiceVolume');
+                u.onend = u.onerror = resolve;
+                setTimeout(resolve, 8000);
+                synth.speak(u);
+            });
+        }
+    } catch (e) { console.warn('lektor', e); }
+}

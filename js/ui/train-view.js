@@ -3,6 +3,7 @@ import { bus } from '../core/bus.js';
 import { el, $ } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { training, hint, showMove, restart, nextPuzzle, exitTraining } from '../app/trainer.js';
+import { openVideoSheet } from './video-sheet.js';
 
 export function initTrainView(board) {
     const panel = $('#train-panel');
@@ -14,7 +15,8 @@ export function initTrainView(board) {
     const hintBtn = btn('💡', 'Podpowiedź', hint), showBtn = btn('👁', 'Pokaż', showMove);
     const nextBtn = btn('⏭', 'Następne', nextPuzzle, 'primary');
     const flip = () => $('#btn-flip').click();
-    panel.append(title, msg, info, el('div', { class: 'train-btns' },
+    const videoBtn = el('button', { class: 'btn small train-video', onclick: () => openVideoSheet(training()) }, '🎬 Film');
+    panel.append(el('div', { class: 'train-head' }, title, videoBtn), msg, info, el('div', { class: 'train-btns' },
         hintBtn, showBtn, btn('↺', 'Od nowa', restart), btn('⇅', 'Obróć', flip), nextBtn, btn('✕', 'Zakończ', exitTraining)));
 
     const set = (text, kind = '') => { msg.textContent = text; msg.className = 'train-msg ' + kind; };
@@ -42,7 +44,7 @@ export function initTrainView(board) {
         if (!run) return;
         title.textContent = heading(run);
         hintBtn.disabled = showBtn.disabled = run.done;
-        nextBtn.hidden = run.kind !== 'puzzle';
+        nextBtn.hidden = videoBtn.hidden = run.kind !== 'puzzle';
 
         if (e.state === 'turn') set(e.reply ? t('Przeciwnik zagrał {m}. Twój ruch.', { m: e.reply }) : t('Twój ruch'));
         else if (e.state === 'good') set(t('✓ Dobrze: {m}', { m: e.san }), 'good');
