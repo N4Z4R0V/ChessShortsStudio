@@ -97,7 +97,7 @@ export function fxDemo() {
     return wrap;
 }
 
-const ACCENTS = ['#3ddc97', '#4fc3f7', '#5b8cff', '#b388ff', '#ff5c8a', '#ff6b5e', '#ff9100', '#ffd54f', '#c6d4e1'];
+const ACCENTS = ['#3ddc97', '#4fc3f7', '#5b8cff', '#b388ff', '#ff5c8a', '#ff6b5e', '#ff9100', '#ffd54f'];
 
 export function accentPicker(item) {
     const key = item.key;

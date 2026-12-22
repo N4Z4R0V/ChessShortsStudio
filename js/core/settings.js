@@ -29,7 +29,6 @@ export const SCHEMA = [
     ]},
     { id: 'look', title: 'Wygląd', groups: [
         { title: 'Motyw', items: [
-            { key: 'theme', type: 'select', label: 'Tryb', default: 'dark', options: opts([['dark', 'Ciemny'], ['light', 'Jasny'], ['auto', 'Systemowy']]) },
             { key: 'accentColor', type: 'accent', label: 'Kolor aplikacji', default: '#3ddc97' },
             { key: 'boardSize', type: 'range', label: 'Maks. rozmiar planszy', min: 300, max: 640, step: 10, default: 480, format: v => `${v}px` }
         ]},
@@ -158,6 +157,9 @@ export const SCHEMA = [
     { id: 'app', title: 'Aplikacja', groups: [
         { title: 'Język', items: [
             { key: 'language', type: 'select', label: 'Język', default: 'en', options: [{ value: 'en', label: 'English' }, { value: 'pl', label: 'Polski' }] }
+        ]},
+        { title: 'Motyw', items: [
+            { key: 'theme', type: 'select', label: 'Tryb', default: 'dark', options: opts([['dark', 'Ciemny'], ['light', 'Jasny'], ['auto', 'Systemowy']]) }
         ]},
         { title: 'Wersja', items: [
             { type: 'info', id: 'version-info' }

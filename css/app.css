@@ -248,7 +248,8 @@ body.is-recording .chrome { display: none; }
 /* wyraźniejsze podświetlenie ostatniego ruchu (widoczne też po kompresji wideo) */
 .sq.last::after { box-shadow: inset 0 0 0 3px rgba(61, 220, 151, .9); }
 .tabs { flex: none; }
-.sheet.tall { height: 88dvh; }
+/* ustawienia sięgają tuż pod górny pasek */
+.sheet.tall { height: calc(100dvh - 60px - env(safe-area-inset-top)); max-height: none; }
 
 /* metadane partii: data · wydarzenie · miejsce / runda · wynik / debiut */
 .meta-line > span:last-child:not(:first-child) { text-align: right; }
@@ -367,11 +368,11 @@ body.info-on .subtitle.show + .info-panel { display: none; }
 @keyframes picker-fade { from { opacity: 0; } }
 
 /* ------------------------------------------------------------ kolor aplikacji */
-.accent-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.accent-dot, .set-row input.accent-custom { width: 32px; height: 32px; min-height: 0; border-radius: 50%; border: 0; padding: 0; flex: none; cursor: pointer; }
+.accent-row { display: grid; grid-template-columns: repeat(9, minmax(0, 34px)); justify-content: space-between; gap: 6px; padding: 4px 3px; }
+.accent-dot, .set-row input.accent-custom { width: 100%; height: auto; aspect-ratio: 1; min-height: 0; min-width: 0; border-radius: 50%; border: 0; padding: 0; cursor: pointer; }
 .accent-dot.active, .set-row input.accent-custom.active { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); }
 .set-row input.accent-custom { background: conic-gradient(#f44, #ff0, #4f4, #0ff, #44f, #f4f, #f44); overflow: hidden; }
-.accent-custom::-webkit-color-swatch-wrapper { padding: 9px; }
+.accent-custom::-webkit-color-swatch-wrapper { padding: 28%; }
 .accent-custom::-webkit-color-swatch { border: 2px solid #fff; border-radius: 50%; }
 
 /* ------------------------------------------------------------ pokaz efektów zostaje na widoku */
