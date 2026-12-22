@@ -9,8 +9,18 @@ export const PIECE_SETS = [
     ['cburnett', 'Standard'], ['merida', 'Merida'], ['alpha', 'Alpha'], ['pixel', 'Pixel'],
     ['fantasy', 'Fantasy'], ['california', 'California'], ['cardinal', 'Cardinal'],
     ['governor', 'Governor'], ['leipzig', 'Leipzig'], ['maestro', 'Maestro'],
-    ['tatiana', 'Tatiana'], ['reillycraig', 'Reillycraig']
+    ['tatiana', 'Tatiana'], ['reillycraig', 'Reillycraig'],
+    ['staunty', 'Staunty'], ['chessnut', 'Chessnut'], ['companion', 'Companion'], ['horsey', 'Horsey'],
+    ['fresca', 'Fresca'], ['gioco', 'Gioco'], ['celtic', 'Celtic'], ['spatial', 'Spatial'],
+    ['rhosgfx', 'RhosGFX'], ['mpchess', 'MPChess'], ['kiwen-suwi', 'Kiwen-suwi'], ['totoy', 'Totoy'],
+    ['papercut', 'Papercut'], ['anarcandy', 'Anarcandy']
 ];
+
+// tekstury pól rysowane w CSS (bez plików graficznych)
+const grain = (deg, a) => `repeating-linear-gradient(${deg}deg, rgba(60,30,5,${a}) 0 2px, transparent 2px 7px, rgba(255,240,200,${a}) 7px 8px, transparent 8px 13px)`;
+const veins = (rgb, a) => `linear-gradient(115deg, transparent 30%, rgba(${rgb},${a}) 34%, transparent 39%, transparent 62%, rgba(${rgb},${a * .6}) 64%, transparent 70%)`;
+const speckle = (rgb, a) => `radial-gradient(rgba(${rgb},${a}) 1px, transparent 1.6px) 0 0/7px 7px, radial-gradient(rgba(${rgb},${a}) 1px, transparent 1.4px) 3px 4px/11px 11px`;
+const glow = (a) => `radial-gradient(circle at 35% 30%, rgba(255,255,255,${a}), transparent 70%)`;
 
 export const BOARD_THEMES = {
     wood:        { label: 'Drewno',     light: '#f0d9b5', dark: '#b58863' },
@@ -22,7 +32,23 @@ export const BOARD_THEMES = {
     walnut:      { label: 'Orzech',     light: '#eecfa1', dark: '#8b4513' },
     violet:      { label: 'Fiolet',     light: '#e2d3e5', dark: '#7f4c8b' },
     coral:       { label: 'Koral',      light: '#fce4b2', dark: '#d18b47' },
-    tournament:  { label: 'Turniejowa', light: '#f0e6d6', dark: '#916f5d' }
+    tournament:  { label: 'Turniejowa', light: '#f0e6d6', dark: '#916f5d' },
+    midnight:    { label: 'Północ',    light: '#aab4c8', dark: '#3d4a68' },
+    mint:        { label: 'Mięta',     light: '#e6f4ea', dark: '#5faa8a' },
+    sand:        { label: 'Piaskowa',  light: '#f3e5c3', dark: '#c4a35a' },
+    steel:       { label: 'Stal',      light: '#cfd6dc', dark: '#5f6b76' },
+    chocolate:   { label: 'Czekolada', light: '#e8cfae', dark: '#6b4226' },
+    rose:        { label: 'Różana',    light: '#fbe4e8', dark: '#c46a80' },
+    cherry:      { label: 'Wiśnia',    light: '#efd9c9', dark: '#8c2f39' },
+    olive:       { label: 'Oliwkowa',  light: '#e9e7c9', dark: '#8a8a4b' },
+    neon:        { label: 'Neon',      light: '#3a3f5c', dark: '#181a2b' },
+    contrast:    { label: 'Kontrast',  light: '#ffffff', dark: '#4a4a4a' },
+    oak:         { label: 'Dąb (słoje)',    light: '#e3c08d', dark: '#a9713f', lightImg: grain(100, .07), darkImg: grain(100, .13) },
+    mahogany:    { label: 'Mahoń (słoje)',  light: '#d9a679', dark: '#7a3522', lightImg: grain(8, .08), darkImg: grain(8, .16) },
+    bamboo:      { label: 'Bambus (słoje)', light: '#efdca0', dark: '#b89248', lightImg: grain(90, .09), darkImg: grain(0, .11) },
+    marble:      { label: 'Marmur',    light: '#e9e6df', dark: '#8f9690', lightImg: veins('255,255,255', .7), darkImg: veins('255,255,255', .28) },
+    granite:     { label: 'Granit',    light: '#c9c9c6', dark: '#55575b', lightImg: speckle('0,0,0', .16), darkImg: speckle('255,255,255', .14) },
+    velvet:      { label: 'Aksamit',   light: '#d9c7e8', dark: '#4b2a63', lightImg: glow(.35), darkImg: glow(.18) }
 };
 
 export const LEVELS = [
@@ -35,7 +61,7 @@ export const LEVELS = [
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const STORAGE = { settings: 'css.settings.v1', game: 'css.game.v1' };
 
-export const APP_VERSION = '1.9.0';
+export const APP_VERSION = '1.10.0';
 
 // Głosy neuralnego lektora Piper (modele z Hugging Face: diffusionstudio/piper-voices)
 const piperPath = (lang, name, quality) => `${lang.slice(0, 2)}/${lang}/${name}/${quality}/${lang}-${name}-${quality}.onnx`;

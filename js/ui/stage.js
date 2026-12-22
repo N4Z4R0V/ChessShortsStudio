@@ -43,6 +43,7 @@ export function initStage(refs) {
     settings.on('boardTheme', (v) => {
         const t = BOARD_THEMES[v] || BOARD_THEMES.wood;
         root.style.setProperty('--sq-light', t.light); root.style.setProperty('--sq-dark', t.dark);
+        root.style.setProperty('--sq-light-img', t.lightImg || 'none'); root.style.setProperty('--sq-dark-img', t.darkImg || 'none');
     }, { run: true });
     settings.on('highlightColor', (v) => root.style.setProperty('--last-move', hexToRgba(v, 0.45)), { run: true });
     settings.on('arrowColor', (v) => root.style.setProperty('--arrow-color', v), { run: true });

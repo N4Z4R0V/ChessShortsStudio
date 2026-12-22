@@ -1,4 +1,7 @@
 // Ustawienia: jeden schemat jest źródłem prawdy dla wartości domyślnych, zapisu i panelu ustawień.
+import { SOUND_SET_OPTIONS } from '../media/soundsets.js';
+import { AMBIENCE_OPTIONS } from '../media/ambience.js';
+import { SYNTH_TRACKS } from '../media/synthmusic.js';
 import { STORAGE, LEVELS, PIECE_SETS, BOARD_THEMES, MUSIC_LIBRARY, PIPER_OPTIONS } from './config.js';
 
 const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
@@ -40,7 +43,7 @@ export const SCHEMA = [
     ]},
     { id: 'sound', title: 'Dźwięk', groups: [
         { title: 'Dźwięki ruchów', items: [
-            { key: 'soundTheme', type: 'select', label: 'Zestaw', default: 'classic', options: opts([['classic', 'Klasyczny'], ['piano', 'Pianino'], ['asmr', 'ASMR (drewno)'], ['scifi', 'Sci-Fi'], ['bubbles', 'Bąbelki']]) },
+            { key: 'soundTheme', type: 'select', label: 'Zestaw', default: 'classic', options: opts([['classic', 'Klasyczny'], ['piano', 'Pianino'], ['asmr', 'ASMR (drewno)'], ['scifi', 'Sci-Fi'], ['bubbles', 'Bąbelki'], ...SOUND_SET_OPTIONS]) },
             { key: 'soundVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.8, format: v => `${Math.round(v * 100)}%` }
         ]},
         { title: 'Dźwięki gry (tylko zestaw klasyczny)', showIf: s => s.soundTheme === 'classic', items: [
@@ -50,13 +53,13 @@ export const SCHEMA = [
             { type: 'clip', key: 'sfxVolMate', fileId: 'sfx-mate', label: 'Mat', min: 0, max: 1, step: 0.01, default: 1, format: v => `${Math.round(v * 100)}%` }
         ]},
         { title: 'Atmosfera', items: [
-            { key: 'ambientTheme', type: 'select', label: 'Tło', default: 'none', options: opts([['none', 'Brak'], ['drone', 'Drone (kosmos)'], ['rain', 'Deszcz'], ['wind', 'Wiatr'], ['vinyl', 'Winyl (lo-fi)']]) },
+            { key: 'ambientTheme', type: 'select', label: 'Tło', default: 'none', options: opts([['none', 'Brak'], ...AMBIENCE_OPTIONS]) },
             { key: 'ambientVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` }
         ]},
         { title: 'Muzyka w tle', items: [
             { key: 'musicEnabled', type: 'toggle', label: 'Włącz muzykę', default: false },
             { key: 'musicTrack', type: 'select', label: 'Utwór', default: 'none',
-              options: () => [{ value: 'none', label: '— wybierz —' }, ...MUSIC_LIBRARY.map(m => ({ value: m.file, label: m.label })), { value: 'custom', label: 'Własny plik' }] },
+              options: () => [{ value: 'none', label: '— wybierz —' }, ...MUSIC_LIBRARY.map(m => ({ value: m.file, label: m.label })), ...SYNTH_TRACKS.map(m => ({ value: m.id, label: m.label })), { value: 'custom', label: 'Własny plik' }] },
             { type: 'action', id: 'pick-music', label: '🎵 Wybierz własny plik' },
             { key: 'musicVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` }
         ]}

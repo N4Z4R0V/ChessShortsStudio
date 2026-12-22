@@ -6,6 +6,9 @@ import { toast } from '../core/toast.js';
 import { timeline } from '../app/session.js';
 import { tapElement } from './mixbus.js';
 import { clipUrl } from './clips.js';
+import { playSoundSet } from './soundsets.js';
+import { startAmbience } from './ambience.js';
+import { createSynthTrack } from './synthmusic.js';
 
 const SFX_VOL = { move: 'sfxVolMove', capture: 'sfxVolCapture', check: 'sfxVolCheck', mate: 'sfxVolMate' };
 
@@ -31,8 +34,6 @@ export function unlockAudio() {
             wood: new Tone.MembraneSynth({ pitchDecay: 0.02, octaves: 2, envelope: { attack: 0.001, decay: 0.18, sustain: 0, release: 0.1 } }).connect(bus_),
             scifi: new Tone.FMSynth({ harmonicity: 3, modulationIndex: 8, envelope: { attack: 0.005, decay: 0.25, sustain: 0, release: 0.2 }, modulation: { type: 'square' } }).connect(bus_),
             bubble: new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.05 } }).connect(bus_),
-            drone: new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'sine' }, envelope: { attack: 3, decay: 1, sustain: 1, release: 4 } }).connect(reverb),
-            noise: null, noiseFilter: null,
             swoosh: new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 0.5, decay: 0.4, sustain: 0, release: 0.3 } }).connect(new Tone.Filter(1800, 'bandpass').connect(reverb)),
             impact: new Tone.MembraneSynth({ pitchDecay: 0.08, octaves: 6, envelope: { attack: 0.001, decay: 0.9, sustain: 0, release: 0.6 } }).connect(reverb),
             chord: new Tone.PolySynth(Tone.Synth, { oscillator: { type: 'sawtooth' }, envelope: { attack: 0.4, decay: 0.5, sustain: 0.4, release: 1.8 } }).connect(new Tone.Filter(1400, 'lowpass').connect(reverb))
@@ -47,8 +48,7 @@ function applyVolumes() {
     if (!eng) return;
     const v = db(settings.get('soundVolume'));
     for (const k of ['piano', 'wood', 'scifi', 'bubble']) eng[k].volume.value = v;
-    eng.drone.volume.value = db(settings.get('ambientVolume')) - 8;
-    if (eng.noise) eng.noise.volume.value = db(settings.get('ambientVolume')) - 10;
+    ambient?.setVolume(db(settings.get('ambientVolume')));
     eng.swoosh.volume.value = -8; eng.impact.volume.value = -4; eng.chord.volume.value = -14;
 }
 
@@ -72,6 +72,8 @@ export function playMoveSound(ply, status) {
     const theme = settings.get('soundTheme');
     if (theme === 'classic' || !Tone) return classic(kind);
     if (!eng) { unlockAudio().then(() => eng && playMoveSound(ply, status)); return; }
+
+    if (playSoundSet(theme, kind, ply.to.charCodeAt(0) - 97, db(vol))) return;
 
     const col = ply.to.charCodeAt(0) - 97;
     const now = Tone.now();
@@ -108,7 +110,7 @@ export async function playIntroChord() { await unlockAudio(); eng?.chord.trigger
 
 // ---------------------------------------------------------------- atmosfera
 
-let ambientOn = false, ambientNodes = [];
+let ambientOn = false, ambient = null;
 
 async function startAmbient() {
     const theme = settings.get('ambientTheme');
@@ -116,25 +118,12 @@ async function startAmbient() {
     await unlockAudio();
     stopAmbient();
     ambientOn = true;
-    const vol = db(settings.get('ambientVolume'));
-    if (theme === 'drone') {
-        eng.drone.volume.value = vol - 8;
-        eng.drone.triggerAttack(['C2', 'G2', 'D3']);
-        ambientNodes.push(() => eng.drone.releaseAll());
-    } else {
-        const cfg = { rain: ['pink', 800], wind: ['brown', 400], vinyl: ['white', 3000] }[theme];
-        const filter = new Tone.Filter(cfg[1], theme === 'vinyl' ? 'highpass' : 'lowpass').toDestination();
-        const noise = new Tone.Noise(cfg[0]).connect(filter);
-        noise.volume.value = vol - 10;
-        eng.noise = noise;
-        noise.start();
-        ambientNodes.push(() => { noise.stop(); noise.dispose(); filter.dispose(); eng.noise = null; });
-    }
+    ambient = startAmbience(theme, db(settings.get('ambientVolume')));
 }
 function stopAmbient() {
     ambientOn = false;
-    for (const fn of ambientNodes) { try { fn(); } catch { /* już zatrzymane */ } }
-    ambientNodes = [];
+    ambient?.stop();
+    ambient = null;
 }
 
 // ---------------------------------------------------------------- muzyka w tle
@@ -146,6 +135,7 @@ export function musicSource() {
     const t = settings.get('musicTrack');
     if (t === 'custom') return customUrl;
     if (t === 'none') return null;
+    if (t.startsWith('synth:')) return t;
     return `assets/music/${encodeURIComponent(t)}`;
 }
 
@@ -166,10 +156,11 @@ function startMusic() {
     if (!settings.get('musicEnabled')) return;
     const src = musicSource();
     if (!src) return;
-    music = new Audio(src);
+    music = src.startsWith('synth:') ? createSynthTrack(src) : new Audio(src);
+    if (!music) return;
     music.loop = true;
     music.volume = 0;
-    tapElement(music);
+    if (!music.synth) tapElement(music);
     music.play().catch(() => toast('Nie można odtworzyć muzyki', { error: true }));
     fadeTo(music, settings.get('musicVolume'), 1500);
 }
@@ -192,13 +183,13 @@ function endMusic(ms = 2000) {
     if (!m) return;
     const f = { audio: m };
     fading.add(f);
-    fadeTo(m, 0, ms, () => { m.pause(); fading.delete(f); });
-    f.stop = () => { clearInterval(m._fade); m.pause(); };
+    fadeTo(m, 0, ms, () => { m.pause(); m.dispose?.(); fading.delete(f); });
+    f.stop = () => { clearInterval(m._fade); m.pause(); m.dispose?.(); };
 }
 
 function stopMusic(immediate = true) {
     if (!immediate) return endMusic();
-    if (music) { clearInterval(music._fade); music.pause(); music = null; }
+    if (music) { clearInterval(music._fade); music.pause(); music.dispose?.(); music = null; }
     for (const f of fading) f.stop?.();
     fading.clear();
 }
