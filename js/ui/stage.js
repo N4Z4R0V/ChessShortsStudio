@@ -10,6 +10,7 @@ import { ICONS } from './icons.js';
 import { t } from '../core/i18n.js';
 import { findOpening } from '../chess/opening.js';
 import { analyze } from '../chess/analysis.js';
+import { playFx, trail } from './fx.js';
 
 const VALUES = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
 const START_COUNT = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
@@ -48,6 +49,9 @@ export function initStage(refs) {
     settings.on('highlightColor', (v) => root.style.setProperty('--last-move', hexToRgba(v, 0.45)), { run: true });
     settings.on('arrowColor', (v) => root.style.setProperty('--arrow-color', v), { run: true });
     settings.on('boardSize', (v) => root.style.setProperty('--board-max', v + 'px'), { run: true });
+    settings.on('highlightColor', (v) => root.style.setProperty('--hl', v), { run: true });
+    settings.on('highlightStyle', (v) => { refs.board.dataset.hl = v; }, { run: true });
+    settings.on('moveAnim', (v) => { refs.board.dataset.anim = v; }, { run: true });
     settings.on('showCoords', (v) => refs.board.classList.toggle('no-coords', !v), { run: true });
     settings.on('showEval', (v) => { refs.evalBar.hidden = !v; if (v) updateEval(); }, { run: true });
     settings.on('progressBar', (v) => { $q('#progress').hidden = !v; }, { run: true });
@@ -75,11 +79,13 @@ export function initStage(refs) {
         board.hidePromotion();
         board.markLastMove(timeline.lastMove);
         board.markCheck(status.check ? kingSquare(map, status.turn) : null);
+        clearFx();
+        if (status.checkmate && settings.get('fallenKing')) board.pieceEls.get(kingSquare(map, status.turn))?.classList.add('fallen');
         refresh(status);
 
         if ((reason === 'step' || reason === 'move') && ply) effects(ply, status);
         else { clearBanner(); setVignette(status.check && !status.checkmate); }
-        if (status.over) banner(t(status.checkmate ? 'MAT' : status.reason).toUpperCase(), status.checkmate ? 'mate' : 'draw', 0);
+        if (status.over && settings.get('banners')) banner(t(status.checkmate ? 'MAT' : status.reason).toUpperCase(), status.checkmate ? 'mate' : 'draw', 0);
     }
 
     function refresh(status = timeline.status()) {
@@ -328,13 +334,28 @@ export function initStage(refs) {
     function clearBanner() { clearTimeout(bannerTimer); bannerEl.classList.remove('show'); }
     function setVignette(on) { refs.board.classList.toggle('in-check', !!on && settings.get('vignette')); }
 
+    let fxTimers = [];
+    function clearFx() {
+        fxTimers.forEach(clearTimeout); fxTimers = [];
+        board.fxEl.querySelectorAll('.fxp').forEach(n => n.remove());
+        board.piecesEl.querySelectorAll('.fallen').forEach(n => n.classList.remove('fallen'));
+    }
+
     function effects(ply, status) {
         clearBanner();
         setVignette(status.check && !status.checkmate);
-        if (status.check && !status.checkmate) banner('SZACH', 'check');
+        if (status.check && !status.checkmate && settings.get('banners')) banner('SZACH', 'check');
         if (ply.captured && settings.get('shake')) {
             refs.board.classList.remove('shake'); void refs.board.offsetWidth; refs.board.classList.add('shake');
         }
+        if (document.hidden) return;
+        const to = board.center(ply.to);
+        const moving = board.pieceEls.get(ply.to);
+        if (settings.get('trail') && moving) trail(board.fxEl, moving.style.backgroundImage, board.center(ply.from), to);
+        // efekty startują, gdy figura doleci na pole
+        const kind = settings.get(ply.captured ? 'captureFx' : 'landFx');
+        fxTimers.push(setTimeout(() => playFx(board.fxEl, kind, to.x, to.y), 200));
+        if (status.checkmate) fxTimers.push(setTimeout(() => playFx(board.fxEl, settings.get('mateFx')), 450));
     }
     settings.on('vignette', () => setVignette(timeline.status().check));
 

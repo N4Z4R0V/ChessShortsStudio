@@ -152,7 +152,7 @@ export class Board {
                     cand = same[0];
                 }
             }
-            if (cand) { used.add(cand); this.place(cand, sq); keep.set(sq, cand); continue; }
+            if (cand) { used.add(cand); if (animate && cand.dataset.sq !== sq) this.hop(cand); this.place(cand, sq); keep.set(sq, cand); continue; }
 
             const node = el('div', { class: 'piece', dataset: { code } });
             node.style.backgroundImage = `url(${pieceUrl(code)})`;
@@ -170,6 +170,13 @@ export class Board {
         this.pieceEls = keep;
         if (!animate) setTimeout(() => this.piecesEl.classList.remove('no-anim'), 50);
     }
+
+    hop(node) {
+        node.classList.remove('hop'); void node.offsetWidth; node.classList.add('hop');
+    }
+
+    // środek pola w procentach planszy (dla efektów)
+    center(sq) { const { x, y } = this.xy(sq); return { x: x * 12.5 + 6.25, y: y * 12.5 + 6.25 }; }
 
     refreshPieceImages() {
         for (const node of this.pieceEls.values()) node.style.backgroundImage = `url(${pieceUrl(node.dataset.code)})`;

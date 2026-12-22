@@ -4,6 +4,7 @@ import { el } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { SCHEMA, settings } from '../core/settings.js';
 import { openSheet } from './sheet.js';
+import { boardPreview, swatches, fxDemo } from './previews.js';
 
 // Moduły mogą podać dynamiczne opcje (np. lista głosów)
 export const dynamicOptions = {};
@@ -72,6 +73,10 @@ function buildItem(item) {
     if (item.type === 'action') {
         return el('button', { class: 'btn block ' + (item.variant || ''), onclick: () => bus.emit('action:' + item.id) }, item.label);
     }
+
+    if (item.type === 'boardpreview') return boardPreview();
+    if (item.type === 'fxdemo') return fxDemo();
+    if (item.type === 'swatches') return swatches(item);
 
     const key = item.key, value = settings.get(key);
     if (item.type === 'toggle') {

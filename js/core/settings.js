@@ -17,6 +17,11 @@ export const SCHEMA = [
         { title: 'Gra z komputerem', items: [
             { key: 'aiLevel', type: 'select', label: 'Poziom', default: 3, number: true, options: LEVELS.map(l => ({ value: l.value, label: l.label })) },
             { key: 'aiColor', type: 'select', label: 'Grasz jako', default: 'w', options: opts([['w', 'Białe'], ['b', 'Czarne']]) }
+        ]},
+        { title: 'Panel pod planszą', items: [
+            { key: 'infoPanel', type: 'toggle', label: 'Pokaż panel z informacjami o partii', default: false },
+            { key: 'infoEval', type: 'toggle', label: 'Ocena silnika i najlepsza linia', default: true, showIf: s => s.infoPanel },
+            { key: 'infoComments', type: 'toggle', label: 'Komentarze i symbole ruchów', default: true, showIf: s => s.infoPanel }
         ]}
     ]},
     { id: 'look', title: 'Wygląd', groups: [
@@ -25,25 +30,40 @@ export const SCHEMA = [
             { key: 'boardSize', type: 'range', label: 'Maks. rozmiar planszy', min: 300, max: 640, step: 10, default: 480, format: v => `${v}px` }
         ]},
         { title: 'Plansza', items: [
-            { key: 'boardTheme', type: 'select', label: 'Kolory', default: 'wood', options: Object.entries(BOARD_THEMES).map(([value, t]) => ({ value, label: t.label })) },
-            { key: 'pieceSet', type: 'select', label: 'Figury', default: 'cburnett', options: opts(PIECE_SETS) },
+            { type: 'boardpreview' },
+            { key: 'boardTheme', type: 'swatches', kind: 'board', label: 'Kolory', default: 'wood', options: Object.entries(BOARD_THEMES).map(([value, t]) => ({ value, label: t.label })) },
+            { key: 'pieceSet', type: 'swatches', kind: 'pieces', label: 'Figury', default: 'cburnett', options: opts(PIECE_SETS) },
             { key: 'orientation', type: 'select', label: 'Orientacja', default: 'white', options: opts([['white', 'Białe na dole'], ['black', 'Czarne na dole']]) },
             { key: 'showCoords', type: 'toggle', label: 'Współrzędne', default: true },
             { key: 'showEval', type: 'toggle', label: 'Pasek oceny', default: true }
         ]},
-        { title: 'Wskazówki i efekty', items: [
+    ]},
+    { id: 'fx', title: 'Efekty', groups: [
+        { title: 'Podgląd efektów', items: [
+            { type: 'fxdemo' }
+        ]},
+        { title: 'Ruch figur', items: [
+            { key: 'moveAnim', type: 'select', label: 'Animacja ruchu', default: 'smooth', options: opts([['smooth', 'Płynna'], ['hop', 'Skok łukiem'], ['spring', 'Sprężysta'], ['instant', 'Bez animacji']]) },
+            { key: 'trail', type: 'toggle', label: 'Smuga za figurą', default: false },
+            { key: 'landFx', type: 'select', label: 'Po postawieniu figury', default: 'none', options: opts([['none', 'Brak'], ['ripple', 'Fala'], ['sparks', 'Iskry'], ['dust', 'Kurz']]) }
+        ]},
+        { title: 'Bicie', items: [
+            { key: 'captureFx', type: 'select', label: 'Efekt bicia', default: 'shards', options: opts([['none', 'Brak'], ['shards', 'Odłamki'], ['flash', 'Błysk'], ['ring', 'Fala uderzeniowa'], ['smoke', 'Dym']]) },
+            { key: 'shake', type: 'toggle', label: 'Drżenie planszy przy biciu', default: true }
+        ]},
+        { title: 'Szach i mat', items: [
+            { key: 'banners', type: 'toggle', label: 'Duży napis SZACH / MAT', default: true },
+            { key: 'vignette', type: 'toggle', label: 'Czerwona poświata przy szachu', default: true },
+            { key: 'mateFx', type: 'select', label: 'Efekt przy macie', default: 'confetti', options: opts([['none', 'Brak'], ['confetti', 'Konfetti'], ['fireworks', 'Fajerwerki']]) },
+            { key: 'fallenKing', type: 'toggle', label: 'Zamatowany król się przewraca', default: true }
+        ]},
+        { title: 'Wskazówki', items: [
             { key: 'showLastMove', type: 'toggle', label: 'Podświetl ostatni ruch', default: true },
+            { key: 'highlightStyle', type: 'select', label: 'Styl podświetlenia', default: 'fill', showIf: s => s.showLastMove, options: opts([['fill', 'Wypełnienie z ramką'], ['frame', 'Sama ramka'], ['glow', 'Pulsująca poświata']]) },
             { key: 'highlightColor', type: 'color', label: 'Kolor podświetlenia', default: '#3ddc97' },
             { key: 'showArrow', type: 'toggle', label: 'Strzałka ostatniego ruchu', default: true },
             { key: 'arrowColor', type: 'color', label: 'Kolor strzałki', default: '#ff9100' },
-            { key: 'showLegal', type: 'toggle', label: 'Pokaż legalne ruchy', default: true },
-            { key: 'shake', type: 'toggle', label: 'Drżenie planszy przy biciu', default: true },
-            { key: 'vignette', type: 'toggle', label: 'Czerwona poświata przy szachu', default: true }
-        ]},
-        { title: 'Panel pod planszą', items: [
-            { key: 'infoPanel', type: 'toggle', label: 'Pokaż panel z informacjami o partii', default: false },
-            { key: 'infoEval', type: 'toggle', label: 'Ocena silnika i najlepsza linia', default: true, showIf: s => s.infoPanel },
-            { key: 'infoComments', type: 'toggle', label: 'Komentarze i symbole ruchów', default: true, showIf: s => s.infoPanel }
+            { key: 'showLegal', type: 'toggle', label: 'Pokaż legalne ruchy', default: true }
         ]}
     ]},
     { id: 'sound', title: 'Dźwięk', groups: [

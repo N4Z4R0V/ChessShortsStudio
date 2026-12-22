@@ -17,6 +17,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 
 - **Panel pod planszą** (przycisk 💬): ocena silnika w pionkach, najlepsza linia, siła ostatniego ruchu oraz komentarze i symbole (!, ?, !?) z PGN lub dopisane w aplikacji; zapisują się w eksporcie PGN.
 - **Wygląd i dźwięk**: 25 plansz (także słoje, marmur, granit), 26 zestawów figur ([licencje](assets/pieces/LICENSES.md)), 12 zestawów dźwięków ruchów, 12 atmosfer i 9 utworów generowanych w aplikacji.
+- **Efekty** (osobna zakładka z podglądem): animacja ruchu (płynna, skok łukiem, sprężysta), smuga, efekty bicia i lądowania, napisy SZACH / MAT, konfetti lub fajerwerki przy macie, przewracający się król, style podświetlenia.
 - **Słynne partie**: 58 wbudowanych klasyków (od Nieśmiertelnej partii po mecze Carlsena) z wyszukiwarką, działają offline. Każda ma opisy kluczowych ruchów po polsku i angielsku.
 - **Pobieranie partii z internetu**: ostatnie partie gracza z Lichess i Chess.com albo partia z linku Lichess, bez konta.
 - **Analiza partii**: wczytaj PGN (plik lub wklejony tekst), odtwarzaj z regulowaną szybkością, przeskakuj po liście ruchów, oceniaj ruchy (`!!`, `!`, `?` … przez przytrzymanie). Nazwa debiutu z bazy Lichess, offline. Nagłówek partii pokazuje turniej, datę, miejsce, rundę i wynik.
@@ -30,7 +31,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
   - **głosy systemu**: najnaturalniejsze, ale przeglądarka nie nagrywa ich z karty.
 - **Nagrywanie** do MP4/WebM: odliczanie, jakość do 25 Mb/s, ukryty interfejs i powiększona plansza, opcjonalne wejście audio. Dźwięk (muzyka, ruchy, efekty, lektor) jest miksowany wewnątrz aplikacji, więc nie zależy od udostępniania dźwięku karty.
 - **Intro i outro** (portrety graczy lub plakat, własne teksty i obrazy).
-- Język interfejsu: angielski (domyślnie) i polski. Motywy: ciemny, jasny, systemowy; 10 motywów planszy, 12 zestawów figur.
+- Język interfejsu: angielski (domyślnie) i polski. Motywy: ciemny, jasny, systemowy; 26 motywów planszy, 26 zestawów figur, wybieranych z podglądem.
 
 ## Jak nagrać film
 

@@ -311,3 +311,42 @@ body.is-recording .ip-eval { font-size: 20px; }
 body.info-on .subtitle:not(.show) { display: none; }
 body.info-on .subtitle.show + .info-panel { display: none; }
 .icon-btn#btn-info.active { color: var(--accent-text); }
+
+/* ------------------------------------------------------------ podglądy w ustawieniach */
+.preview-wrap { position: sticky; top: 0; z-index: 5; background: var(--surface); padding-bottom: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mini-board { position: relative; width: 100%; max-width: 300px; display: grid; grid-template-columns: repeat(8, 1fr); border-radius: 8px; overflow: hidden; }
+.mini-board .sq { aspect-ratio: 1; }
+.mini-board .sq b { position: absolute; inset: 0; background: center/92% no-repeat; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; max-height: 190px; overflow-y: auto; padding: 2px; }
+.swatch { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 2px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 10px; min-width: 0; cursor: pointer; }
+.swatch span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swatch.active { border-color: var(--accent); }
+.swatch-art { display: grid; grid-template-columns: 1fr 1fr; width: 40px; height: 40px; border-radius: 5px; overflow: hidden; }
+.swatch-art .sq b { position: absolute; inset: 0; background: center/100% no-repeat; }
+
+/* ------------------------------------------------------------ efekty */
+.board[data-anim="instant"] .piece { transition: opacity .2s; }
+.board[data-anim="spring"] .piece { transition-timing-function: cubic-bezier(.34, 1.7, .55, 1), ease; }
+.board[data-anim="hop"] .piece.hop { animation: hop var(--move-ms, .34s) ease-in-out; z-index: 20; }
+.board[data-anim="hop"] .piece { transition-duration: var(--move-ms, .34s), .2s; }
+@keyframes hop { 50% { translate: 0 -38%; scale: 1.2; filter: drop-shadow(0 10px 6px rgba(0, 0, 0, .4)); } }
+.piece.fallen { rotate: 82deg; transition: transform var(--move-ms, .26s), rotate .7s cubic-bezier(.5, 0, .9, .5) .35s; }
+.board[data-hl="frame"] .sq.last::after { background: none; box-shadow: inset 0 0 0 4px var(--hl); }
+.board[data-hl="glow"] .sq.last::after { background: none; animation: hlglow 1.2s ease-in-out infinite alternate; }
+.board[data-hl="fill"] .sq.last::after { box-shadow: inset 0 0 0 3px var(--hl); }
+@keyframes hlglow { from { box-shadow: inset 0 0 6px 1px var(--hl); } to { box-shadow: inset 0 0 18px 6px var(--hl); } }
+
+.fxp { position: absolute; display: block; translate: -50% -50%; pointer-events: none; animation: var(--t, .6s) ease-out var(--delay, 0s) both; }
+.fx-shard { background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 75%); animation-name: fx-fly; }
+.fx-spark { background: var(--c); border-radius: 50%; box-shadow: 0 0 8px 2px var(--c); animation-name: fx-fly; }
+.fx-smoke { background: radial-gradient(circle, var(--c) 0%, transparent 70%); border-radius: 50%; animation-name: fx-smoke; }
+.fx-flash { background: radial-gradient(circle, #fff 0%, rgba(255, 213, 79, .85) 30%, transparent 70%); border-radius: 50%; animation-name: fx-flash; }
+.fx-ring { border: 3px solid var(--c); border-radius: 50%; animation-name: fx-ring; }
+.fx-confetti { background: var(--c); animation-name: fx-fall; animation-timing-function: cubic-bezier(.3, .2, .7, 1); }
+.fx-ghost { background: center/92% no-repeat; animation-name: fx-ghost; }
+@keyframes fx-fly { from { transform: none; opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.2); opacity: 0; } }
+@keyframes fx-smoke { from { transform: scale(.4); opacity: .85; } to { transform: translate(var(--dx), var(--dy)) scale(1.5); opacity: 0; } }
+@keyframes fx-flash { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.2); opacity: 0; } }
+@keyframes fx-ring { from { transform: scale(.3); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+@keyframes fx-fall { from { transform: none; opacity: 1; } 80% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+@keyframes fx-ghost { from { opacity: var(--o); } to { opacity: 0; } }
