@@ -304,6 +304,8 @@ body.is-recording .moves { flex: 1; font-size: 16px; }
 .ip-edit { position: absolute; right: 6px; top: 6px; border: 0; background: none; padding: 4px; min-width: 30px; min-height: 30px; font-size: 16px; }
 body.info-on .board-wrap { width: min(100%, var(--board-max), calc(100dvh - 430px)); }
 body.info-on.is-recording .board-wrap { width: min(100%, calc(100dvh - 350px)); }
+/* w treningu nie ma panelu oceny ani rzędu przycisków, więc plansza może być większa */
+body.training .board-wrap, body.training.info-on .board-wrap { width: min(100%, var(--board-max), calc(100dvh - 370px)); }
 body.is-recording .info-panel { font-size: 15px; padding-right: 12px; max-height: 170px; }
 body.is-recording .ip-comment { font-size: 17px; }
 body.is-recording .ip-eval { font-size: 20px; }
@@ -460,14 +462,19 @@ path.arrow-core { stroke: #fff; opacity: .95; }
 .mini-board .sq b { z-index: 3; }
 
 /* ------------------------------------------------------------ trening */
-.train-panel { flex: none; display: flex; flex-direction: column; gap: 6px; background: var(--surface); border-radius: 12px; padding: 10px 12px; }
+.train-panel { flex: none; display: flex; flex-direction: column; gap: 4px; background: var(--surface); border-radius: 12px; padding: 8px 10px; }
 .train-title { font-size: 12px; color: var(--muted); line-height: 1.35; }
 .train-msg { font-size: 16px; font-weight: 800; line-height: 1.35; min-height: 22px; }
 .train-msg.good { color: var(--accent-text); }
 .train-msg.bad { color: var(--danger); }
 .train-info { font-size: 12px; color: var(--muted); }
-.train-btns { display: flex; flex-wrap: wrap; gap: 6px; }
-.train-btns .btn { flex: 1 1 auto; }
+.train-btns { display: flex; gap: 4px; margin-top: 2px; }
+.train-btns .btn { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 5px 0; border-radius: 10px; }
+.train-btns .btn i { font-style: normal; font-size: 15px; line-height: 1.1; }
+.train-btns .btn span { font-size: 10px; line-height: 1.2; white-space: nowrap; }
+/* obracanie planszy jest w panelu, więc osobny rząd przycisków znika */
+/* nazwa partii jest w panelu, więc nagłówek oddaje miejsce planszy */
+body.training .controls, body.training .meta { display: none; }
 /* podpowiedzi silnika zdradzałyby rozwiązanie */
 body.training #info-panel, body.training #btn-info, body.training #eval, body.training #progress { display: none !important; }
 .sq.wrong::after { content: ""; position: absolute; inset: 0; background: rgba(255, 60, 60, .7) !important; box-shadow: none; clip-path: none; border: 0; border-radius: 0; animation: none !important; }

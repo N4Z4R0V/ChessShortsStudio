@@ -9,11 +9,13 @@ export function initTrainView(board) {
     const title = el('div', { class: 'train-title' });
     const msg = el('div', { class: 'train-msg', role: 'status' });
     const info = el('div', { class: 'train-info' });
-    const btn = (label, fn, cls = '') => el('button', { class: 'btn small ' + cls, onclick: fn }, label);
-    const hintBtn = btn('💡 Podpowiedź', hint), showBtn = btn('👁 Pokaż ruch', showMove);
-    const nextBtn = btn('⏭ Następne', nextPuzzle, 'primary');
+    // ikona z małym podpisem: wszystkie przyciski mieszczą się w jednym rzędzie
+    const btn = (icon, label, fn, cls = '') => el('button', { class: 'btn small ' + cls, onclick: fn }, el('i', {}, icon), el('span', {}, label));
+    const hintBtn = btn('💡', 'Podpowiedź', hint), showBtn = btn('👁', 'Pokaż', showMove);
+    const nextBtn = btn('⏭', 'Następne', nextPuzzle, 'primary');
+    const flip = () => $('#btn-flip').click();
     panel.append(title, msg, info, el('div', { class: 'train-btns' },
-        hintBtn, showBtn, btn('↺ Od nowa', restart), nextBtn, btn('✕ Zakończ', exitTraining)));
+        hintBtn, showBtn, btn('↺', 'Od nowa', restart), btn('⇅', 'Obróć', flip), nextBtn, btn('✕', 'Zakończ', exitTraining)));
 
     const set = (text, kind = '') => { msg.textContent = text; msg.className = 'train-msg ' + kind; };
 
