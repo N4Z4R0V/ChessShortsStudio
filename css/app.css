@@ -415,3 +415,12 @@ body.info-on .subtitle.show + .info-panel { display: none; }
 @keyframes amb-move { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); } }
 .amb-rain { --rot: 0deg !important; }
 @keyframes amb-glow { from { opacity: 0; transform: scale(.4); } 50% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+
+/* ------------------------------------------------------------ zegar */
+.p-clock { flex: none; min-width: 66px; border: 0; border-radius: 8px; background: var(--surface-2); padding: 3px 8px; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; }
+.player.turn .p-clock { background: var(--accent); color: var(--accent-ink); }
+.player .p-clock.low { color: var(--danger); }
+.player.turn .p-clock.low { background: var(--danger); color: #fff; }
+.player .p-clock.flag { background: var(--danger); color: #fff; }
+.p-diff + .p-clock { margin-left: 4px; }
+body.is-recording .p-clock { font-size: 22px; }

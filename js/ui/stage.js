@@ -116,6 +116,7 @@ export function initStage(refs) {
     }
 
     bus.on('position', renderPosition);
+    bus.on('flagged', () => banner('KONIEC CZASU', 'mate', 0));
     bus.on('annotations', () => renderMoves(true));
     bus.on('headers', () => { renderCards(); renderMeta(); });
     bus.on('mode', () => {

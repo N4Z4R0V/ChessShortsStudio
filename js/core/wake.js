@@ -4,6 +4,7 @@ import { bus } from './bus.js';
 import { settings } from './settings.js';
 import { timeline, session } from '../app/session.js';
 import { player } from '../app/player.js';
+import { clock } from '../app/clock.js';
 
 const IDLE_LIMIT = 10 * 60 * 1000;   // porzucona gra nie trzyma ekranu bez końca
 const LINGER = 20 * 1000;            // po końcu odtwarzania (mat, outro)
@@ -16,7 +17,7 @@ export function initWakeLock() {
         if (!settings.get('keepAwake') || document.visibilityState !== 'visible') return false;
         if (player.playing || document.body.classList.contains('is-recording') || Date.now() < lingerUntil) return true;
         const gaming = (session.mode === 'computer' || session.mode === 'friend') && !timeline.status().over;
-        return gaming && Date.now() - lastActivity < IDLE_LIMIT;
+        return clock.running || (gaming && Date.now() - lastActivity < IDLE_LIMIT);
     };
 
     async function update() {

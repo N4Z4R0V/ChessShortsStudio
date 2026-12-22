@@ -5,6 +5,7 @@ import { STORAGE, START_FEN } from '../core/config.js';
 import { Timeline } from '../chess/timeline.js';
 import * as engine from '../chess/engine.js';
 import { toast } from '../core/toast.js';
+import { clock } from './clock.js';
 
 export const MODES = ['analyze', 'friend', 'computer', 'editor'];
 
@@ -26,6 +27,7 @@ export function setMode(mode, { fen = null, keepGame = false } = {}) {
     abortAI();
     session.mode = mode;
     if (mode === 'computer') session.humanColor = settings.get('aiColor');
+    if ((mode === 'friend' || mode === 'computer') && !keepGame) clock.newGame(settings.get('timeControl'));
 
     if (fen) timeline.loadFEN(fen);
     else if (!keepGame && (mode === 'friend' || mode === 'computer')) timeline.reset();
@@ -41,6 +43,7 @@ export function setMode(mode, { fen = null, keepGame = false } = {}) {
 export function loadPGN(text) {
     abortAI();
     if (!timeline.loadPGN(text)) { toast('Nie udało się odczytać PGN', { error: true }); return false; }
+    clock.clear();
     if (session.mode !== 'analyze') { session.mode = 'analyze'; bus.emit('mode', 'analyze'); }
     bus.emit('headers', timeline.headers);
     positionChanged('load');
@@ -72,6 +75,8 @@ export function undo() {
     abortAI();
     timeline.takeBack(1);
     if (session.mode === 'computer' && !timeline.atStart && timeline.chess.turn() !== session.humanColor) timeline.takeBack(1);
+    clock.undo(timeline.length);
+    delete timeline.headers.Result;
     positionChanged('jump');
     maybeAIMove();
     return true;
@@ -80,6 +85,7 @@ export function undo() {
 // ---------------------------------------------------------------- ruchy
 
 export function canHumanMove() {
+    if (clock.flagged) return false;
     if (session.mode === 'friend') return true;
     if (session.mode === 'computer') return !session.thinking && timeline.chess.turn() === session.humanColor && !timeline.status().over;
     return false;
@@ -104,6 +110,7 @@ export function humanMove(from, to, promotion) {
 function applyMove(move) {
     const ply = timeline.play(move);
     if (!ply) return null;
+    clock.moved(ply.color, timeline.length);
     positionChanged('move');
     maybeAIMove();
     return ply;
@@ -120,6 +127,7 @@ function abortAI() {
 export function maybeAIMove() {
     if (session.mode !== 'computer') return;
     const st = timeline.status();
+    if (clock.flagged) return;
     if (st.over || timeline.chess.turn() === session.humanColor) return;
 
     const token = ++aiToken;
@@ -132,7 +140,9 @@ export function maybeAIMove() {
         if (token !== aiToken) return;
         let move = null;
         try {
-            move = await engine.bestMove(fen, settings.get('aiLevel'));
+            // z zegarem komputer nie może myśleć dłużej, niż mu zostało
+            const budget = clock.active ? Math.max(50, clock.left(timeline.chess.turn()) / 30) : Infinity;
+            move = await engine.bestMove(fen, settings.get('aiLevel'), budget);
         } catch (e) {
             if (e?.message === 'cancelled') return;
             console.warn('Silnik niedostępny, losowy ruch:', e?.message);
@@ -152,6 +162,7 @@ export function positionChanged(reason) {
     session.version++;
     bus.emit('position', { reason, ply: timeline.lastMove });
     bus.emit('status', timeline.status());
+    clock.sync(tickingSide());
     save();
 }
 
@@ -165,7 +176,7 @@ function save() {
                 humanColor: session.humanColor,
                 startFen: timeline.startFen, headers: timeline.headers,
                 moves: timeline.plies.map(p => p.from + p.to + (p.promotion || '')),
-                index: timeline.index, annotations: timeline.annotations, comments: timeline.comments
+                index: timeline.index, annotations: timeline.annotations, comments: timeline.comments, clock: clock.save()
             }));
         } catch { /* pełny magazyn */ }
     }, 300);
@@ -184,6 +195,7 @@ export function restore() {
         timeline.comments = s.comments || {};
         session.mode = ['analyze', 'friend', 'computer'].includes(s.mode) ? s.mode : 'analyze';
         session.humanColor = s.humanColor || 'w';
+        clock.restore(s.clock);
         return true;
     } catch { return false; }
 }
@@ -202,3 +214,32 @@ export function setComment(index, text) {
     bus.emit('annotations');
     save();
 }
+
+// ---------------------------------------------------------------- zegar
+
+// czas płynie w trwającej grze, od pierwszego ruchu
+function tickingSide() {
+    const game = session.mode === 'friend' || session.mode === 'computer';
+    return game && timeline.length && !timeline.status().over ? timeline.chess.turn() : null;
+}
+
+export function toggleClock() {
+    clock.togglePause(tickingSide());
+    save();
+}
+
+bus.on('flag', (loser) => {
+    abortAI();
+    timeline.headers.Result = loser === 'w' ? '0-1' : '1-0';
+    positionChanged('jump');
+    bus.emit('flagged', loser);
+});
+
+// czas zapisuje się także przy zamykaniu aplikacji
+window.addEventListener('pagehide', () => {
+    if (!clock.active) return;
+    try {
+        const s = JSON.parse(localStorage.getItem(STORAGE.game) || 'null');
+        if (s) localStorage.setItem(STORAGE.game, JSON.stringify({ ...s, clock: clock.save() }));
+    } catch { /* pełny magazyn */ }
+});

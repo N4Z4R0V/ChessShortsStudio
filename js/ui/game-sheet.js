@@ -7,6 +7,7 @@ import { toast } from '../core/toast.js';
 import { timeline, session, loadPGN, loadFEN, setMode } from '../app/session.js';
 import { openSheet, closeSheet, choiceRow } from './sheet.js';
 import { onlinePanel } from './online-panel.js';
+import { TIME_CONTROLS } from '../app/clock.js';
 import { classicsPanel } from './classics-panel.js';
 
 async function copy(text, okMsg) {
@@ -59,6 +60,9 @@ export function openNewGameSheet(mode, { fen = null } = {}) {
     const level = el('select', { onchange: () => settings.set('aiLevel', level.value) });
     for (const l of LEVELS) level.append(el('option', { value: l.value }, l.label));
     level.value = String(settings.get('aiLevel'));
+    const time = el('select', { onchange: () => settings.set('timeControl', time.value) });
+    for (const [value, label] of TIME_CONTROLS) time.append(el('option', { value }, label));
+    time.value = settings.get('timeControl');
 
     const content = [];
     if (mode === 'computer') {
@@ -69,6 +73,7 @@ export function openNewGameSheet(mode, { fen = null } = {}) {
     } else {
         content.push(el('div', { class: 'info' }, 'Dwóch graczy na jednym urządzeniu. Ruchy białych i czarnych wykonujecie na zmianę.'));
     }
+    content.push(el('div', { class: 'group' }, el('h3', {}, 'Czas na partię'), time));
     content.push(el('div', { class: 'row' },
         el('button', { class: 'btn primary', onclick: () => {
             closeSheet();
@@ -76,7 +81,7 @@ export function openNewGameSheet(mode, { fen = null } = {}) {
                 if (color === 'r') color = Math.random() < .5 ? 'w' : 'b';
                 settings.set('aiColor', color);
                 setMode('computer', fen ? { fen } : {});
-            } else setMode('friend');
+            } else setMode('friend', fen ? { fen } : {});
         } }, 'Rozpocznij grę')));
     openSheet({ title: mode === 'computer' ? 'Gra z komputerem' : 'Gra z kolegą', content });
 }

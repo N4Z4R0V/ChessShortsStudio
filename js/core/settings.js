@@ -3,6 +3,7 @@ import { SOUND_SET_OPTIONS } from '../media/soundsets.js';
 import { AMBIENCE_OPTIONS } from '../media/ambience.js';
 import { SYNTH_TRACKS } from '../media/synthmusic.js';
 import { STORAGE, LEVELS, PIECE_SETS, BOARD_THEMES, MUSIC_LIBRARY, PIPER_OPTIONS } from './config.js';
+import { TIME_CONTROLS } from '../app/clock.js';
 
 const opts = (pairs) => pairs.map(([value, label]) => ({ value, label }));
 
@@ -16,6 +17,9 @@ export const SCHEMA = [
         ]},
         { title: 'Ekran', items: [
             { key: 'keepAwake', type: 'toggle', label: 'Nie wygaszaj ekranu podczas gry', default: true }
+        ]},
+        { title: 'Zegar (gra z kolegą i komputerem)', items: [
+            { key: 'timeControl', type: 'select', label: 'Czas na partię', default: 'none', options: opts(TIME_CONTROLS) }
         ]},
         { title: 'Gra z komputerem', items: [
             { key: 'aiLevel', type: 'select', label: 'Poziom', default: 3, number: true, options: LEVELS.map(l => ({ value: l.value, label: l.label })) },

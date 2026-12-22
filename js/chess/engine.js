@@ -101,9 +101,9 @@ function submit(job) {
 
 // ---- API ----
 
-export async function bestMove(fen, level = 3) {
+export async function bestMove(fen, level = 3, maxMs = Infinity) {
     const cfg = LEVELS.find(l => l.value === level) || LEVELS[2];
-    const job = await submit({ kind: 'move', fen, skill: cfg.skill, movetime: cfg.movetime });
+    const job = await submit({ kind: 'move', fen, skill: cfg.skill, movetime: Math.round(Math.min(cfg.movetime, maxMs)) });
     return job.bestmove;
 }
 

@@ -14,6 +14,7 @@ import { preloadOpenings } from './chess/opening.js';
 import { settings } from './core/settings.js';
 import { initPickers } from './ui/picker.js';
 import { initWakeLock } from './core/wake.js';
+import { initClockView } from './ui/clock-view.js';
 
 if (location.protocol === 'file:') { const w = $('#file-warning'); w.innerHTML = t('Otwarto z pliku (file://). Uruchom <b>start.bat</b> i wejdź na <b>http://localhost:8080</b>.'); w.hidden = false; }
 
@@ -24,6 +25,7 @@ initEditor(stage.board);
 initInfoPanel($('#info-panel'), $('#btn-info'));
 initPickers();
 initWakeLock();
+initClockView();
 
 $('#btn-settings').onclick = () => openSettings();
 $('#btn-game').onclick = () => openGameSheet();
