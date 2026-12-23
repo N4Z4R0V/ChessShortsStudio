@@ -45,6 +45,7 @@ const EN = {
     'Nagrywanie rozpocznie się za chwilę · Esc anuluje': 'Recording will start shortly · Esc cancels', 'Anulowano nagrywanie': 'Recording cancelled',
     'Zapisano nagranie': 'Recording saved', 'Nagranie jest puste': 'The recording is empty',
     'Ocena i komentarze': 'Evaluation and comments', 'Panel pod planszą': 'Panel under the board', 'Pokaż panel z informacjami o partii': 'Show the game info panel', 'Ocena silnika i najlepsza linia': 'Engine evaluation and best line', 'Komentarze i symbole ruchów': 'Move comments and symbols',
+    'Warcaby': 'Checkers', 'Litery': 'Letters',
     'Plansze': 'Boards', 'Tekstury': 'Textures', 'Dąb naturalny': 'Natural oak', 'Palisander': 'Rosewood', 'Marmur Carrara': 'Carrara marble', 'Marmur zielony': 'Green marble',
     'Łupek': 'Slate', 'Skóra': 'Leather', 'Płótno': 'Linen', 'Pergamin': 'Parchment', 'Trawnik': 'Lawn', 'Szczotkowany metal': 'Brushed metal', 'Plaża': 'Beach', 'Tafla lodu': 'Ice sheet',
     'Zabawki': 'Toys', 'Klocki': 'Bricks', 'Konik': 'Horsy', 'Pachołek': 'Cone', 'Mroczny': 'Grim', 'Chlup': 'Splash', 'Autorzy': 'Credits',

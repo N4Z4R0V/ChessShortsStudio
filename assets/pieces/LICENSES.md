@@ -40,4 +40,14 @@ Pobrane z [sharechess/sharechess.github.io](https://github.com/sharechess/sharec
 | dmuysi | [Zach Bogart](https://thenounproject.com/zachbogart/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | alfarishy | [Jordan Alfarishy](https://thenounproject.com/joalfa/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
+Dziwaczne zestawy z tego samego repozytorium:
+
+| Zestaw | Autor | Licencja |
+| --- | --- | --- |
+| anarchy, anarchy-plug, checkers, letters | [caderek](https://github.com/caderek) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| caliente | [Leonid Gordenin](https://github.com/avi-0/caliente) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| fly-or-dream | [DG-RA](https://www.reddit.com/user/RaF_zz/) | [PDM 1.0](https://creativecommons.org/publicdomain/mark/1.0/) |
+| pirouetti | [pirouetti](https://lichess.org/@/pirouetti) | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
+| riohacha | [autorzy lila](https://github.com/lichess-org/lila) | [AGPLv3+](https://www.gnu.org/licenses/agpl-3.0.txt) |
+
 Zestawy z licencją „NC” nie mogą być używane w filmach zarabiających pieniądze.

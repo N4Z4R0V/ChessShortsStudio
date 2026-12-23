@@ -17,7 +17,9 @@ export const PIECE_SETS = [
     ['rhosgfx', 'RhosGFX'], ['mpchess', 'MPChess'], ['kiwen-suwi', 'Kiwen-suwi'], ['totoy', 'Totoy'],
     ['papercut', 'Papercut'], ['anarcandy', 'Anarcandy'],
     ['kosal', 'Kosal'], ['qootee', 'Qootee'], ['shapes', 'Shapes'], ['echiquier', 'Echiquier'], ['icon54', 'Icon54'],
-    ['saakyan', 'Saakyan'], ['trendy', 'Trendy'], ['vecon', 'Vecon'], ['dmuysi', 'Dmuysi'], ['alfarishy', 'Alfarishy']
+    ['saakyan', 'Saakyan'], ['trendy', 'Trendy'], ['vecon', 'Vecon'], ['dmuysi', 'Dmuysi'], ['alfarishy', 'Alfarishy'],
+    ['anarchy', 'Anarchy'], ['anarchy-plug', 'Anarchy Plug'], ['checkers', 'Warcaby'], ['letters', 'Litery'],
+    ['fly-or-dream', 'Fly or Dream'], ['pirouetti', 'Pirouetti'], ['riohacha', 'Riohacha'], ['caliente', 'Caliente']
 ];
 
 // autorzy zestawów, których licencja wymaga podpisu (trafiają też do opisu filmu)
@@ -26,7 +28,10 @@ export const PIECE_CREDITS = {
     echiquier: "Vincent Tellier, CC BY-SA 4.0", icon54: "icon 54, CC BY 3.0", saakyan: "Sergey Saakyan, CC BY 3.0",
     trendy: "Benjamin Kinard, CC BY 3.0", vecon: "vecon, CC BY 3.0", dmuysi: "Zach Bogart, CC BY 3.0",
     alfarishy: "Jordan Alfarishy, CC BY 3.0", 'kiwen-suwi': "neverRare, CC BY 4.0", totoy: "Kosal Sen, CC BY 4.0",
-    papercut: "Nikolay Anzarov, CC BY 4.0"
+    papercut: "Nikolay Anzarov, CC BY 4.0",
+    anarchy: "caderek, CC BY-NC-SA 4.0", 'anarchy-plug': "caderek, CC BY-NC-SA 4.0", checkers: "caderek, CC BY-NC-SA 4.0",
+    letters: "caderek, CC BY-NC-SA 4.0", caliente: "Leonid Gordenin, CC BY-NC-SA 4.0", pirouetti: "pirouetti, AGPLv3+",
+    riohacha: "lila authors, AGPLv3+", anarcandy: "caderek, CC BY-NC-SA 4.0"
 };
 
 // tekstury pól rysowane w CSS (bez plików graficznych)
@@ -87,7 +92,7 @@ export const LEVELS = [
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const STORAGE = { settings: 'css.settings.v1', game: 'css.game.v1' };
 
-export const APP_VERSION = '1.37.0';
+export const APP_VERSION = '1.38.0';
 
 // Głosy neuralnego lektora Piper (modele z Hugging Face: diffusionstudio/piper-voices)
 const piperPath = (lang, name, quality) => `${lang.slice(0, 2)}/${lang}/${name}/${quality}/${lang}-${name}-${quality}.onnx`;

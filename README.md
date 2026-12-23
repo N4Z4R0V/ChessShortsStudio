@@ -16,7 +16,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 ## Funkcje
 
 - **Panel pod planszą** (przycisk 💬): ocena silnika w pionkach, najlepsza linia, siła ostatniego ruchu oraz komentarze i symbole (!, ?, !?) z PGN lub dopisane w aplikacji; zapisują się w eksporcie PGN.
-- **Wygląd i dźwięk**: 39 plansz (kolory i tekstury: drewno, marmur, kamień, skóra, trawa i inne), 36 zestawów figur ([licencje](assets/pieces/LICENSES.md)), 19 zestawów dźwięków ruchów ([licencje nagrań](assets/audio/sharechess/LICENSES.md)), 12 atmosfer i 9 utworów generowanych w aplikacji.
+- **Wygląd i dźwięk**: 39 plansz (kolory i tekstury: drewno, marmur, kamień, skóra, trawa i inne), 44 zestawy figur ([licencje](assets/pieces/LICENSES.md)), 19 zestawów dźwięków ruchów ([licencje nagrań](assets/audio/sharechess/LICENSES.md)), 12 atmosfer i 9 utworów generowanych w aplikacji.
 - **Efekty** (osobna zakładka z podglądem): animacje ruchu, smuga i poświata figury, efekty bicia, lądowania, szacha i mata (eksplozja, piorun, konfetti, balony i inne), tło nad planszą (śnieg, deszcz, świetliki), 14 stylów strzałki i 13 stylów podświetlenia.
 - **Telefon**: ekran nie gaśnie, gdy partia się odtwarza, nagrywa lub trwa gra; własny kolor aplikacji.
 - **Zegar** w grze z kolegą i komputerem (także po starcie z edytora): od 1 do 60 minut, z premią za ruch, zatrzymywany dotknięciem.
@@ -46,7 +46,7 @@ Format własnych zadań: `{"puzzles":[{"title":"…","fen":"…","solution":"Qf6
   - **głosy systemu**: najnaturalniejsze, ale przeglądarka nie nagrywa ich z karty.
 - **Nagrywanie** do MP4/WebM: odliczanie, jakość do 25 Mb/s, ukryty interfejs i powiększona plansza, opcjonalne wejście audio. Dźwięk (muzyka, ruchy, efekty, lektor) jest miksowany wewnątrz aplikacji, więc nie zależy od udostępniania dźwięku karty.
 - **Intro i outro** (portrety graczy lub plakat, własne teksty i obrazy).
-- Język interfejsu: angielski (domyślnie) i polski. Motywy: ciemny, jasny, systemowy; 39 motywów planszy, 36 zestawów figur, wybieranych z podglądem.
+- Język interfejsu: angielski (domyślnie) i polski. Motywy: ciemny, jasny, systemowy; 39 motywów planszy, 44 zestawy figur, wybieranych z podglądem.
 
 ## Jak nagrać film
 
