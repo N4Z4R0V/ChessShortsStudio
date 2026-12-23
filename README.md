@@ -26,6 +26,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 - **Trening** (☰ → Trening i zadania): powtarzanie wybranej partii lub pliku PGN białymi albo czarnymi (zły ruch wraca), 51 zadań na mata w 1–3 i własne zadania z pliku .json.
 - **Film z zadania** (🎬 w panelu zadania): nagłówek, odliczanie i rozwiązanie — do nagrania w aplikacji albo nagrywarką ekranu w telefonie.
 - **Film z partii** (☰): nagłówek, ruchy z opisami i zagadka „znajdź ruch” przed kluczowym momentem.
+- **Komentator**: lektor komentuje w filmie z partii ruchy z oceną i mat.
 - **Do publikacji**: style napisów, miniatura 1080×1920 i gotowy opis z hashtagami.
 - **Codzienny trening**: zadanie dnia z serią kolejnych dni i powtórki zadań z błędami.
 - **Trening debiutów**: popularne debiuty i cała baza nazw Lichess, przeciwnik zmienia warianty.

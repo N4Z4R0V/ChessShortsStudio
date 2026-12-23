@@ -9,7 +9,8 @@ import { player } from '../app/player.js';
 import { startPuzzle, hold, training } from '../app/trainer.js';
 import { startRecording, isRecording } from './recorder.js';
 import { startBackground, endBackground, stopAllAudio, playTick, unlockAudio } from './audio.js';
-import { sayOnce, stopVoice } from './voice.js';
+import { sayOnce, stopVoice, prepareSpeech } from './voice.js';
+import { commentLine, commentLines } from './commentary.js';
 import { runIntro, runOutro } from './cinematic.js';
 
 export const defaultHeadline = (puzzle) => puzzle.mate ? t('Znajdź mata w {n}!', { n: puzzle.mate }) : t('Znajdź najlepszy ruch!');
@@ -120,7 +121,7 @@ function hideFuture(on = true) {
     }
 }
 
-function gameFilm({ headline, sub, seconds, pause }) {
+function gameFilm({ headline, sub, seconds, pause, commentator = false }) {
     let job = null;
     const mount = () => {
         if (session.mode !== 'analyze') setMode('analyze', { keepGame: true });
@@ -130,6 +131,7 @@ function gameFilm({ headline, sub, seconds, pause }) {
         job = frame(headline, sub, 'pz-game');
         job.restore = () => { hideFuture(false); go(back, { animate: false }); };
         hideFuture();
+        if (commentator) prepareSpeech(commentLines());
     };
     const play = async () => {
         const wait = waiter(job);
@@ -147,9 +149,18 @@ function gameFilm({ headline, sub, seconds, pause }) {
             }
             go(timeline.index + 1);
             hideFuture();
+            const started = Date.now();
+            const line = commentator ? commentLine(timeline.index) : '';
+            job.title.textContent = line || job.headline;
+            if (line) {
+                if (!await wait(250)) return;   // figura dolatuje na pole
+                await sayOnce(line, { force: true });
+                if (job.aborted) return;
+            }
             // dłuższy opis zostaje na ekranie tyle, by dało się go przeczytać
             const note = settings.get('infoPanel') ? (timeline.comments[timeline.index] || '') : '';
-            if (!await wait(Math.max(player.delay(), Math.min(6000, note.length * 45)))) return;
+            const hold = Math.max(player.delay(), Math.min(6000, note.length * 45), line ? 1500 : 0);
+            if (!await wait(Math.max(line ? 400 : 0, hold - (Date.now() - started)))) return;
         }
         await closing(job);
     };

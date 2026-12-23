@@ -210,10 +210,19 @@ export function initVoice() {
     window.addEventListener('pagehide', stopVoice);
 }
 
-// jedno zdanie poza partią (nagłówek filmu z zadania); czyta tylko przy włączonym lektorze
-export async function sayOnce(text) {
+// synteza z wyprzedzeniem, żeby komentarz padał od razu po ruchu
+export async function prepareSpeech(texts) {
+    if (!useEspeak()) return;
+    try {
+        await builtinLoad();
+        for (const text of new Set(texts)) await builtinSynth(text, settings.get('voiceRate'));
+    } catch (e) { console.warn('lektor', e); }
+}
+
+// jedno zdanie poza partią (nagłówek filmu, komentator); czyta przy włączonym lektorze albo gdy force
+export async function sayOnce(text, { force = false } = {}) {
     stopVoice();
-    if (!settings.get('voiceEnabled') || !text.trim()) return;
+    if ((!force && !settings.get('voiceEnabled')) || !text.trim()) return;
     const my = token;
     try {
         if (useEspeak()) {

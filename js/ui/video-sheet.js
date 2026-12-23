@@ -3,6 +3,7 @@ import { el, downloadBlob } from '../core/util.js';
 import { settings } from '../core/settings.js';
 import { thumbnail, description } from '../media/publish.js';
 import { findOpening } from '../chess/opening.js';
+import { commentLines } from '../media/commentary.js';
 import { t } from '../core/i18n.js';
 import { toast } from '../core/toast.js';
 import { timeline } from '../app/session.js';
@@ -11,6 +12,7 @@ import { openSheet, closeSheet, choiceRow } from './sheet.js';
 
 const KEY = 'css.pzvideo.v1';
 const PAUSE_KEY = 'css.gvpause.v1';
+const COMMENT_KEY = 'css.commentator.v1';
 
 const STYLES = [['accent', 'Kolor'], ['bold', 'Żółte'], ['box', 'W ramce'], ['neon', 'Neon']];
 
@@ -68,11 +70,16 @@ export function openGameVideoSheet(name = '') {
     const year = known(h.Date).slice(0, 4).replace(/\?/g, '');
     let pause = localStorage.getItem(PAUSE_KEY) || 'brilliant';
     const sub = [name ? players : '', year].filter(Boolean).join(' · ');
+    let commentator = localStorage.getItem(COMMENT_KEY) !== '0';
+    const rated = commentLines().length;
     videoSheet({
         title: 'Film z partii', text: name || players || t('Partia'),
         extra: [el('div', { class: 'info' }, 'Zatrzymaj z zagadką „znajdź ruch”'),
-            choiceRow([['brilliant', 'Przed !!'], ['end', 'Przed końcem'], ['none', 'Bez zagadki']], pause, (v) => { pause = v; localStorage.setItem(PAUSE_KEY, v); })],
-        record: (o) => recordGame({ ...o, sub, pause }), preview: (o) => previewGame({ ...o, sub, pause }),
+            choiceRow([['brilliant', 'Przed !!'], ['end', 'Przed końcem'], ['none', 'Bez zagadki']], pause, (v) => { pause = v; localStorage.setItem(PAUSE_KEY, v); }),
+            el('div', { class: 'info' }, 'Komentator'),
+            choiceRow([[true, 'Włączony'], [false, 'Wyłączony']], commentator, (v) => { commentator = v; localStorage.setItem(COMMENT_KEY, v ? '1' : '0'); }),
+            el('div', { class: 'info' }, t(Object.keys(timeline.annotations).length ? 'Lektor skomentuje ruchy z oceną i mat: {n}.' : 'Aby lektor miał co komentować, zrób najpierw „Analizę całej partii”.', { n: rated }))],
+        record: (o) => recordGame({ ...o, sub, pause, commentator }), preview: (o) => previewGame({ ...o, sub, pause, commentator }),
         publish: {
             image: (title) => {
                 // pozycja zagadki, a bez niej końcowa
