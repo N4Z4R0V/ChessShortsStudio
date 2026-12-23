@@ -68,6 +68,7 @@ export function swatches(item) {
         } else {
             art.append(sq(false, pieceNode('wN', o.value)), sq(true, pieceNode('bQ', o.value)), sq(true, pieceNode('wK', o.value)), sq(false, pieceNode('bN', o.value)));
         }
+        if (o.theme?.textured && !grid.querySelector('.swatch-title')) grid.append(el('div', { class: 'swatch-title' }, 'Tekstury'));
         grid.append(el('button', { class: 'swatch', dataset: { value: o.value }, onclick: () => settings.set(key, o.value) }, art, el('span', {}, o.label)));
     }
     live(grid, [key], () => grid.querySelectorAll('.swatch').forEach(b => {

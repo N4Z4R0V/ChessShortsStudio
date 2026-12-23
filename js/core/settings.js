@@ -36,7 +36,7 @@ export const SCHEMA = [
         { title: 'Plansza', items: [
             { key: 'boardSize', type: 'range', label: 'Maks. rozmiar planszy', min: 300, max: 640, step: 10, default: 480, format: v => `${v}px` },
             { type: 'boardpreview' },
-            { key: 'boardTheme', type: 'swatches', kind: 'board', label: 'Kolory', default: 'wood', options: Object.entries(BOARD_THEMES).map(([value, t]) => ({ value, label: t.label })) },
+            { key: 'boardTheme', type: 'swatches', kind: 'board', label: 'Plansze', default: 'wood', options: Object.entries(BOARD_THEMES).map(([value, t]) => ({ value, label: t.label })) },
             { key: 'pieceSet', type: 'swatches', kind: 'pieces', label: 'Figury', default: 'cburnett', options: opts(PIECE_SETS) },
             { key: 'orientation', type: 'select', label: 'Orientacja', default: 'white', options: opts([['white', 'Białe na dole'], ['black', 'Czarne na dole']]) },
             { key: 'showCoords', type: 'toggle', label: 'Współrzędne', default: true },

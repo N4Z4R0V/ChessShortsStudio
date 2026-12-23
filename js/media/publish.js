@@ -77,10 +77,13 @@ export async function thumbnail({ fen, title, sub = '', top = '', bottom = '', f
     const map = parseFen(fen);
     const images = {};
     await Promise.all([...new Set(map.values())].map(async (code) => { images[code] = await loadImage(pieceUrl(code)); }));
+    const tiles = theme.textured ? await Promise.all([false, true].map(d => loadImage(theme.tile(d)))) : null;
     for (let r = 0; r < 8; r++) {
         for (let f = 0; f < 8; f++) {
             ctx.fillStyle = (r + f) % 2 ? theme.dark : theme.light;
             ctx.fillRect(x0 + f * sq, y0 + r * sq, sq + .5, sq + .5);
+            const tile = tiles?.[(r + f) % 2];
+            if (tile) ctx.drawImage(tile, (f * 3 + r) % 3 * 128, (r * 2 + f) % 3 * 128, 128, 128, x0 + f * sq, y0 + r * sq, sq + .5, sq + .5);
             const square = FILES[flipped ? 7 - f : f] + (flipped ? r + 1 : 8 - r);
             const img = images[map.get(square)];
             if (img) ctx.drawImage(img, x0 + f * sq, y0 + r * sq, sq, sq);

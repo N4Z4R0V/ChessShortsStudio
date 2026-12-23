@@ -45,6 +45,8 @@ const EN = {
     'Nagrywanie rozpocznie się za chwilę · Esc anuluje': 'Recording will start shortly · Esc cancels', 'Anulowano nagrywanie': 'Recording cancelled',
     'Zapisano nagranie': 'Recording saved', 'Nagranie jest puste': 'The recording is empty',
     'Ocena i komentarze': 'Evaluation and comments', 'Panel pod planszą': 'Panel under the board', 'Pokaż panel z informacjami o partii': 'Show the game info panel', 'Ocena silnika i najlepsza linia': 'Engine evaluation and best line', 'Komentarze i symbole ruchów': 'Move comments and symbols',
+    'Plansze': 'Boards', 'Tekstury': 'Textures', 'Dąb naturalny': 'Natural oak', 'Palisander': 'Rosewood', 'Marmur Carrara': 'Carrara marble', 'Marmur zielony': 'Green marble',
+    'Łupek': 'Slate', 'Skóra': 'Leather', 'Płótno': 'Linen', 'Pergamin': 'Parchment', 'Trawnik': 'Lawn', 'Szczotkowany metal': 'Brushed metal', 'Plaża': 'Beach', 'Tafla lodu': 'Ice sheet',
     'Zabawki': 'Toys', 'Klocki': 'Bricks', 'Konik': 'Horsy', 'Pachołek': 'Cone', 'Mroczny': 'Grim', 'Chlup': 'Splash', 'Autorzy': 'Credits',
     'Figury: {a}': 'Pieces: {a}', 'Dźwięki: {a}': 'Sounds: {a}',
     'Część figur i dźwięków pochodzi z projektów Lichess i ShareChess. Autorzy i licencje są w plikach LICENSES.md w repozytorium aplikacji; przy zestawach wymagających podpisu opis filmu dodaje go sam.': 'Some pieces and sounds come from the Lichess and ShareChess projects. Authors and licences are in the LICENSES.md files in the app repository; for sets that require credit, the video description adds it automatically.',

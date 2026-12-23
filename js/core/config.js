@@ -1,4 +1,6 @@
 // Stałe aplikacji: lista muzyki, motywy planszy, zestawy figur.
+import { textured } from './textures.js';
+
 export const MUSIC_LIBRARY = [
     { file: 'Podcast Intro Music.mp3', label: 'Podcast Intro' },
     { file: 'Brain Mire - Adrenaline Cyberpunk & Sport Electro.wav', label: 'Adrenaline Cyberpunk' },
@@ -59,7 +61,20 @@ export const BOARD_THEMES = {
     bamboo:      { label: 'Bambus (słoje)', light: '#efdca0', dark: '#b89248', lightImg: grain(90, .09), darkImg: grain(0, .11) },
     marble:      { label: 'Marmur',    light: '#e9e6df', dark: '#8f9690', lightImg: veins('255,255,255', .7), darkImg: veins('255,255,255', .28) },
     granite:     { label: 'Granit',    light: '#c9c9c6', dark: '#55575b', lightImg: speckle('0,0,0', .16), darkImg: speckle('255,255,255', .14) },
-    velvet:      { label: 'Aksamit',   light: '#d9c7e8', dark: '#4b2a63', lightImg: glow(.35), darkImg: glow(.18) }
+    velvet:      { label: 'Aksamit',   light: '#d9c7e8', dark: '#4b2a63', lightImg: glow(.35), darkImg: glow(.18) },
+    // tekstury rysowane na płótnie (js/core/textures.js)
+    tx_oak:       textured('Dąb naturalny',  'wood',    '#e2bd86', '#9c6b3c'),
+    tx_rosewood:  textured('Palisander',     'wood',    '#d6a77c', '#6e3526'),
+    tx_carrara:   textured('Marmur Carrara', 'marble',  '#ecebe7', '#8d949c'),
+    tx_verde:     textured('Marmur zielony', 'marble',  '#dfe6d8', '#47735c'),
+    tx_slate:     textured('Łupek',          'stone',   '#c3c5c6', '#545a62'),
+    tx_leather:   textured('Skóra',          'leather', '#d9b98f', '#75422a'),
+    tx_linen:     textured('Płótno',         'linen',   '#e6dfcd', '#7b86a0'),
+    tx_parchment: textured('Pergamin',       'paper',   '#f1e2bb', '#b99559'),
+    tx_grass:     textured('Trawnik',        'grass',   '#a9c46c', '#4f7d36'),
+    tx_steel:     textured('Szczotkowany metal', 'metal', '#d3d8de', '#68727f'),
+    tx_sand:      textured('Plaża',          'sand',    '#efdcae', '#c09a62'),
+    tx_ice:       textured('Tafla lodu',     'ice',     '#dcecf5', '#5c8fb4')
 };
 
 export const LEVELS = [
@@ -72,7 +87,7 @@ export const LEVELS = [
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const STORAGE = { settings: 'css.settings.v1', game: 'css.game.v1' };
 
-export const APP_VERSION = '1.36.0';
+export const APP_VERSION = '1.37.0';
 
 // Głosy neuralnego lektora Piper (modele z Hugging Face: diffusionstudio/piper-voices)
 const piperPath = (lang, name, quality) => `${lang.slice(0, 2)}/${lang}/${name}/${quality}/${lang}-${name}-${quality}.onnx`;

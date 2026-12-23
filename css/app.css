@@ -94,6 +94,12 @@ button:disabled { opacity: .35; cursor: default; }
 .squares { position: absolute; inset: 0; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); }
 .sq { position: relative; }
 .sq.light { background: var(--sq-light-img, none), var(--sq-light); } .sq.dark { background: var(--sq-dark-img, none), var(--sq-dark); }
+/* różne fragmenty tekstury na kolejnych polach, żeby wzór się nie powtarzał */
+:root[data-textured] .sq:nth-child(5n+2) { background-position: 50% 100%; }
+:root[data-textured] .sq:nth-child(5n+3) { background-position: 100% 0; }
+:root[data-textured] .sq:nth-child(5n+4) { background-position: 0 50%; }
+:root[data-textured] .sq:nth-child(5n) { background-position: 100% 100%; }
+:root[data-textured] .sq:nth-child(7n+1) { background-position: 50% 50%; }
 .sq.light .coord { color: var(--sq-dark); } .sq.dark .coord { color: var(--sq-light); }
 .coord { position: absolute; font-style: normal; font-size: clamp(8px, 2.3vw, 12px); font-weight: 700; opacity: .85; pointer-events: none; line-height: 1; }
 .coord.rank { top: 3px; left: 3px; } .coord.file { bottom: 2px; right: 3px; }
@@ -658,3 +664,4 @@ body.pz-game.gv-pause .eval { visibility: hidden; }
 .cp-row { display: flex; align-items: center; gap: 10px; }
 .cp-preview { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); }
 .color-picker input.cp-hex { flex: 1; min-width: 0; font-family: ui-monospace, monospace; font-weight: 700; letter-spacing: .06em; text-align: center; }
+.swatch-title { grid-column: 1 / -1; margin-top: 6px; font-weight: 700; font-size: 13px; opacity: .75; }
