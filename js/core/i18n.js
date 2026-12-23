@@ -45,6 +45,7 @@ const EN = {
     'Nagrywanie rozpocznie się za chwilę · Esc anuluje': 'Recording will start shortly · Esc cancels', 'Anulowano nagrywanie': 'Recording cancelled',
     'Zapisano nagranie': 'Recording saved', 'Nagranie jest puste': 'The recording is empty',
     'Ocena i komentarze': 'Evaluation and comments', 'Panel pod planszą': 'Panel under the board', 'Pokaż panel z informacjami o partii': 'Show the game info panel', 'Ocena silnika i najlepsza linia': 'Engine evaluation and best line', 'Komentarze i symbole ruchów': 'Move comments and symbols',
+    'Nasycenie i jasność': 'Saturation and brightness', 'Odcień': 'Hue', 'Kod koloru': 'Colour code',
     '▶ Posłuchaj': '▶ Listen', 'Głośność jest ustawiona na zero': 'The volume is set to zero', 'Najpierw wybierz tło': 'Choose an ambience first', 'Najpierw wybierz utwór': 'Choose a track first',
     'Przygotowuję głos…': 'Preparing the voice…', 'Ta przeglądarka nie ma lektora': 'This browser has no speech voice', 'Najpierw wybierz plik wstawki': 'Choose an insert file first',
     'Złoty': 'Gold', 'Ogień': 'Fire', 'Lód': 'Ice', 'Szachownica': 'Chessboard', 'Własny': 'Custom',

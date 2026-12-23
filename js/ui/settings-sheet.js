@@ -105,10 +105,6 @@ function buildItem(item) {
         show();
         return el('label', { class: 'set-row' }, el('span', {}, item.label, val), input);
     }
-    if (item.type === 'color') {
-        const input = el('input', { type: 'color', value, oninput: () => settings.set(key, input.value) });
-        return el('label', { class: 'set-row inline' }, el('span', {}, item.label), input);
-    }
     if (item.type === 'text' || item.type === 'textarea') {
         const input = el(item.type === 'text' ? 'input' : 'textarea', { type: 'text', placeholder: item.placeholder || '', oninput: () => settings.set(key, input.value) });
         input.value = value;

@@ -9,6 +9,7 @@ import { cinemaImage } from '../media/cinematic.js';
 import { posterUrl, POSTER_STYLES } from '../media/posters.js';
 import { bus } from '../core/bus.js';
 import { drawArrow } from './arrows.js';
+import { colorPicker } from './color-picker.js';
 
 const sq = (dark, piece) => el('div', { class: 'sq ' + (dark ? 'dark' : 'light') }, ...(piece ? [piece] : []));
 
@@ -253,7 +254,7 @@ const ACCENTS = ['#3ddc97', '#4fc3f7', '#5b8cff', '#b388ff', '#ff5c8a', '#ff6b5e
 
 export function accentPicker(item) {
     const key = item.key;
-    const custom = el('input', { type: 'color', class: 'accent-custom', 'aria-label': 'Własny kolor', title: 'Własny kolor', oninput: () => settings.set(key, custom.value) });
+    const custom = el('button', { class: 'accent-dot accent-custom', 'aria-label': 'Własny kolor', title: 'Własny kolor', 'aria-expanded': 'false' });
     const dots = ACCENTS.map(c => {
         const b = el('button', { class: 'accent-dot', 'aria-label': c, onclick: () => settings.set(key, c) });
         b.style.background = c;
@@ -261,14 +262,27 @@ export function accentPicker(item) {
         return b;
     });
     const row = el('div', { class: 'accent-row' }, ...dots, custom);
+    const node = el('div', { class: 'set-row' }, el('span', {}, item.label), row);
+    let picker = null;
+    custom.addEventListener('click', () => {
+        if (picker) { picker.remove(); picker = null; }
+        else {
+            picker = colorPicker(settings.get(key), (v) => settings.set(key, v));
+            node.append(picker);
+            picker.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+        custom.setAttribute('aria-expanded', String(!!picker));
+    });
     live(row, [key], () => {
         const v = settings.get(key);
         dots.forEach(b => b.classList.toggle('active', b.dataset.value === v));
         custom.classList.toggle('active', !ACCENTS.includes(v));
-        custom.value = v;
+        custom.style.setProperty('--own', ACCENTS.includes(v) ? 'transparent' : v);
+        picker?.sync(v);
     });
-    return el('div', { class: 'set-row' }, el('span', {}, item.label), row);
+    return node;
 }
+
 
 
 // wybór obrazu: brak, gotowe style (miniatury) albo własny plik
