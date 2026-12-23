@@ -24,6 +24,21 @@ export function parseFen(fen) {
     return map;
 }
 
+// element znaczka oceny; x, y: kolumna i wiersz pola licząc od lewego górnego rogu
+export function badgeNode({ x, y }, symbol, kind, style = 'circle', word = '') {
+    const percent = (v) => v + '%';
+    if (style === 'ribbon') {   // napis przez całą szerokość, po przeciwnej stronie niż figura
+        return el('b', { class: `move-ribbon ${kind}`, style: { top: y < 4 ? '72%' : '28%' } }, `${symbol} ${word}`);
+    }
+    // obwódka i pieczęć leżą na środku pola, pozostałe w prawym górnym rogu (przy krawędzi nie wystają)
+    const edge = 3.6, at = (v) => percent(Math.min(100 - edge, Math.max(edge, v)));
+    const corner = { left: at((x + 1) * 12.5), top: at(y * 12.5) };
+    const centre = { left: percent(x * 12.5 + 6.25), top: percent(y * 12.5 + 6.25) };
+    const badge = el('b', { class: `move-badge ${style} ${kind}`, style: style === 'stamp' ? centre : corner }, symbol);
+    if (style !== 'ring') return badge;
+    return el('span', {}, el('i', { class: `move-ring ${kind}`, style: centre }), badge);
+}
+
 // Zewnętrzne zdarzenia planszy w trybie edytora (edytor przejmuje kliknięcia)
 let editorHandler = null;
 export const setEditorHandler = (fn) => { editorHandler = fn; };
@@ -73,7 +88,7 @@ export class Board {
 
     place(pieceEl, sq) {
         const { x, y } = this.xy(sq);
-        pieceEl.style.transform = `translate(${x * 100}%, ${y * 100}%)`;
+        pieceEl.style.translate = `${x * 100}% ${y * 100}%`;
         pieceEl.dataset.sq = sq;
     }
 
@@ -104,13 +119,11 @@ export class Board {
     }
 
     // znaczek oceny (!!, ?, …) w rogu pola, na które poszła figura; kind: nazwa koloru
-    setBadge(sq, symbol = '', kind = '') {
+    setBadge(sq, symbol = '', kind = '', style = 'circle', word = '') {
         this.squaresEl.querySelectorAll('[data-ann]').forEach(n => n.removeAttribute('data-ann'));
         this.badgeEl.replaceChildren();
         if (!sq || !symbol) return;
-        const { x, y } = this.xy(sq), edge = 3.6;
-        const at = (v) => Math.min(100 - edge, Math.max(edge, v)) + '%';   // przy krawędzi nie wystaje poza planszę
-        this.badgeEl.append(el('b', { class: 'move-badge ' + kind, style: { left: at((x + 1) * 12.5), top: at(y * 12.5) } }, symbol));
+        this.badgeEl.append(badgeNode(this.xy(sq), symbol, kind, style, word));
         this.sqEl(sq)?.setAttribute('data-ann', kind);
     }
 
@@ -232,7 +245,7 @@ export class Board {
         if (d.node) {
             const rect = this.root.getBoundingClientRect(), cell = rect.width / 8;
             const { x, y } = this.xy(d.from);
-            d.node.style.transform = `translate(${x * 100 + (dx / cell) * 100}%, ${y * 100 + (dy / cell) * 100}%) scale(1.12)`;
+            d.node.style.translate = `${x * 100 + (dx / cell) * 100}% ${y * 100 + (dy / cell) * 100}%`;
         }
     }
 

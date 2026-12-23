@@ -48,28 +48,29 @@ export const SCHEMA = [
             { type: 'fxdemo' }
         ]},
         { title: 'Ruch figur', items: [
-            { key: 'moveAnim', type: 'select', label: 'Animacja ruchu', default: 'smooth', options: opts([['smooth', 'Płynna'], ['hop', 'Skok łukiem'], ['spring', 'Sprężysta'], ['spin', 'Obrót'], ['slam', 'Uderzenie z góry'], ['instant', 'Bez animacji']]) },
+            { key: 'moveAnim', type: 'select', label: 'Animacja ruchu', default: 'smooth', options: opts([['smooth', 'Płynna'], ['hop', 'Skok łukiem'], ['spring', 'Sprężysta'], ['spin', 'Obrót'], ['slam', 'Uderzenie z góry'], ['arc', 'Wysoki łuk'], ['wobble', 'Kołysanie'], ['flip', 'Przewrót 3D'], ['jelly', 'Galaretka'], ['teleport', 'Teleport'], ['instant', 'Bez animacji']]) },
             { key: 'trail', type: 'toggle', label: 'Smuga za figurą', default: false },
             { key: 'pieceGlow', type: 'toggle', label: 'Poświata ruszonej figury', default: false },
-            { key: 'landFx', type: 'select', label: 'Po postawieniu figury', default: 'none', options: opts([['none', 'Brak'], ['ripple', 'Fala'], ['sparks', 'Iskry'], ['dust', 'Kurz'], ['twinkle', 'Błyski'], ['stars', 'Gwiazdki'], ['hearts', 'Serca'], ['bubbles', 'Bąbelki'], ['petals', 'Płatki']]) }
+            { key: 'landFx', type: 'select', label: 'Po postawieniu figury', default: 'none', options: opts([['none', 'Brak'], ['ripple', 'Fala'], ['sparks', 'Iskry'], ['dust', 'Kurz'], ['twinkle', 'Błyski'], ['stars', 'Gwiazdki'], ['hearts', 'Serca'], ['bubbles', 'Bąbelki'], ['petals', 'Płatki'], ['notes', 'Nutki'], ['leaves', 'Liście'], ['frost', 'Śnieżynki'], ['magic', 'Magiczny pył']]) }
         ]},
         { title: 'Oceny ruchów', items: [
             { key: 'moveBadges', type: 'toggle', label: 'Znaczki przy figurach (!!, ?, …)', default: true },
+            { key: 'badgeStyle', type: 'select', label: 'Wygląd znaczka', default: 'circle', showIf: s => s.moveBadges, options: opts([['circle', 'Kółko'], ['square', 'Kwadrat'], ['bubble', 'Dymek'], ['diamond', 'Romb'], ['star', 'Gwiazda'], ['ring', 'Obwódka figury'], ['stamp', 'Duża pieczęć'], ['ribbon', 'Napis na planszy']]) },
             { key: 'annotationFx', type: 'toggle', label: 'Efekty dla ocen ruchów', default: true }
         ]},
         { title: 'Bicie', items: [
-            { key: 'captureFx', type: 'select', label: 'Efekt bicia', default: 'shards', options: opts([['none', 'Brak'], ['shards', 'Odłamki'], ['flash', 'Błysk'], ['ring', 'Fala uderzeniowa'], ['smoke', 'Dym'], ['explosion', 'Eksplozja'], ['flyaway', 'Zbita figura odlatuje'], ['lightning', 'Piorun'], ['stars', 'Gwiazdki'], ['hearts', 'Serca'], ['splash', 'Plusk'], ['coins', 'Monety']]) },
+            { key: 'captureFx', type: 'select', label: 'Efekt bicia', default: 'shards', options: opts([['none', 'Brak'], ['shards', 'Odłamki'], ['flash', 'Błysk'], ['ring', 'Fala uderzeniowa'], ['smoke', 'Dym'], ['explosion', 'Eksplozja'], ['flyaway', 'Zbita figura odlatuje'], ['lightning', 'Piorun'], ['stars', 'Gwiazdki'], ['hearts', 'Serca'], ['splash', 'Plusk'], ['coins', 'Monety'], ['fire', 'Ogień'], ['ice', 'Lód'], ['vortex', 'Wir'], ['paint', 'Rozprysk farby'], ['skull', 'Czaszki'], ['pixels', 'Piksele']]) },
             { key: 'shake', type: 'toggle', label: 'Drżenie planszy przy biciu', default: true }
         ]},
         { title: 'Szach i mat', items: [
             { key: 'banners', type: 'toggle', label: 'Duży napis SZACH / MAT', default: true },
             { key: 'vignette', type: 'toggle', label: 'Czerwona poświata przy szachu', default: true },
-            { key: 'checkFx', type: 'select', label: 'Efekt przy szachu', default: 'alarm', options: opts([['none', 'Brak'], ['alarm', 'Czerwone kręgi'], ['zap', 'Piorun'], ['zoom', 'Przybliżenie planszy']]) },
-            { key: 'mateFx', type: 'select', label: 'Efekt przy macie', default: 'confetti', options: opts([['none', 'Brak'], ['confetti', 'Konfetti'], ['fireworks', 'Fajerwerki'], ['starfall', 'Deszcz gwiazd'], ['lovefall', 'Serca'], ['balloons', 'Balony'], ['coinfall', 'Deszcz monet'], ['storm', 'Burza z piorunami']]) },
-            { key: 'fallenKing', type: 'toggle', label: 'Zamatowany król się przewraca', default: true }
+            { key: 'checkFx', type: 'select', label: 'Efekt przy szachu', default: 'alarm', options: opts([['none', 'Brak'], ['alarm', 'Czerwone kręgi'], ['zap', 'Piorun'], ['zoom', 'Przybliżenie planszy'], ['exclaim', 'Wykrzykniki'], ['spotlight', 'Reflektor'], ['quake', 'Trzęsienie ziemi']]) },
+            { key: 'mateFx', type: 'select', label: 'Efekt przy macie', default: 'confetti', options: opts([['none', 'Brak'], ['confetti', 'Konfetti'], ['fireworks', 'Fajerwerki'], ['starfall', 'Deszcz gwiazd'], ['lovefall', 'Serca'], ['balloons', 'Balony'], ['coinfall', 'Deszcz monet'], ['storm', 'Burza z piorunami'], ['crowns', 'Deszcz koron'], ['rainbow', 'Tęczowe kręgi'], ['sparklers', 'Zimne ognie'], ['snowfall', 'Śnieżyca']]) },
+            { key: 'kingFx', type: 'select', label: 'Zamatowany król', default: 'fall', options: opts([['none', 'Bez efektu'], ['fall', 'Przewraca się'], ['shatter', 'Rozpada się na kawałki'], ['launch', 'Wylatuje z planszy'], ['vortex', 'Znika w wirze'], ['sink', 'Zapada się'], ['ghost', 'Duch ulatuje'], ['burn', 'Płonie'], ['freeze', 'Zamarza'], ['crown', 'Traci koronę']]) }
         ]},
         { title: 'Tło nad planszą', items: [
-            { key: 'ambientFx', type: 'select', label: 'Efekt w tle', default: 'none', options: opts([['none', 'Brak'], ['snow', 'Śnieg'], ['rain', 'Deszcz'], ['petals', 'Płatki'], ['bubbles', 'Bąbelki'], ['fireflies', 'Świetliki'], ['twinkle', 'Błyski']]) }
+            { key: 'ambientFx', type: 'select', label: 'Efekt w tle', default: 'none', options: opts([['none', 'Brak'], ['snow', 'Śnieg'], ['rain', 'Deszcz'], ['petals', 'Płatki'], ['bubbles', 'Bąbelki'], ['fireflies', 'Świetliki'], ['twinkle', 'Błyski'], ['leaves', 'Jesienne liście'], ['hearts', 'Serca'], ['notes', 'Nutki'], ['embers', 'Iskry z ogniska'], ['stars', 'Spadające gwiazdy']]) }
         ]},
         { title: 'Wskazówki', items: [
             { type: 'hintpreview' },

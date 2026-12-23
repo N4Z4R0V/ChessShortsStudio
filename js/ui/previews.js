@@ -2,8 +2,9 @@
 import { settings } from '../core/settings.js';
 import { BOARD_THEMES, PIECE_SETS } from '../core/config.js';
 import { el } from '../core/util.js';
-import { pieceUrl } from './board.js';
-import { playFx, setAmbient } from './fx.js';
+import { t } from '../core/i18n.js';
+import { pieceUrl, badgeNode } from './board.js';
+import { playFx, setAmbient, playKingFx, KING_CLASSES, annotationFx } from './fx.js';
 import { drawArrow } from './arrows.js';
 
 const sq = (dark, piece) => el('div', { class: 'sq ' + (dark ? 'dark' : 'light') }, ...(piece ? [piece] : []));
@@ -66,10 +67,20 @@ export function swatches(item) {
 export function fxDemo() {
     const board = miniBoard([[], [], [], []].map(() => Array(8).fill(null)));
     const layer = el('div', { class: 'fx' });
-    const hero = pieceNode('wQ'), victim = pieceNode('bR');
+    const hero = pieceNode('wQ'), victim = pieceNode('bR'), king = pieceNode('bK');
+    const badges = el('div', { class: 'badges' });
     const cells = board.querySelectorAll('.sq');
-    board.append(layer);
-    const reset = () => { cells[10].append(hero); cells[13].append(victim); victim.hidden = false; };
+    board.append(badges, layer);
+    const reset = () => {
+        cells[10].append(hero); cells[13].append(victim); cells[22].append(king); victim.hidden = false;
+        king.classList.remove(...KING_CLASSES); badges.replaceChildren();
+        layer.querySelectorAll('.keep').forEach(n => n.remove());
+    };
+    const mated = () => playKingFx(layer, king, settings.get('kingFx'), 81.25, 62.5);
+    const rate = () => {
+        badges.replaceChildren(badgeNode({ x: 5, y: 1 }, '!!', 'brilliant', settings.get('badgeStyle'), t('Genialny ruch')));
+        if (settings.get('annotationFx')) annotationFx(layer, '!!', x, y);
+    };
     reset();
     const x = 68.75, y = 37.5;   // środek pola bicia
     const show = (key, image) => playFx(layer, settings.get(key), x, y, { image });
@@ -81,14 +92,17 @@ export function fxDemo() {
             show(settings.get('captureFx') !== 'none' ? 'captureFx' : 'landFx', victim.style.backgroundImage);
         }, 250);
         setTimeout(() => show('checkFx'), 1100);
-        setTimeout(() => show('mateFx'), 2000);
+        setTimeout(() => { show('mateFx'); mated(); }, 2000);
     };
     const wrap = el('div', { class: 'fx-demo' }, board, el('button', { class: 'btn small', onclick: run }, '▶ Pokaż efekt'));
     setAmbient(layer, settings.get('ambientFx'));
     settings.onAny((key) => {
         if (!wrap.isConnected) return;
         if (key === 'ambientFx') setAmbient(layer, settings.get(key));
-        else if (['captureFx', 'landFx', 'checkFx', 'mateFx'].includes(key)) {
+        else if (key === 'badgeStyle' || key === 'kingFx') {
+            reset();
+            if (key === 'kingFx') mated(); else { victim.hidden = true; cells[13].append(hero); rate(); }
+        } else if (['captureFx', 'landFx', 'checkFx', 'mateFx'].includes(key)) {
             reset();
             layer.querySelectorAll('.fxp:not(.amb)').forEach(n => n.remove());
             victim.hidden = key === 'captureFx';

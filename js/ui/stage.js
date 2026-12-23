@@ -11,12 +11,13 @@ import { ICONS } from './icons.js';
 import { t } from '../core/i18n.js';
 import { findOpening } from '../chess/opening.js';
 import { analyze } from '../chess/analysis.js';
-import { playFx, annotationFx, trail, setAmbient } from './fx.js';
+import { playFx, annotationFx, trail, setAmbient, playKingFx, KING_CLASSES } from './fx.js';
 
 const VALUES = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
 const START_COUNT = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
 const ANNOTATIONS = ['', '!!', '!', '!?', '?!', '?', '??'];
 const ANN_CLASS = { '!!': 'brilliant', '!': 'good', '!?': 'interesting', '?!': 'inaccuracy', '?': 'mistake', '??': 'blunder' };
+const ANN_WORD = { '!!': 'Genialny ruch', '!': 'Dobry ruch', '!?': 'Ciekawy ruch', '?!': 'Wątpliwy ruch', '?': 'Błąd', '??': 'Poważny błąd' };
 
 export let board = null;
 
@@ -100,7 +101,10 @@ export function initStage(refs) {
         board.markCheck(status.check ? kingSquare(map, status.turn) : null);
         renderBadge();
         clearFx();
-        if (status.checkmate && settings.get('fallenKing')) board.pieceEls.get(kingSquare(map, status.turn))?.classList.add('fallen');
+        if (status.checkmate) {
+            const king = kingSquare(map, status.turn), c = board.center(king);
+            playKingFx(board.fxEl, board.pieceEls.get(king), settings.get('kingFx'), c.x, c.y);
+        }
         refresh(status);
 
         if ((reason === 'step' || reason === 'move') && ply) effects(ply, status);
@@ -112,7 +116,7 @@ export function initStage(refs) {
     function renderBadge() {
         const i = timeline.index;
         const symbol = session.mode !== 'editor' && settings.get('moveBadges') && i >= 0 ? timeline.annotations[i] : '';
-        board.setBadge(symbol ? timeline.plies[i].to : null, symbol, ANN_CLASS[symbol]);
+        board.setBadge(symbol ? timeline.plies[i].to : null, symbol, ANN_CLASS[symbol], settings.get('badgeStyle'), symbol ? t(ANN_WORD[symbol]) : '');
     }
 
     function refresh(status = timeline.status()) {
@@ -128,7 +132,7 @@ export function initStage(refs) {
     bus.on('position', renderPosition);
     bus.on('flagged', ({ draw }) => { banner(draw ? t('Remis').toUpperCase() : 'KONIEC CZASU', draw ? 'draw' : 'mate', 0); renderControls(); });
     bus.on('annotations', () => { renderMoves(true); renderBadge(); });
-    settings.on('moveBadges', renderBadge);
+    settings.on(['moveBadges', 'badgeStyle'], renderBadge);
     bus.on('headers', () => { renderCards(); renderMeta(); });
     bus.on('mode', () => {
         if (session.mode === 'editor') board.setBadge(null);
@@ -374,7 +378,8 @@ export function initStage(refs) {
         fxTimers.forEach(clearTimeout); fxTimers = [];
         board.fxEl.querySelectorAll('.fxp:not(.amb)').forEach(n => n.remove());
         board.piecesEl.querySelectorAll('.moved').forEach(n => n.classList.remove('moved'));
-        board.piecesEl.querySelectorAll('.fallen').forEach(n => n.classList.remove('fallen'));
+        board.fxEl.querySelectorAll('.keep').forEach(n => n.remove());
+        board.piecesEl.querySelectorAll('[class*=" k-"]').forEach(n => n.classList.remove(...KING_CLASSES));
     }
 
     function effects(ply, status) {

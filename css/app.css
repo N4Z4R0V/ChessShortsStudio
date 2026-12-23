@@ -107,9 +107,9 @@ button:disabled { opacity: .35; cursor: default; }
 
 .pieces, .fx, .arrows { position: absolute; inset: 0; pointer-events: none; }
 .piece { position: absolute; top: 0; left: 0; width: 12.5%; height: 12.5%; background: center/92% no-repeat; z-index: 5;
-    transition: transform var(--move-ms, .26s) cubic-bezier(.3, .8, .3, 1), opacity .2s; will-change: transform; pointer-events: none; }
+    transition: translate var(--move-ms, .26s) cubic-bezier(.3, .8, .3, 1), opacity .2s; will-change: translate; pointer-events: none; }
 .pieces.no-anim .piece { transition: none; }
-.piece.dragging { transition: none; z-index: 30; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); }
+.piece.dragging { transition: none; z-index: 30; scale: 1.12; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .45)); }
 .piece.pop { animation: pop .25s ease-out; }
 .piece.gone { opacity: 0; transform-origin: center; }
 @keyframes pop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
@@ -332,8 +332,7 @@ body.info-on .subtitle.show + .info-panel { display: none; }
 .board[data-anim="spring"] .piece { transition-timing-function: cubic-bezier(.34, 1.7, .55, 1), ease; }
 .board[data-anim="hop"] .piece.hop { animation: hop var(--move-ms, .34s) ease-in-out; z-index: 20; }
 .board[data-anim="hop"] .piece { transition-duration: var(--move-ms, .34s), .2s; }
-@keyframes hop { 50% { translate: 0 -38%; scale: 1.2; filter: drop-shadow(0 10px 6px rgba(0, 0, 0, .4)); } }
-.piece.fallen { rotate: 82deg; transition: transform var(--move-ms, .26s), rotate .7s cubic-bezier(.5, 0, .9, .5) .35s; }
+@keyframes hop { 50% { transform: translateY(-38%) scale(1.2); filter: drop-shadow(0 10px 6px rgba(0, 0, 0, .4)); } }
 [data-hl="frame"] .sq.last::after { background: none; box-shadow: inset 0 0 0 4px var(--hl); }
 [data-hl="glow"] .sq.last::after { background: none; animation: hlglow 1.2s ease-in-out infinite alternate; }
 [data-hl="fill"] .sq.last::after { box-shadow: inset 0 0 0 3px var(--hl); }
@@ -387,7 +386,7 @@ body.info-on .subtitle.show + .info-panel { display: none; }
 .board[data-anim="slam"] .piece.hop { animation: slam var(--move-ms, .34s) cubic-bezier(.5, 0, .9, .4); z-index: 20; }
 .board[data-anim="spin"] .piece, .board[data-anim="slam"] .piece { transition-duration: var(--move-ms, .34s), .2s; }
 @keyframes spinmove { from { rotate: 0deg; } 50% { scale: 1.15; } to { rotate: 360deg; } }
-@keyframes slam { 55% { scale: 1.7; translate: 0 -30%; filter: drop-shadow(0 14px 8px rgba(0, 0, 0, .45)); } 100% { scale: 1; translate: 0 0; } }
+@keyframes slam { 55% { transform: translateY(-30%) scale(1.7); filter: drop-shadow(0 14px 8px rgba(0, 0, 0, .45)); } 100% { transform: none; } }
 .board.piece-glow .piece.moved { filter: drop-shadow(0 0 5px var(--hl)) drop-shadow(0 0 10px var(--hl)); }
 .board.fx-zoom { animation: fxzoom .7s ease-in-out; }
 @keyframes fxzoom { 40% { scale: 1.07; } }
@@ -554,3 +553,79 @@ body.pz-game.gv-pause .eval { visibility: hidden; }
 .rv-table > :nth-child(3n + 1) { justify-self: start; }
 .rv-table strong { font-size: 22px; }
 .rv-table .ann { font-size: 15px; font-weight: 800; margin: 0; }
+
+/* ------------------------------------------------------------ zamatowany król (animacje na samej figurze) */
+.k-fall { animation: k-fall .9s cubic-bezier(.5, 0, .7, 1) .3s both; }
+.k-shatter { animation: k-shatter .6s linear both; }
+.k-launch { z-index: 20 !important; animation: k-launch .9s cubic-bezier(.5, -.3, .8, .6) .25s both; }
+.k-vortex { animation: k-vortex 1s ease-in .15s both; }
+.k-sink { animation: k-sink 1.1s ease-in .3s both; }
+.k-ghost { animation: k-ghost .8s ease .5s both; }
+.k-burn { animation: k-burn 1.8s ease-in .2s both; }
+.k-freeze { animation: k-freeze .9s ease .3s both; }
+.k-crown { animation: k-fall .9s cubic-bezier(.5, 0, .7, 1) 1s both; }
+@keyframes k-fall { 70% { rotate: 92deg; } 84% { rotate: 76deg; } to { rotate: 84deg; } }
+@keyframes k-shatter { 20%, 60% { rotate: -9deg; } 40%, 80% { rotate: 9deg; } 90% { opacity: 1; } to { opacity: 0; } }
+@keyframes k-launch { to { transform: translate(180%, -720%) scale(.5); rotate: 900deg; opacity: 0; } }
+@keyframes k-vortex { to { rotate: 1080deg; scale: 0; opacity: 0; } }
+@keyframes k-sink { to { transform: translateY(46%) scale(.85); clip-path: inset(0 0 92% 0); opacity: .2; } }
+@keyframes k-ghost { to { filter: grayscale(1) brightness(.6); rotate: 82deg; opacity: .75; } }
+@keyframes k-burn { 40% { filter: sepia(1) saturate(5) hue-rotate(-25deg); } to { filter: brightness(.12); scale: .8; } }
+@keyframes k-freeze { to { filter: sepia(1) hue-rotate(155deg) saturate(3) brightness(1.15); } }
+.fx-piece-bit { background-size: 300% 300%; background-repeat: no-repeat; animation-name: fx-bit; }
+@keyframes fx-bit { from { transform: none; opacity: 0; } 1% { opacity: 1; } 70% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
+.fx-soul { background: center/92% no-repeat; filter: brightness(3) drop-shadow(0 0 8px #b3e5fc); animation-name: fx-soul; }
+@keyframes fx-soul { from { transform: none; opacity: 0; } 20% { opacity: .8; } to { transform: translateY(-190%) scale(1.25); opacity: 0; } }
+.fx-flame { background: radial-gradient(circle, var(--c) 0%, transparent 70%); border-radius: 50%; animation-name: fx-flame; }
+@keyframes fx-flame { from { transform: scale(.5); opacity: 0; } 25% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }
+.fx-ice { background: linear-gradient(135deg, rgba(255, 255, 255, .75), rgba(129, 212, 250, .4) 45%, rgba(255, 255, 255, .65)); border: 2px solid rgba(255, 255, 255, .85); border-radius: 18%; box-shadow: 0 0 14px #81d4fa; animation-name: fx-ice; }
+@keyframes fx-ice { from { transform: scale(.3); opacity: 0; } to { transform: scale(.94); opacity: 1; } }
+.fx-crown { color: var(--c); font-style: normal; line-height: 1; text-shadow: 0 0 8px rgba(0, 0, 0, .5); animation-name: fx-crown; }
+@keyframes fx-crown { from { transform: none; opacity: 0; } 10% { opacity: 1; } 40% { transform: translate(calc(var(--dx) * .4), -130%) rotate(160deg); } 85% { opacity: 1; } to { transform: translate(var(--dx), var(--dy)) rotate(420deg); opacity: 0; } }
+
+/* ------------------------------------------------------------ kolejne efekty */
+.fx-swirl { border: 4px solid transparent; border-top-color: var(--c); border-bottom-color: var(--c); border-radius: 50%; animation-name: fx-swirl; }
+@keyframes fx-swirl { from { transform: scale(1.3) rotate(0); opacity: 1; } to { transform: scale(.1) rotate(720deg); opacity: .2; } }
+.fx-blob { background: var(--c); border-radius: 44% 56% 62% 38% / 50% 42% 58% 50%; animation-name: fx-fly; }
+.fx-pixel { background: var(--c); animation-name: fx-fly; animation-timing-function: steps(6); }
+.fx-spot { border-radius: 50%; box-shadow: 0 0 0 200cqmax rgba(0, 0, 0, .6); border: 3px solid #fff; animation-name: fx-spot; }
+.fx { container-type: size; }
+@keyframes fx-spot { from { transform: scale(2.5); opacity: 0; } 30%, 75% { transform: scale(.75); opacity: 1; } to { transform: scale(.75); opacity: 0; } }
+.board.fx-quake { animation: fxquake .75s linear; }
+@keyframes fxquake { 10%, 50%, 90% { transform: translate(-7px, 3px) rotate(-.8deg); } 30%, 70% { transform: translate(7px, -3px) rotate(.8deg); } }
+.amb-twinkle-move { color: var(--c); animation-name: amb-move; animation-timing-function: linear; }
+.amb-ember { background: var(--c); border-radius: 50%; box-shadow: 0 0 6px 2px var(--c); animation-name: amb-ember; }
+@keyframes amb-ember { from { opacity: 1; } to { transform: translate(var(--dx), calc(var(--dy) * .6)); opacity: 0; } }
+
+/* ------------------------------------------------------------ kolejne animacje ruchu */
+.board:is([data-anim="arc"], [data-anim="wobble"], [data-anim="flip"], [data-anim="jelly"], [data-anim="teleport"]) .piece.hop { animation: var(--move-ms, .34s) ease-in-out; z-index: 20; }
+.board:is([data-anim="arc"], [data-anim="wobble"], [data-anim="flip"], [data-anim="jelly"], [data-anim="teleport"]) .piece { transition-duration: var(--move-ms, .34s), .2s; }
+.board[data-anim="arc"] .piece.hop { animation-name: arcmove; }
+.board[data-anim="wobble"] .piece.hop { animation-name: wobblemove; }
+.board[data-anim="flip"] .piece.hop { animation-name: flipmove; }
+.board[data-anim="jelly"] .piece.hop { animation-name: jellymove; }
+.board[data-anim="teleport"] .piece.hop { animation-name: telemove; }
+@keyframes arcmove { 50% { transform: translateY(-120%) scale(1.45); filter: drop-shadow(0 24px 8px rgba(0, 0, 0, .35)); } }
+@keyframes wobblemove { 25% { rotate: -22deg; } 50% { rotate: 18deg; } 75% { rotate: -10deg; } }
+@keyframes flipmove { to { transform: rotateY(360deg); } }
+@keyframes jellymove { 30% { scale: 1.4 .65; } 60% { scale: .75 1.3; } 80% { scale: 1.15 .9; } }
+@keyframes telemove { 45%, 55% { scale: .05 1.8; opacity: 0; filter: brightness(3); } }
+
+/* ------------------------------------------------------------ style znaczków ocen */
+.move-badge.square { border-radius: 22%; }
+.move-badge.bubble { border-radius: 50% 50% 50% 4%; width: 7.6cqw; height: 7.6cqw; }
+.move-badge.diamond, .move-badge.star { border-radius: 0; box-shadow: none; width: 8.4cqw; height: 8.4cqw; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .5)); }
+.move-badge.diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.move-badge.star { width: 10cqw; height: 10cqw; font-size: 3.2cqw; clip-path: polygon(50% 0, 64% 28%, 98% 35%, 76% 60%, 80% 95%, 50% 80%, 20% 95%, 24% 60%, 2% 35%, 36% 28%); }
+.move-badge.stamp { width: 17cqw; height: 17cqw; font-size: 9cqw; background: rgba(255, 255, 255, .86); color: var(--ann); border: 1cqw solid var(--ann); box-shadow: none; text-shadow: none; rotate: -16deg; animation: stamp-in .4s cubic-bezier(.5, 0, .9, .4) .18s both; }
+@keyframes stamp-in { from { scale: 3; opacity: 0; } to { scale: 1; opacity: .95; } }
+.move-ring { position: absolute; translate: -50% -50%; width: 12.5cqw; height: 12.5cqw; border-radius: 50%; border: .9cqw solid var(--ann); box-shadow: 0 0 2cqw var(--ann), inset 0 0 2cqw var(--ann); animation: badge-in .42s ease-out .18s both; }
+.move-ribbon { position: absolute; left: 50%; translate: -50% -50%; white-space: nowrap; padding: 1.4cqw 4cqw; border-radius: 10cqw; background: var(--ann); color: #fff; font-size: 5.6cqw; font-weight: 900; box-shadow: 0 4px 14px rgba(0, 0, 0, .5), 0 0 0 2px rgba(255, 255, 255, .85); animation: ribbon-in .5s cubic-bezier(.34, 1.6, .55, 1) .18s both; }
+@keyframes ribbon-in { from { scale: .2; opacity: 0; } to { scale: 1; opacity: 1; } }
+:is(.move-ring, .move-ribbon).brilliant { --ann: #1baaa6; }
+:is(.move-ring, .move-ribbon).good { --ann: #4caf50; }
+:is(.move-ring, .move-ribbon).interesting { --ann: #9b7bd6; }
+:is(.move-ring, .move-ribbon).inaccuracy { --ann: #e0a800; }
+:is(.move-ring, .move-ribbon).mistake { --ann: #ee7a1d; }
+:is(.move-ring, .move-ribbon).blunder { --ann: #e53935; }
+.mini-board .badges { z-index: 5; }

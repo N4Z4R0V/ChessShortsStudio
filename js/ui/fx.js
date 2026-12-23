@@ -7,6 +7,7 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const COLORS = ['#3ddc97', '#ff9100', '#ffd54f', '#4fc3f7', '#ff5c8a', '#b388ff'];
 const TEXT = '\uFE0E';   // znaki jako tekst (kolorowany), nie emoji
 const STAR = '★' + TEXT, HEART = '♥' + TEXT, FLAKE = '❄' + TEXT, SPARKLE = '✦' + TEXT;
+const NOTE = '♪' + TEXT, SKULL = '☠' + TEXT, CROWN = '♛' + TEXT;
 
 function add(layer, cls, x, y, size, vars = {}, ms = 700, glyph = '') {
     const n = el('i', { class: 'fxp ' + cls });
@@ -77,6 +78,21 @@ export function playFx(layer, kind, x = 50, y = 50, { image = '' } = {}) {
         case 'bubbles': scatter(layer, 'fx-bubble', x, y, 8, cell * .8, cell * .26, ['#b3e5fc'], 800); break;
         case 'petals': scatter(layer, 'fx-petal', x, y, 9, cell * .85, cell * .24, ['#f8bbd0', '#f48fb1', '#fce4ec'], 800); break;
         case 'twinkle': scatter(layer, 'fx-glyph', x, y, 7, cell * .75, cell * .34, ['#ffffff', '#b3e5fc', '#ffd54f'], 700, SPARKLE); break;
+        case 'notes': scatter(layer, 'fx-glyph', x, y, 8, cell, cell * .4, COLORS, 850, NOTE); break;
+        case 'leaves': scatter(layer, 'fx-petal', x, y, 10, cell * .9, cell * .26, ['#c0712b', '#e0a32e', '#8a9a2b'], 850); break;
+        case 'frost': scatter(layer, 'fx-glyph', x, y, 9, cell * .85, cell * .34, ['#ffffff', '#b3e5fc'], 800, FLAKE); break;
+        case 'magic': scatter(layer, 'fx-spark', x, y, 14, cell, cell * .1, ['#ce93d8', '#80deea', '#fff59d'], 800); add(layer, 'fx-flash', x, y, cell * 1.4, { t: '400ms' }, 400); break;
+        // bicie (kolejne)
+        case 'fire': scatter(layer, 'fx-smoke', x, y, 12, cell * .9, cell * .75, ['#ff6d00', '#ffab00', '#dd2c00'], 750); scatter(layer, 'fx-spark', x, y, 14, cell * 1.3, cell * .11, ['#ffd54f', '#ff6d00'], 700); break;
+        case 'ice': scatter(layer, 'fx-shard', x, y, 14, cell * 1.2, cell * .24, ['#e1f5fe', '#81d4fa', '#ffffff'], 700); add(layer, 'fx-ring', x, y, cell, { t: '600ms', c: '#b3e5fc' }, 600); break;
+        case 'vortex': [0, 120, 240].forEach((d, i) => add(layer, 'fx-swirl', x, y, cell * (1.8 - i * .4), { t: '600ms', delay: d + 'ms', c: ['#7c4dff', '#40c4ff', '#ffffff'][i] }, 600 + d)); break;
+        case 'paint': scatter(layer, 'fx-blob', x, y, 16, cell * 1.3, cell * .3, COLORS, 750); break;
+        case 'skull': scatter(layer, 'fx-glyph', x, y, 7, cell, cell * .48, ['#eceff1', '#b0bec5'], 850, SKULL); break;
+        case 'pixels': scatter(layer, 'fx-pixel', x, y, 22, cell * 1.2, cell * .17, COLORS, 650); break;
+        // szach (kolejne)
+        case 'exclaim': scatter(layer, 'fx-glyph', x, y, 8, cell, cell * .46, ['#ff1744', '#ffd54f'], 800, '!'); break;
+        case 'spotlight': add(layer, 'fx-spot', x, y, cell * 2.4, { t: '900ms' }, 900); break;
+        case 'quake': { const host = layer.parentElement; host.classList.remove('fx-quake'); void host.offsetWidth; host.classList.add('fx-quake'); setTimeout(() => host.classList.remove('fx-quake'), 750); scatter(layer, 'fx-smoke', x, y + 4, 8, cell, cell * .4, ['#bfa880', '#8d7b5a'], 600); break; }
         // szach
         case 'alarm': [0, 180, 360].forEach(d => setTimeout(() => add(layer, 'fx-ring', x, y, cell, { t: '600ms', c: '#ff1744' }, 600), d)); break;
         case 'zap': bolt(layer, x, y); scatter(layer, 'fx-spark', x, y, 12, cell, cell * .12, ['#e1f5fe', '#4fc3f7'], 500); break;
@@ -93,6 +109,10 @@ export function playFx(layer, kind, x = 50, y = 50, { image = '' } = {}) {
         case 'balloons': shower(layer, 'fx-balloon', 18, cell * .6, COLORS, { up: true }); break;
         case 'coinfall': shower(layer, 'fx-coin fall', 45, cell * .32, ['#ffca28']); break;
         case 'storm': [0, 260, 620, 900].forEach(d => setTimeout(() => bolt(layer, rnd(12, 88), rnd(45, 95)), d)); break;
+        case 'crowns': shower(layer, 'fx-fallglyph', 36, cell * .6, ['#ffd54f', '#ffb300', '#fff59d'], { glyph: CROWN }); break;
+        case 'snowfall': shower(layer, 'fx-fallglyph', 70, cell * .42, ['#ffffff', '#e1f5fe'], { glyph: FLAKE }); break;
+        case 'rainbow': ['#ff1744', '#ff9100', '#ffea00', '#00e676', '#2979ff', '#d500f9'].forEach((c, i) => add(layer, 'fx-ring', x, y, cell * 1.6, { t: '900ms', c, delay: i * 140 + 'ms' }, 900 + i * 140)); break;
+        case 'sparklers': [0, 250, 500, 750, 1000].forEach(d => setTimeout(() => { for (const cx of [8, 92]) scatter(layer, 'fx-spark', cx, 92, 16, cell * 1.6, cell * .1, ['#fff59d', '#ffffff', '#ffab00'], 700); }, d)); break;
         case 'fireworks':
             [0, 350, 700, 1050].forEach((d, i) => setTimeout(() =>
                 scatter(layer, 'fx-spark', rnd(20, 80), rnd(18, 60), 26, cell * 1.9, cell * .14, [COLORS[i], '#ffffff'], 900), d));
@@ -118,7 +138,12 @@ const AMBIENT = {
     rain:      { every: 60, cls: 'amb-rain', size: .05, colors: ['#b3e5fc'], ms: 800 },
     fireflies: { every: 380, cls: 'amb-firefly', size: .1, colors: ['#eeff41', '#ffd54f'], ms: 3500, inside: true },
     twinkle:   { every: 300, cls: 'amb-twinkle', glyph: SPARKLE, size: .34, colors: ['#ffffff', '#ffd54f'], ms: 1600, inside: true },
-    bubbles:   { every: 380, cls: 'amb-rise amb-bubble', size: .24, colors: ['#b3e5fc'], ms: 5000 }
+    bubbles:   { every: 380, cls: 'amb-rise amb-bubble', size: .24, colors: ['#b3e5fc'], ms: 5000 },
+    leaves:    { every: 450, cls: 'amb-fall amb-petal', size: .24, colors: ['#c0712b', '#e0a32e', '#8a9a2b'], ms: 6500 },
+    hearts:    { every: 450, cls: 'amb-rise amb-twinkle-move', glyph: HEART, size: .36, colors: ['#ff5c8a', '#ff1744'], ms: 6000 },
+    notes:     { every: 500, cls: 'amb-rise amb-twinkle-move', glyph: NOTE, size: .38, colors: COLORS, ms: 6000 },
+    embers:    { every: 130, cls: 'amb-rise amb-ember', size: .08, colors: ['#ff6d00', '#ffab00'], ms: 3200 },
+    stars:     { every: 420, cls: 'amb-fall amb-twinkle-move', glyph: STAR, size: .28, colors: ['#ffffff', '#ffd54f'], ms: 3500 }
 };
 const timers = new WeakMap();
 
@@ -164,4 +189,41 @@ export function annotationFx(layer, symbol, x, y) {
             glyphs('?', ['#ff5252', '#ffffff'], 10, 1.4);
             break;
     }
+}
+
+// ------------------------------------------------------------ zamatowany król
+
+export const KING_CLASSES = ['k-fall', 'k-shatter', 'k-launch', 'k-vortex', 'k-sink', 'k-ghost', 'k-burn', 'k-freeze', 'k-crown'];
+
+// node: element figury króla (animuje go CSS), x, y: środek jego pola w warstwie efektów
+export function playKingFx(layer, node, kind, x, y) {
+    if (!node || kind === 'none') return;
+    const cell = (layer.clientWidth || 320) / 8;
+    node.classList.remove(...KING_CLASSES); void node.offsetWidth;
+    node.classList.add('k-' + kind);
+    const later = (delay, t = 700) => ({ t: t + 'ms', delay: delay + 'ms' });
+    if (kind === 'shatter') {
+        // dziewięć kawałków obrazka króla rozlatuje się na boki
+        for (let i = 0; i < 9; i++) {
+            const col = i % 3, row = Math.floor(i / 3);
+            const n = add(layer, 'fx-piece-bit', x + (col - 1) * 4.17, y + (row - 1) * 4.17, cell / 3, {
+                dx: `${(col - 1) * cell * rnd(.7, 1.6) + rnd(-8, 8)}px`, dy: `${(row - 1) * cell * rnd(.5, 1.2) + cell * rnd(.3, 1)}px`,
+                rot: `${rnd(-260, 260)}deg`, ...later(550, 900)
+            }, 1500);
+            Object.assign(n.style, { backgroundImage: node.style.backgroundImage, backgroundPosition: `${col * 50}% ${row * 50}%` });
+        }
+    } else if (kind === 'ghost') {
+        const n = add(layer, 'fx-soul', x, y, cell, later(500, 1400), 1900);
+        n.style.backgroundImage = node.style.backgroundImage;
+    } else if (kind === 'burn') {
+        for (let i = 0; i < 26; i++) add(layer, 'fx-flame', x + rnd(-4, 4), y + rnd(0, 5), cell * rnd(.25, .6), { dx: `${rnd(-12, 12)}px`, dy: `${-cell * rnd(.6, 1.5)}px`, c: pick(['#ff6d00', '#ffab00', '#dd2c00']), ...later(rnd(200, 1200), 800) }, 2000);
+    } else if (kind === 'freeze') {
+        add(layer, 'fx-ring', x, y, cell, { c: '#b3e5fc', ...later(300, 700) }, 1000);
+        const n = add(layer, 'fx-ice', x, y, cell, later(350, 600), 0);
+        n.classList.add('keep');
+        scatter(layer, 'fx-glyph', x, y, 10, cell, cell * .34, ['#ffffff', '#b3e5fc'], 900, FLAKE);
+    } else if (kind === 'crown') {
+        add(layer, 'fx-crown', x, y - 4, cell * .7, { dx: `${(x < 50 ? 1 : -1) * cell * 1.6}px`, dy: `${cell * 1.4}px`, c: '#ffd54f', ...later(250, 1100) }, 1350, CROWN);
+    } else if (kind === 'vortex') playFx(layer, 'vortex', x, y);
+    else if (kind === 'launch') add(layer, 'fx-flash', x, y, cell * 1.8, later(250, 400), 650);
 }
