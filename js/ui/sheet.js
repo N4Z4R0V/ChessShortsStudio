@@ -28,12 +28,25 @@ export function openSheet({ title, content, onClose = null, tabs = null }) {
         el('div', { class: 'sheet-head' }, el('h2', {}, title),
             el('button', { class: 'icon-btn', 'aria-label': 'Zamknij', html: ICONS.close, onclick: () => closeSheet() })),
         tabs || '', body);
+    if (tabs) wheelScroll(tabs);
     document.body.append(sheet);
     document.body.classList.add('sheet-open');
     if (!history.state?.sheet) history.pushState({ sheet: true }, '');
     onCloseCb = onClose;
     const s = sheet; setTimeout(() => { if (sheet === s) { scrim.classList.add('show'); s.classList.add('show'); } }, 20);
     return { sheet, body };
+}
+
+// pasek zakładek szerszy niż arkusz: na komputerze przewija się go kółkiem myszy
+function wheelScroll(row) {
+    row.addEventListener('wheel', (e) => {
+        const max = row.scrollWidth - row.clientWidth;
+        if (max <= 0 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;   // gładzik przewija w bok sam
+        e.preventDefault();
+        row.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 30 : 1);
+    }, { passive: false });
+    // kliknięta zakładka przy krawędzi wysuwa się w całości
+    row.addEventListener('click', (e) => e.target.closest('.tab')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
 }
 
 export function closeSheet() {
