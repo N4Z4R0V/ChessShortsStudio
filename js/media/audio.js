@@ -6,7 +6,7 @@ import { toast } from '../core/toast.js';
 import { timeline } from '../app/session.js';
 import { tapElement } from './mixbus.js';
 import { clipUrl } from './clips.js';
-import { playSoundSet } from './soundsets.js';
+import { playSoundSet, FILE_SETS } from './soundsets.js';
 import { startAmbience } from './ambience.js';
 import { createSynthTrack } from './synthmusic.js';
 
@@ -54,15 +54,19 @@ function applyVolumes() {
 
 // ---------------------------------------------------------------- dźwięki ruchów
 
-const classicCache = {};
-function classic(kind) {
-    const url = clipUrl('sfx-' + kind) || CLASSIC[kind];   // własny plik użytkownika albo domyślny
-    let base = classicCache[url];
-    if (!base) { base = classicCache[url] = new Audio(url); base.preload = 'auto'; }
+const fileCache = {};
+function playFile(url, volume) {
+    let base = fileCache[url];
+    if (!base) { base = fileCache[url] = new Audio(url); base.preload = 'auto'; }
     const a = base.cloneNode();
-    a.volume = Math.min(1, settings.get('soundVolume') * settings.get(SFX_VOL[kind]));
+    a.volume = Math.min(1, volume);
     tapElement(a);
     a.play().catch(() => {});
+}
+
+function classic(kind) {
+    const url = clipUrl('sfx-' + kind) || CLASSIC[kind];   // własny plik użytkownika albo domyślny
+    playFile(url, settings.get('soundVolume') * settings.get(SFX_VOL[kind]));
 }
 
 export function playMoveSound(ply, status) {
@@ -71,6 +75,11 @@ export function playMoveSound(ply, status) {
     const kind = status.checkmate ? 'mate' : status.check ? 'check' : ply.captured ? 'capture' : 'move';
     const theme = settings.get('soundTheme');
     if (theme === 'classic' || !Tone) return classic(kind);
+    const files = FILE_SETS[theme];
+    if (files) {
+        const special = ply.flags?.includes('e') ? files.enpassant : /[kq]/.test(ply.flags || '') ? files.castle : null;
+        return playFile((kind === 'move' || kind === 'capture') && special ? special : files[kind], vol);
+    }
     if (!eng) { unlockAudio().then(() => eng && playMoveSound(ply, status)); return; }
 
     if (playSoundSet(theme, kind, ply.to.charCodeAt(0) - 97, db(vol))) return;

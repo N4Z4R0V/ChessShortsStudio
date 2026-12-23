@@ -1,5 +1,5 @@
 // Ustawienia: jeden schemat jest źródłem prawdy dla wartości domyślnych, zapisu i panelu ustawień.
-import { SOUND_SET_OPTIONS } from '../media/soundsets.js';
+import { SOUND_SET_OPTIONS, FILE_SET_OPTIONS } from '../media/soundsets.js';
 import { AMBIENCE_OPTIONS } from '../media/ambience.js';
 import { SYNTH_TRACKS } from '../media/synthmusic.js';
 import { STORAGE, LEVELS, PIECE_SETS, BOARD_THEMES, MUSIC_LIBRARY, PIPER_OPTIONS } from './config.js';
@@ -84,7 +84,7 @@ export const SCHEMA = [
     ]},
     { id: 'sound', title: 'Dźwięk', groups: [
         { title: 'Dźwięki ruchów', items: [
-            { key: 'soundTheme', type: 'select', label: 'Zestaw', default: 'classic', options: opts([['classic', 'Klasyczny'], ['piano', 'Pianino'], ['asmr', 'ASMR (drewno)'], ['scifi', 'Sci-Fi'], ['bubbles', 'Bąbelki'], ...SOUND_SET_OPTIONS]) },
+            { key: 'soundTheme', type: 'select', label: 'Zestaw', default: 'classic', options: opts([['classic', 'Klasyczny'], ['piano', 'Pianino'], ['asmr', 'ASMR (drewno)'], ['scifi', 'Sci-Fi'], ['bubbles', 'Bąbelki'], ...SOUND_SET_OPTIONS, ...FILE_SET_OPTIONS]) },
             { key: 'soundVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.8, format: v => `${Math.round(v * 100)}%` },
             { type: 'action', id: 'listen-sfx', label: '▶ Posłuchaj' }
         ]},
@@ -188,6 +188,9 @@ export const SCHEMA = [
             { type: 'action', id: 'backup-share', label: '📤 Wyślij kopię' },
             { type: 'action', id: 'backup-load', label: '📂 Wczytaj kopię' },
             { type: 'info', id: 'backup-help' }
+        ]},
+        { title: 'Autorzy', items: [
+            { type: 'info', id: 'credits-info' }
         ]},
         { title: 'Instalacja', items: [
             { type: 'info', id: 'install-info' },

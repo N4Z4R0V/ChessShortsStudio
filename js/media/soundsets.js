@@ -86,3 +86,17 @@ export function playSoundSet(name, kind, col, volumeDb) {
     try { set.play(built[name], kind, col, Tone.now()); } catch { /* dwa ruchy w tej samej chwili: pomijamy drugi dźwięk */ }
     return true;
 }
+
+// Zestawy z gotowych nagrań (sharechess.github.io); autorzy: assets/audio/sharechess/LICENSES.md
+const dir = (name) => `assets/audio/sharechess/${name}.mp3`;
+const themed = (move, capture, extra = {}) => ({ move: dir(move), capture: dir(capture), check: dir('hit'), mate: dir('checkmate'), enpassant: dir('en-passant'), ...extra });
+export const FILE_SETS = {
+    'sc-wood': { move: dir('move'), capture: dir('snap'), check: dir('swap'), mate: dir('rewind'), credit: 'egomassive, RonaldVanWonderen (freesound.org), CC BY 3.0' },
+    'sc-toy': themed('toy-move', 'toy-take', { credit: 'kwahmah_02 (freesound.org), CC BY 3.0' }),
+    'sc-brick': themed('brick-move', 'brick-take', { castle: dir('brick-castle'), credit: 'Benboncan (freesound.org), CC BY 3.0' }),
+    'sc-horsy': themed('horsy-move', 'horsy-take'),
+    'sc-cone': themed('cone-move', 'cone-take'),
+    'sc-death': themed('death-move', 'death-take', { credit: 'Herkules92 (freesound.org), CC BY 4.0' }),
+    'sc-pipi': themed('pipi-move', 'pipi-take')
+};
+export const FILE_SET_OPTIONS = [['sc-wood', 'ShareChess'], ['sc-toy', 'Zabawki'], ['sc-brick', 'Klocki'], ['sc-horsy', 'Konik'], ['sc-cone', 'Pachołek'], ['sc-death', 'Mroczny'], ['sc-pipi', 'Chlup']];

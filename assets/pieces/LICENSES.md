@@ -1,6 +1,6 @@
 # Zestawy figur
 
-Wszystkie zestawy pochodzą z repozytorium [lichess-org/lila](https://github.com/lichess-org/lila) (`public/piece`). Licencje według pliku `COPYING.md` tamtego repozytorium.
+Zestawy w pierwszej tabeli pochodzą z repozytorium [lichess-org/lila](https://github.com/lichess-org/lila) (`public/piece`). Licencje według pliku `COPYING.md` tamtego repozytorium.
 
 | Zestaw | Autor | Licencja |
 | --- | --- | --- |
@@ -22,5 +22,22 @@ Wszystkie zestawy pochodzą z repozytorium [lichess-org/lila](https://github.com
 | companion | David L. Brown | freeware |
 | horsey | cham, michael1241 | CC BY-NC-SA 4.0 |
 | anarcandy | caderek | CC BY-NC-SA 4.0 |
+
+## Zestawy z sharechess.github.io
+
+Pobrane z [sharechess/sharechess.github.io](https://github.com/sharechess/sharechess.github.io) (`pieces/`); zmienione tylko nazwy plików.
+
+| Zestaw | Autor | Licencja |
+| --- | --- | --- |
+| kosal | [Philatype](https://github.com/philatype) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| qootee | [Zaphroz](https://www.reddit.com/user/TangentialElephant) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| shapes | [flugsio](https://github.com/flugsio/chess_shapes) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| echiquier | [Vincent Tellier](https://www.vincent-tellier.fr/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| icon54 | [icon 54](https://thenounproject.com/icon54app/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| saakyan | [Sergey Saakyan](https://thenounproject.com/seregasa/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| trendy | [Benjamin Kinard](https://thenounproject.com/sportsgator/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| vecon | [vecon](https://thenounproject.com/vecon/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| dmuysi | [Zach Bogart](https://thenounproject.com/zachbogart/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| alfarishy | [Jordan Alfarishy](https://thenounproject.com/joalfa/) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
 Zestawy z licencją „NC” nie mogą być używane w filmach zarabiających pieniądze.

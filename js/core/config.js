@@ -13,8 +13,19 @@ export const PIECE_SETS = [
     ['staunty', 'Staunty'], ['chessnut', 'Chessnut'], ['companion', 'Companion'], ['horsey', 'Horsey'],
     ['fresca', 'Fresca'], ['gioco', 'Gioco'], ['celtic', 'Celtic'], ['spatial', 'Spatial'],
     ['rhosgfx', 'RhosGFX'], ['mpchess', 'MPChess'], ['kiwen-suwi', 'Kiwen-suwi'], ['totoy', 'Totoy'],
-    ['papercut', 'Papercut'], ['anarcandy', 'Anarcandy']
+    ['papercut', 'Papercut'], ['anarcandy', 'Anarcandy'],
+    ['kosal', 'Kosal'], ['qootee', 'Qootee'], ['shapes', 'Shapes'], ['echiquier', 'Echiquier'], ['icon54', 'Icon54'],
+    ['saakyan', 'Saakyan'], ['trendy', 'Trendy'], ['vecon', 'Vecon'], ['dmuysi', 'Dmuysi'], ['alfarishy', 'Alfarishy']
 ];
+
+// autorzy zestawów, których licencja wymaga podpisu (trafiają też do opisu filmu)
+export const PIECE_CREDITS = {
+    kosal: "Philatype, CC BY 4.0", qootee: "Zaphroz, CC BY 4.0", shapes: "flugsio, CC BY-SA 4.0",
+    echiquier: "Vincent Tellier, CC BY-SA 4.0", icon54: "icon 54, CC BY 3.0", saakyan: "Sergey Saakyan, CC BY 3.0",
+    trendy: "Benjamin Kinard, CC BY 3.0", vecon: "vecon, CC BY 3.0", dmuysi: "Zach Bogart, CC BY 3.0",
+    alfarishy: "Jordan Alfarishy, CC BY 3.0", 'kiwen-suwi': "neverRare, CC BY 4.0", totoy: "Kosal Sen, CC BY 4.0",
+    papercut: "Nikolay Anzarov, CC BY 4.0"
+};
 
 // tekstury pól rysowane w CSS (bez plików graficznych)
 const grain = (deg, a) => `repeating-linear-gradient(${deg}deg, rgba(60,30,5,${a}) 0 2px, transparent 2px 7px, rgba(255,240,200,${a}) 7px 8px, transparent 8px 13px)`;
@@ -61,7 +72,7 @@ export const LEVELS = [
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const STORAGE = { settings: 'css.settings.v1', game: 'css.game.v1' };
 
-export const APP_VERSION = '1.35.2';
+export const APP_VERSION = '1.36.0';
 
 // Głosy neuralnego lektora Piper (modele z Hugging Face: diffusionstudio/piper-voices)
 const piperPath = (lang, name, quality) => `${lang.slice(0, 2)}/${lang}/${name}/${quality}/${lang}-${name}-${quality}.onnx`;

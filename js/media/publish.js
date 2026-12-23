@@ -1,6 +1,7 @@
 // Materiały do publikacji filmu: miniatura (obraz 1080×1920) i opis z hashtagami.
 import { settings } from '../core/settings.js';
-import { BOARD_THEMES } from '../core/config.js';
+import { BOARD_THEMES, PIECE_SETS, PIECE_CREDITS } from '../core/config.js';
+import { FILE_SETS } from './soundsets.js';
 import { t } from '../core/i18n.js';
 import { parseFen, pieceUrl } from '../ui/board.js';
 
@@ -114,5 +115,8 @@ export function description({ title, white = '', black = '', year = '', opening 
     lines.push('', t('Znalazłeś rozwiązanie? Napisz w komentarzu!'));
     const tags = [t('#szachy'), '#chess', '#shorts', mate ? '#chesspuzzle' : '#chessgames', mate ? t('#matw') + mate : '', tagOf(surname(white)), tagOf(surname(black))];
     lines.push('', [...new Set(tags.filter(Boolean))].join(' '));
+    const set = settings.get('pieceSet'), sounds = FILE_SETS[settings.get('soundTheme')];
+    if (PIECE_CREDITS[set]) lines.push('', t('Figury: {a}', { a: `${PIECE_SETS.find(p => p[0] === set)[1]} – ${PIECE_CREDITS[set]}` }));
+    if (sounds?.credit) lines.push(t('Dźwięki: {a}', { a: sounds.credit }));
     return lines.join('\n');
 }
