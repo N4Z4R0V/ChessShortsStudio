@@ -59,12 +59,9 @@ export function createSynthTrack(id) {
     const pad = def.pad && poly(def.pad, { attack: 0.6, decay: 0.5, sustain: 0.6, release: 1.2 }, def.pad === 'sawtooth' ? -28 : -20);
     const bass = poly('triangle', { attack: 0.01, decay: 0.4, sustain: 0.3, release: 0.3 }, -10);
     const kick = new Tone.MembraneSynth({ envelope: { attack: 0.001, decay: 0.3, sustain: 0, release: 0.1 }, volume: -10 }).connect(master);
-    const noise = (type, decay, volume, freq) => {
-        const f = new Tone.Filter(freq, 'highpass').connect(master);
-        return [new Tone.NoiseSynth({ noise: { type }, envelope: { attack: 0.001, decay, sustain: 0, release: 0.02 }, volume }).connect(f), f];
-    };
-    const [snare, snareF] = noise('pink', 0.12, -16, 800);
-    const [hat, hatF] = noise('white', 0.03, -26, 6000);
+    // perkusja wyłącznie z tonów: próbki z szumu brzmiały jak syczenie pod muzyką
+    const snare = new Tone.MembraneSynth({ pitchDecay: 0.01, octaves: 1.5, envelope: { attack: 0.001, decay: 0.09, sustain: 0, release: 0.05 }, volume: -18 }).connect(master);
+    const hat = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.001, decay: 0.025, sustain: 0, release: 0.02 }, volume: -30 }).connect(master);
 
     let step = 0, next = 0, timer = null, volume = 0, disposed = false;
     const barsPerChord = def.barsPerChord || 1;
@@ -80,8 +77,8 @@ export function createSynthTrack(id) {
         const m = def.melody[s];
         if (m !== null) lead.triggerAttackRelease(midi(chord[m % chord.length] + 12 * (1 + Math.floor(m / chord.length))), sixteenth * 2, at, 0.8);
         if (def.kick?.includes(s)) kick.triggerAttackRelease('C1', '8n', at);
-        if (def.snare?.includes(s)) snare.triggerAttackRelease('16n', at);
-        if (def.hat?.includes(s)) hat.triggerAttackRelease('32n', at);
+        if (def.snare?.includes(s)) snare.triggerAttackRelease('G3', '16n', at);
+        if (def.hat?.includes(s)) hat.triggerAttackRelease('C7', '32n', at);
     }
     // planujemy z zapasem, bo karta w tle budzi timery co ok. 1 s
     function pump() {
@@ -112,7 +109,7 @@ export function createSynthTrack(id) {
             this.pause();
             disposed = true;
             // chwila na wybrzmienie rampy, potem zwalniamy węzły
-            setTimeout(() => [lead, pad, bass, kick, snare, snareF, hat, hatF, tone, reverb, master].forEach(n => n?.dispose()), 100);
+            setTimeout(() => [lead, pad, bass, kick, snare, hat, tone, reverb, master].forEach(n => n?.dispose()), 100);
         }
     };
 }
