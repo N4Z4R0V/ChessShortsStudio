@@ -207,6 +207,61 @@ function pickMusicFile() {
     input.click();
 }
 
+// ---------------------------------------------------------------- odsłuch w ustawieniach
+
+let trial = [];   // zatrzymanie trwających odsłuchów
+
+export function stopListening() {
+    trial.splice(0).forEach(stop => stop());
+}
+
+// po ilu ms odsłuch kończy się sam; drugie naciśnięcie tego samego przycisku też go kończy
+let trialKind = '';
+function listen(kind, ms, begin) {
+    const again = trialKind === kind && trial.length;
+    stopListening();
+    trialKind = kind;
+    if (again) return;
+    const stop = begin();
+    const timer = setTimeout(stopListening, ms);
+    trial.push(() => { clearTimeout(timer); stop?.(); });
+}
+
+async function listenSounds() {
+    if (settings.get('soundVolume') <= 0) return toast('Głośność jest ustawiona na zero');
+    await unlockAudio();
+    listen('sfx', 3600, () => {
+        const demo = [['e4', false, false, false], ['d5', true, false, false], ['b5', false, true, false], ['e8', false, true, true]];
+        const timers = demo.map(([to, captured, check, checkmate], i) =>
+            setTimeout(() => playMoveSound({ to, captured }, { check, checkmate }), i * 800));
+        return () => timers.forEach(clearTimeout);
+    });
+}
+
+async function listenAmbient() {
+    const theme = settings.get('ambientTheme');
+    if (theme === 'none') return toast('Najpierw wybierz tło');
+    if (!Tone) return;
+    await unlockAudio();
+    listen('ambient:' + theme, 8000, () => {
+        const sound = startAmbience(theme, db(settings.get('ambientVolume')));
+        return () => sound?.stop();
+    });
+}
+
+async function listenMusic() {
+    const src = musicSource();
+    if (!src) return toast('Najpierw wybierz utwór');
+    await unlockAudio();
+    listen('music:' + src, 12000, () => {
+        const track = src.startsWith('synth:') ? createSynthTrack(src) : new Audio(src);
+        if (!track) return null;
+        track.volume = settings.get('musicVolume');
+        track.play().catch(() => toast('Nie można odtworzyć muzyki', { error: true }));
+        return () => { track.pause(); track.dispose?.(); };
+    });
+}
+
 // ---------------------------------------------------------------- spięcie z resztą
 
 export function initAudio() {
@@ -231,6 +286,12 @@ export function initAudio() {
         else stopMusic(true);
     });
     bus.on('action:pick-music', pickMusicFile);
+    bus.on('action:listen-sfx', listenSounds);
+    bus.on('action:listen-ambient', listenAmbient);
+    bus.on('action:listen-music', listenMusic);
+    bus.on('sheet:closed', stopListening);
+    bus.on('player:go', stopListening);
+    settings.on(['musicTrack', 'ambientTheme', 'soundTheme'], stopListening);
     settings.on(['soundVolume', 'ambientVolume'], applyVolumes);
     settings.on('ambientTheme', () => { if (ambientOn) startAmbient(); });
     settings.on('musicVolume', (v) => { if (music && !music._fade && !music.paused) music.volume = v; });

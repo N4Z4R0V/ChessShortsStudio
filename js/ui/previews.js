@@ -5,7 +5,8 @@ import { el } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { pieceUrl, badgeNode } from './board.js';
 import { playFx, setAmbient, playKingFx, KING_CLASSES, annotationFx, trail } from './fx.js';
-import { cinemaImages } from '../media/cinematic.js';
+import { cinemaImage } from '../media/cinematic.js';
+import { posterUrl, POSTER_STYLES } from '../media/posters.js';
 import { bus } from '../core/bus.js';
 import { drawArrow } from './arrows.js';
 
@@ -230,17 +231,20 @@ export function captionPreview(text = () => t('Znajdź mata w {n}!', { n: 2 })) 
 
 export function cinemaPreview(kind) {
     const node = el('div', { class: 'cine-demo ' + kind });
-    const render = () => {
-        const images = cinemaImages();
+    let turn = 0;
+    const render = async () => {
+        const mine = ++turn;
+        const slots = kind === 'outro' ? ['outro'] : settings.get('introMode') === 'single' ? ['single'] : ['white', 'black'];
+        const urls = await Promise.all(slots.map(cinemaImage));
+        if (mine !== turn) return;   // w międzyczasie wybrano coś innego
         const panel = (url) => { const d = el('i', { class: 'cine-pic' }); if (url) d.style.backgroundImage = `url(${url})`; return d; };
-        const single = kind === 'outro' || settings.get('introMode') === 'single';
         const text = settings.get(kind === 'outro' ? 'outroText' : 'introText') || t('Tu pojawi się napis');
-        const pics = kind === 'outro' ? [panel(images.outro)] : single ? [panel(images.single)] : [panel(images.white), panel(images.black)];
-        node.replaceChildren(...pics, el('b', { class: 'cine-title' }, text));
+        node.replaceChildren(...urls.map(panel), el('b', { class: 'cine-title' }, text));
     };
     render();
     const refresh = () => { if (node.isConnected) render(); };
-    settings.onAny((key) => { if (['introText', 'outroText', 'introMode'].includes(key)) refresh(); });
+    const KEYS = ['introText', 'outroText', 'introMode', 'introWhiteImg', 'introBlackImg', 'introSingleImg', 'outroImg', 'pieceSet'];
+    settings.onAny((key) => { if (KEYS.includes(key)) refresh(); });
     bus.on('cinema:images', refresh);
     return node;
 }
@@ -266,3 +270,24 @@ export function accentPicker(item) {
     return el('div', { class: 'set-row' }, el('span', {}, item.label), row);
 }
 
+
+// wybór obrazu: brak, gotowe style (miniatury) albo własny plik
+export function gallery(item) {
+    const row = el('div', { class: 'gallery' });
+    const mark = () => [...row.children].forEach(b => b.classList.toggle('active', b.dataset.v === settings.get(item.key)));
+    const add = (value, label, onclick) => {
+        const b = el('button', { class: 'pick ' + value, dataset: { v: value }, title: label, 'aria-label': label, onclick },
+            value === 'none' || value === 'custom' ? el('span', {}, label) : '');
+        row.append(b);
+        return b;
+    };
+    add('none', 'Brak', () => settings.set(item.key, 'none'));
+    for (const [value, label] of POSTER_STYLES) {
+        const b = add(value, label, () => settings.set(item.key, value));
+        posterUrl(value, item.slot).then(url => { b.style.backgroundImage = `url(${url})`; });
+    }
+    add('custom', 'Własny', () => bus.emit('action:pick-' + item.slot));
+    mark();
+    settings.on(item.key, () => { if (row.isConnected) mark(); });
+    return el('div', { class: 'set-row' }, el('span', {}, item.label), row);
+}

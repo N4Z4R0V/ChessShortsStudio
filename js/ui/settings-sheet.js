@@ -4,7 +4,7 @@ import { el } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { SCHEMA, settings } from '../core/settings.js';
 import { openSheet } from './sheet.js';
-import { boardPreview, swatches, fxDemo, accentPicker, captionPreview, cinemaPreview } from './previews.js';
+import { boardPreview, swatches, fxDemo, accentPicker, captionPreview, cinemaPreview, gallery } from './previews.js';
 
 // Moduły mogą podać dynamiczne opcje (np. lista głosów)
 export const dynamicOptions = {};
@@ -80,6 +80,7 @@ function buildItem(item) {
     if (item.type === 'accent') return accentPicker(item);
     if (item.type === 'captionpreview') return captionPreview();
     if (item.type === 'cinepreview') return cinemaPreview(item.which);
+    if (item.type === 'gallery') return gallery(item);
 
     const key = item.key, value = settings.get(key);
     if (item.type === 'toggle') {

@@ -85,7 +85,8 @@ export const SCHEMA = [
     { id: 'sound', title: 'Dźwięk', groups: [
         { title: 'Dźwięki ruchów', items: [
             { key: 'soundTheme', type: 'select', label: 'Zestaw', default: 'classic', options: opts([['classic', 'Klasyczny'], ['piano', 'Pianino'], ['asmr', 'ASMR (drewno)'], ['scifi', 'Sci-Fi'], ['bubbles', 'Bąbelki'], ...SOUND_SET_OPTIONS]) },
-            { key: 'soundVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.8, format: v => `${Math.round(v * 100)}%` }
+            { key: 'soundVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.8, format: v => `${Math.round(v * 100)}%` },
+            { type: 'action', id: 'listen-sfx', label: '▶ Posłuchaj' }
         ]},
         { title: 'Dźwięki gry (tylko zestaw klasyczny)', showIf: s => s.soundTheme === 'classic', items: [
             { type: 'clip', key: 'sfxVolMove', fileId: 'sfx-move', label: 'Ruch', min: 0, max: 1, step: 0.01, default: 1, format: v => `${Math.round(v * 100)}%` },
@@ -95,14 +96,16 @@ export const SCHEMA = [
         ]},
         { title: 'Atmosfera', items: [
             { key: 'ambientTheme', type: 'select', label: 'Tło', default: 'none', options: opts([['none', 'Brak'], ...AMBIENCE_OPTIONS]) },
-            { key: 'ambientVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` }
+            { key: 'ambientVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` },
+            { type: 'action', id: 'listen-ambient', label: '▶ Posłuchaj' }
         ]},
         { title: 'Muzyka w tle', items: [
             { key: 'musicEnabled', type: 'toggle', label: 'Włącz muzykę', default: false },
             { key: 'musicTrack', type: 'select', label: 'Utwór', default: 'none',
               options: () => [{ value: 'none', label: '— wybierz —' }, ...MUSIC_LIBRARY.map(m => ({ value: m.file, label: m.label })), ...SYNTH_TRACKS.map(m => ({ value: m.id, label: m.label })), { value: 'custom', label: 'Własny plik' }] },
             { type: 'action', id: 'pick-music', label: '🎵 Wybierz własny plik' },
-            { key: 'musicVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` }
+            { key: 'musicVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.01, default: 0.5, format: v => `${Math.round(v * 100)}%` },
+            { type: 'action', id: 'listen-music', label: '▶ Posłuchaj' }
         ]}
     ]},
     { id: 'voice', title: 'Lektor', groups: [
@@ -118,12 +121,14 @@ export const SCHEMA = [
             { key: 'voiceName', type: 'select', label: 'Głos', default: '', options: () => [], showIf: s => s.voiceEngine === 'browser' },
             { key: 'voiceRate', type: 'range', label: 'Tempo mowy', min: 0.5, max: 2, step: 0.1, default: 1, format: v => `${(+v).toFixed(1)}×` },
             { key: 'voiceVolume', type: 'range', label: 'Głośność', min: 0, max: 1, step: 0.05, default: 1, format: v => `${Math.round(v * 100)}%` },
+            { type: 'action', id: 'listen-voice', label: '▶ Posłuchaj' },
             { key: 'wpm', type: 'range', label: 'Kalibracja (słów/min)', min: 100, max: 250, step: 1, default: 150, format: v => `${v}` }
         ]},
         { title: 'Wstawka audio (np. nagrany głos)', items: [
             { key: 'voiceClipEnabled', type: 'toggle', label: 'Odtwarzaj wstawkę audio', default: false },
             { type: 'clip', key: 'voiceClipVolume', fileId: 'voice-clip', label: 'Plik wstawki', min: 0, max: 1, step: 0.01, default: 1, format: v => `${Math.round(v * 100)}%` },
-            { key: 'voiceClipMode', type: 'select', label: 'Kiedy', default: 'with', options: [{ value: 'with', label: 'Razem z lektorem' }, { value: 'before', label: 'Przed lektorem (lektor po niej)' }] }
+            { key: 'voiceClipMode', type: 'select', label: 'Kiedy', default: 'with', options: [{ value: 'with', label: 'Razem z lektorem' }, { value: 'before', label: 'Przed lektorem (lektor po niej)' }] },
+            { type: 'action', id: 'listen-clip', label: '▶ Posłuchaj' }
         ]},
         { title: 'Synchronizacja', items: [
             { type: 'info', id: 'voice-times' },
@@ -152,16 +157,16 @@ export const SCHEMA = [
             { key: 'introEnabled', type: 'toggle', label: 'Włącz intro', default: false },
             { key: 'introMode', type: 'select', label: 'Tryb', default: 'portraits', options: opts([['portraits', 'Dwa portrety'], ['single', 'Jeden plakat']]) },
             { key: 'introText', type: 'text', label: 'Napis', placeholder: 'np. Pojedynek mistrzów', default: '' },
-            { type: 'action', id: 'pick-white', label: 'Portret białych', showIf: s => s.introMode === 'portraits' },
-            { type: 'action', id: 'pick-black', label: 'Portret czarnych', showIf: s => s.introMode === 'portraits' },
-            { type: 'action', id: 'pick-single', label: 'Plakat', showIf: s => s.introMode === 'single' },
+            { type: 'gallery', key: 'introWhiteImg', slot: 'white', label: 'Portret białych', default: 'none', showIf: s => s.introMode === 'portraits' },
+            { type: 'gallery', key: 'introBlackImg', slot: 'black', label: 'Portret czarnych', default: 'none', showIf: s => s.introMode === 'portraits' },
+            { type: 'gallery', key: 'introSingleImg', slot: 'single', label: 'Plakat', default: 'none', showIf: s => s.introMode === 'single' },
             { type: 'cinepreview', which: 'intro' },
             { type: 'action', id: 'preview-intro', label: '👁 Podgląd intro' }
         ]},
         { title: 'Outro', items: [
             { key: 'outroEnabled', type: 'toggle', label: 'Włącz outro', default: false },
             { key: 'outroText', type: 'text', label: 'Napis', placeholder: 'np. Zostaw like i subskrybuj!', default: '' },
-            { type: 'action', id: 'pick-outro', label: 'Obraz outro' },
+            { type: 'gallery', key: 'outroImg', slot: 'outro', label: 'Obraz outro', default: 'none' },
             { type: 'cinepreview', which: 'outro' },
             { type: 'action', id: 'preview-outro', label: '👁 Podgląd outro' }
         ]}

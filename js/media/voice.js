@@ -5,7 +5,7 @@ import { clamp, fmtDuration } from '../core/util.js';
 import { toast } from '../core/toast.js';
 import { t } from '../core/i18n.js';
 import { timeline } from '../app/session.js';
-import { BASE_DELAY_MS } from '../app/player.js';
+import { BASE_DELAY_MS, player } from '../app/player.js';
 import { dynamicOptions, infoProviders } from '../ui/settings-sheet.js';
 import { loadEspeak, synthesize, playBuffer, pauseSpeech, resumeSpeech, stopSpeech } from './espeak.js';
 import { loadPiper, synthesizePiper } from './piper.js';
@@ -176,6 +176,31 @@ function syncSpeed() {
     bus.emit('info:refresh');
 }
 
+// odsłuch wybranego głosu: pierwsze zdanie tekstu lektora albo zdanie przykładowe w języku głosu
+function sampleText() {
+    const own = sentences(settings.get('voiceText'))[0];
+    if (own) return own;
+    const engine = settings.get('voiceEngine');
+    const lang = engine === 'piper' ? settings.get('voicePiper') : engine === 'espeak' ? settings.get('voiceEspeakLang')
+        : voices().find(v => v.name === settings.get('voiceName'))?.lang || 'pl';
+    return lang.startsWith('pl') ? 'Białe dają mata w dwóch ruchach. Znajdziesz go?' : 'White mates in two moves. Can you find it?';
+}
+let listening = false;
+async function listenVoice() {
+    if (listening) { listening = false; stopVoice(); return; }
+    if (!useEspeak() && !synth) return toast('Ta przeglądarka nie ma lektora', { error: true });
+    listening = true;
+    if (useEspeak()) toast('Przygotowuję głos…');
+    await sayOnce(sampleText(), { force: true });
+    listening = false;
+}
+function listenClip() {
+    if (clipEl) return stopClip();
+    if (!clipUrl('voice-clip')) return toast('Najpierw wybierz plik wstawki');
+    stopVoice();
+    playClip();
+}
+
 export function initVoice() {
     const refreshVoices = () => {
         dynamicOptions.voiceName = () => {
@@ -196,6 +221,9 @@ export function initVoice() {
     };
     settings.on(['voiceText', 'wpm', 'voiceRate', 'speed'], () => bus.emit('info:refresh'));
     bus.on('action:sync-speed', syncSpeed);
+    bus.on('action:listen-voice', listenVoice);
+    bus.on('action:listen-clip', listenClip);
+    bus.on('sheet:closed', () => { if (listening || (clipEl && !player.playing)) { listening = false; stopVoice(); } });
 
     // start po intro (player:go); pauza wstrzymuje lektora i wznawia od miejsca przerwania, koniec partii pozwala mu dokończyć
     bus.on("player:go", ({ resume }) => { resume ? resumeVoice() : startVoice(); });

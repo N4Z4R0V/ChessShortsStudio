@@ -7,13 +7,23 @@ import { player } from '../app/player.js';
 import { closeSheet } from '../ui/sheet.js';
 import { playSwoosh, playImpact, playIntroChord } from "./audio.js";
 import { stopVoice } from "./voice.js";
+import { posterUrl } from './posters.js';
 
 const images = { white: null, black: null, single: null, outro: null };
 let endPromise = Promise.resolve();
 
 const $id = (id) => document.getElementById(id);
 
-export const cinemaImages = () => ({ ...images });
+
+// miejsce obrazu -> ustawienie z wyborem: brak, gotowy styl albo własny plik
+const CHOICE = { white: 'introWhiteImg', black: 'introBlackImg', single: 'introSingleImg', outro: 'outroImg' };
+
+export async function cinemaImage(slot) {
+    const choice = settings.get(CHOICE[slot]);
+    if (choice === 'none') return null;
+    if (choice === 'custom') return images[slot];
+    return posterUrl(choice, slot);
+}
 
 function pickImage(slot) {
     const input = document.createElement('input');
@@ -22,6 +32,7 @@ function pickImage(slot) {
         const f = input.files[0]; if (!f) return;
         if (images[slot]) URL.revokeObjectURL(images[slot]);
         images[slot] = URL.createObjectURL(f);
+        settings.set(CHOICE[slot], 'custom');
         bus.emit('cinema:images');
         toast('Obraz wczytany');
     };
@@ -33,8 +44,9 @@ export async function runIntro() {
     const single = settings.get('introMode') === 'single';
     cin.classList.toggle('single', single);
     const bg = (u) => (u ? `url(${u})` : 'none');
-    top.style.backgroundImage = bg(single ? images.single : images.white);
-    bottom.style.backgroundImage = bg(images.black);
+    const [first, second] = await Promise.all(single ? [cinemaImage('single')] : [cinemaImage('white'), cinemaImage('black')]);
+    top.style.backgroundImage = bg(first);
+    bottom.style.backgroundImage = bg(second);
     text.textContent = settings.get('introText');
     cin.getBoundingClientRect();
     cin.classList.add('intro-in');
@@ -47,7 +59,8 @@ export async function runIntro() {
 export async function runOutro({ keep = false } = {}) {
     const out = $id('cin-outro');
     const img = $id('cin-img');
-    if (images.outro) img.src = images.outro; else img.removeAttribute('src');
+    const picture = await cinemaImage('outro');
+    if (picture) img.src = picture; else img.removeAttribute('src');
     $id('cin-msg').textContent = settings.get('outroText');
     out.getBoundingClientRect();
     out.classList.add('show');
