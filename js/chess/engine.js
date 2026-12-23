@@ -56,7 +56,10 @@ function parseScore(line) {
 function onLine(e) {
     const line = typeof e.data === 'string' ? e.data : '';
     if (!current) return;
-    if (line.startsWith('info') && !/multipv [2-9]/.test(line)) {
+    if (line.startsWith('info') && / multipv 2 /.test(line)) {
+        const s = parseScore(line), pv = / pv (.+)$/.exec(line);
+        if (s) current.second = { score: s, pv: pv ? pv[1].trim().split(' ') : [] };
+    } else if (line.startsWith('info') && !/multipv [2-9]/.test(line)) {
         const s = parseScore(line);
         if (s) {
             current.score = s;
@@ -80,6 +83,7 @@ function pump() {
     current = queued; queued = null;
     const j = current;
     send(`setoption name Skill Level value ${j.skill}`);
+    send(`setoption name MultiPV value ${j.multipv || 1}`);
     send(`position fen ${j.fen}`);
     send(j.depth ? `go depth ${j.depth} movetime ${j.movetime}` : `go movetime ${j.movetime}`);
 }
@@ -114,6 +118,14 @@ export async function evaluate(fen) {
     const sign = fen.split(' ')[1] === 'w' ? 1 : -1;
     const pv = job.pv || [];
     return job.score.mate !== undefined ? { mate: sign * job.score.mate, pv } : { cp: sign * job.score.cp, pv };
+}
+
+// dwa najlepsze warianty: [najlepszy, drugi]; drugi = null, gdy jest tylko jeden ruch
+export async function evaluateLines(fen) {
+    const job = await submit({ kind: 'eval', fen, skill: 20, movetime: 500, depth: 14, multipv: 2 });
+    const sign = fen.split(' ')[1] === 'w' ? 1 : -1;
+    const white = (score, pv = []) => score.mate !== undefined ? { mate: sign * score.mate, pv } : { cp: sign * score.cp, pv };
+    return job.score ? [white(job.score, job.pv), job.second ? white(job.second.score, job.second.pv) : null] : null;
 }
 
 export function cancel() {

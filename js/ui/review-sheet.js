@@ -1,4 +1,4 @@
-// Arkusz analizy całej partii: postęp, podsumowanie, lista błędów i zadania z błędów.
+// Arkusz analizy całej partii: postęp, dokładność, lista ocen i zadania z błędów.
 import { bus } from '../core/bus.js';
 import { el } from '../core/util.js';
 import { t } from '../core/i18n.js';
@@ -12,15 +12,18 @@ import { openSheet, closeSheet } from './sheet.js';
 
 let token = 0;
 
-// wpisuje symbole i komentarze do partii; własnych uwag użytkownika nie rusza
-function apply(mistakes) {
+const REASON = { '!!': 'Poświęcenie, które daje przewagę.', '!': 'Jedyny ruch, który utrzymuje wynik.', '!?': 'Ciekawe poświęcenie.' };
+const SYMBOLS = [['!!', 'brilliant'], ['!', 'good'], ['!?', 'interesting'], ['?!', 'inaccuracy'], ['?', 'mistake'], ['??', 'blunder']];
+
+// wpisuje symbole i komentarze do partii; własnych ocen i uwag użytkownika nie rusza
+function apply(marks) {
     for (const [k, text] of Object.entries(timeline.comments)) {
         if (String(text).startsWith(MARK)) { delete timeline.comments[k]; delete timeline.annotations[k]; }
     }
-    for (const m of mistakes) {
-        if (timeline.comments[m.i]) continue;
+    for (const m of marks) {
+        if (timeline.comments[m.i] || timeline.annotations[m.i]) continue;
         timeline.annotations[m.i] = m.symbol;
-        timeline.comments[m.i] = MARK + t('Lepsze było {m} ({a} zamiast {b}).', { m: m.best.san, a: evalText(m.before), b: evalText(m.after) });
+        timeline.comments[m.i] = MARK + (m.best ? t('Lepsze było {m} ({a} zamiast {b}).', { m: m.best.san, a: evalText(m.before), b: evalText(m.after) }) : t(REASON[m.symbol]));
     }
     bus.emit('annotations');
     go(timeline.index, { animate: false });
@@ -31,25 +34,29 @@ const number = (m) => {
     return `${fields[5]}${m.color === 'w' ? '.' : '…'}`;
 };
 
-function puzzlesFrom(mistakes) {
+function puzzlesFrom(marks) {
     const title = [timeline.headers.White, timeline.headers.Black].filter(v => v && v !== '?').join(' – ');
-    return mistakes.filter(m => m.symbol !== '?!').map((m, i) => ({ fen: m.fen, line: [m.best], mate: m.mate, title, note: t('W partii było {m}.', { m: m.san }), number: i + 1 }));
+    return marks.filter(m => m.symbol === '?' || m.symbol === '??').map((m, i) => ({ fen: m.fen, line: [m.best], mate: m.mate, title, note: t('W partii było {m}.', { m: m.san }), number: i + 1 }));
 }
 
-function summary(mistakes) {
-    const count = (color, symbol) => mistakes.filter(m => m.color === color && m.symbol === symbol).length;
-    const row = (color, label) => el('div', { class: 'rv-row' }, el('b', {}, label),
-        el('span', {}, `?! ${count(color, '?!')}`), el('span', {}, `? ${count(color, '?')}`), el('span', { class: 'rv-bad' }, `?? ${count(color, '??')}`));
-    const puzzles = puzzlesFrom(mistakes);
+function summary({ marks, accuracy }, plies) {
+    // liczniki według tego, co faktycznie jest w partii (także oceny dodane ręcznie)
+    const count = (color, symbol) => plies.filter((p, i) => p.color === color && timeline.annotations[i] === symbol).length;
+    const percent = (v) => (v === null ? '—' : v + '%');
+    const table = el('div', { class: 'rv-table' },
+        el('span', {}), el('b', {}, t('Białe')), el('b', {}, t('Czarne')),
+        el('span', {}, 'Dokładność'), el('strong', {}, percent(accuracy.w)), el('strong', {}, percent(accuracy.b)),
+        ...SYMBOLS.flatMap(([symbol, kind]) => [el('span', { class: 'ann ' + kind }, symbol), el('span', {}, String(count('w', symbol))), el('span', {}, String(count('b', symbol)))]));
+    const puzzles = puzzlesFrom(marks);
     const jump = (m) => () => { closeSheet(); go(m.i, { animate: false }); };
 
     openSheet({ title: 'Analiza partii', content: [
-        el('div', { class: 'group' }, row('w', t('Białe')), row('b', t('Czarne'))),
+        el('div', { class: 'group' }, table, el('div', { class: 'info' }, 'Dokładność i oceny to przybliżenie na podstawie szybkiej analizy silnika.')),
         puzzles.length ? el('button', { class: 'btn block primary', onclick: () => { closeSheet(); startPuzzle(puzzles, 0); } }, t('🎯 Trenuj na błędach ({n})', { n: puzzles.length })) : '',
-        mistakes.length
-            ? el('div', { class: 'train-list rv-list' }, ...mistakes.map(m => el('button', { class: 'train-item', onclick: jump(m) },
-                el('b', {}, `${number(m)} ${m.san}${m.symbol}`), el('span', {}, t('Lepsze: {m}', { m: m.best.san }) + ` · ${evalText(m.before)} → ${evalText(m.after)}`))))
-            : el('div', { class: 'info' }, 'Silnik nie znalazł wyraźnych błędów.')
+        marks.length
+            ? el('div', { class: 'train-list rv-list' }, ...marks.map(m => el('button', { class: 'train-item', onclick: jump(m) },
+                el('b', {}, `${number(m)} ${m.san}${m.symbol}`), el('span', {}, m.best ? t('Lepsze: {m}', { m: m.best.san }) + ` · ${evalText(m.before)} → ${evalText(m.after)}` : t(REASON[m.symbol])))))
+            : el('div', { class: 'info' }, 'Silnik nie znalazł wyróżniających się ruchów.')
     ] });
 }
 
@@ -64,16 +71,16 @@ export async function openReview() {
         onClose: () => { if (!finished && my === token) token++; } });
     const plies = timeline.plies.slice();
     try {
-        const mistakes = await review(timeline.startFen, plies, {
+        const result = await review(timeline.startFen, plies, {
             stopped: () => my !== token || timeline.plies.length !== plies.length || timeline.plies.at(-1)?.fen !== plies.at(-1).fen,
             onProgress: (a, b) => { label.textContent = t('Analizuję pozycję {a} z {b}', { a, b }); bar.style.width = (100 * a / b) + '%'; }
         });
-        if (!mistakes) return;
+        if (!result) return;
         finished = true;
-        apply(mistakes);
+        apply(result.marks);
         settings.set('infoPanel', true);
         saveAnalyzed();
-        summary(mistakes);
+        summary(result, plies);
     } catch (e) {
         console.warn(e);
         closeSheet();

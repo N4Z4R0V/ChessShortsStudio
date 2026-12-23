@@ -548,3 +548,9 @@ body.pz-game.gv-pause .eval { visibility: hidden; }
 .move-badge.blunder, .sq[data-ann="blunder"] { --ann: #e53935; }
 @keyframes badge-in { from { scale: 0; rotate: -90deg; } to { scale: 1; rotate: 0deg; } }
 @keyframes badge-glow { to { box-shadow: 0 2px 6px rgba(0, 0, 0, .45), 0 0 0 2px #fff, 0 0 3cqw 1.2cqw var(--ann); } }
+
+/* ------------------------------------------------------------ podsumowanie analizy */
+.rv-table { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 6px 8px; align-items: center; justify-items: center; }
+.rv-table > :nth-child(3n + 1) { justify-self: start; }
+.rv-table strong { font-size: 22px; }
+.rv-table .ann { font-size: 15px; font-weight: 800; margin: 0; }
