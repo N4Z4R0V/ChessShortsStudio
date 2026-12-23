@@ -20,9 +20,9 @@ const STYLES = [['accent', 'Kolor'], ['bold', 'Żółte'], ['box', 'W ramce'], [
 // publish: { image(nagłówek), text(nagłówek) } — miniatura i opis do filmu
 function videoSheet({ title, text, extra = [], record, preview, publish }) {
     const out = el('div', { class: 'publish-out' });
-    const sample = captionPreview(() => headline.value.trim() || text);
     let seconds = +localStorage.getItem(KEY) || 5;
     const headline = el('input', { type: 'text', value: text, maxlength: 80, oninput: () => sample.update() });
+    const sample = captionPreview(() => headline.value.trim() || text);
     const go = (fn) => () => {
         const o = { headline: headline.value.trim() || text, seconds };
         closeSheet();
