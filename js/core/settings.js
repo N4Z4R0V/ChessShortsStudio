@@ -157,8 +157,8 @@ export const SCHEMA = [
             { key: 'introEnabled', type: 'toggle', label: 'Włącz intro', default: false },
             { key: 'introMode', type: 'select', label: 'Tryb', default: 'portraits', options: opts([['portraits', 'Dwa portrety'], ['single', 'Jeden plakat']]) },
             { key: 'introText', type: 'text', label: 'Napis', placeholder: 'np. Pojedynek mistrzów', default: '' },
-            { type: 'gallery', key: 'introWhiteImg', slot: 'white', label: 'Portret białych', default: 'none', showIf: s => s.introMode === 'portraits' },
             { type: 'gallery', key: 'introBlackImg', slot: 'black', label: 'Portret czarnych', default: 'none', showIf: s => s.introMode === 'portraits' },
+            { type: 'gallery', key: 'introWhiteImg', slot: 'white', label: 'Portret białych', default: 'none', showIf: s => s.introMode === 'portraits' },
             { type: 'gallery', key: 'introSingleImg', slot: 'single', label: 'Plakat', default: 'none', showIf: s => s.introMode === 'single' },
             { type: 'cinepreview', which: 'intro' },
             { type: 'action', id: 'preview-intro', label: '👁 Podgląd intro' }

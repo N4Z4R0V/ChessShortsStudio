@@ -5,7 +5,7 @@ import { el } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { pieceUrl, badgeNode } from './board.js';
 import { playFx, setAmbient, playKingFx, KING_CLASSES, annotationFx, trail } from './fx.js';
-import { cinemaImage } from '../media/cinematic.js';
+import { cinemaImage, introSlots } from '../media/cinematic.js';
 import { posterUrl, POSTER_STYLES } from '../media/posters.js';
 import { bus } from '../core/bus.js';
 import { drawArrow } from './arrows.js';
@@ -235,7 +235,7 @@ export function cinemaPreview(kind) {
     let turn = 0;
     const render = async () => {
         const mine = ++turn;
-        const slots = kind === 'outro' ? ['outro'] : settings.get('introMode') === 'single' ? ['single'] : ['white', 'black'];
+        const slots = kind === 'outro' ? ['outro'] : introSlots();
         const urls = await Promise.all(slots.map(cinemaImage));
         if (mine !== turn) return;   // w międzyczasie wybrano coś innego
         const panel = (url) => { const d = el('i', { class: 'cine-pic' }); if (url) d.style.backgroundImage = `url(${url})`; return d; };
@@ -244,7 +244,7 @@ export function cinemaPreview(kind) {
     };
     render();
     const refresh = () => { if (node.isConnected) render(); };
-    const KEYS = ['introText', 'outroText', 'introMode', 'introWhiteImg', 'introBlackImg', 'introSingleImg', 'outroImg', 'pieceSet'];
+    const KEYS = ['introText', 'outroText', 'introMode', 'introWhiteImg', 'introBlackImg', 'introSingleImg', 'outroImg', 'pieceSet', 'orientation'];
     settings.onAny((key) => { if (KEYS.includes(key)) refresh(); });
     bus.on('cinema:images', refresh);
     return node;

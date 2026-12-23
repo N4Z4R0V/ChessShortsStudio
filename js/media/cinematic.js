@@ -18,6 +18,10 @@ const $id = (id) => document.getElementById(id);
 // miejsce obrazu -> ustawienie z wyborem: brak, gotowy styl albo własny plik
 const CHOICE = { white: 'introWhiteImg', black: 'introBlackImg', single: 'introSingleImg', outro: 'outroImg' };
 
+// kolejność portretów od góry: jak na planszy (domyślnie czarne u góry, białe na dole)
+export const introSlots = () => settings.get('introMode') === 'single' ? ['single']
+    : settings.get('orientation') === 'black' ? ['white', 'black'] : ['black', 'white'];
+
 export async function cinemaImage(slot) {
     const choice = settings.get(CHOICE[slot]);
     if (choice === 'none') return null;
@@ -44,7 +48,7 @@ export async function runIntro() {
     const single = settings.get('introMode') === 'single';
     cin.classList.toggle('single', single);
     const bg = (u) => (u ? `url(${u})` : 'none');
-    const [first, second] = await Promise.all(single ? [cinemaImage('single')] : [cinemaImage('white'), cinemaImage('black')]);
+    const [first, second] = await Promise.all(introSlots().map(cinemaImage));
     top.style.backgroundImage = bg(first);
     bottom.style.backgroundImage = bg(second);
     text.textContent = settings.get('introText');
