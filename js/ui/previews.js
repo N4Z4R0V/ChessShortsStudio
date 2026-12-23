@@ -4,7 +4,9 @@ import { BOARD_THEMES, PIECE_SETS } from '../core/config.js';
 import { el } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { pieceUrl, badgeNode } from './board.js';
-import { playFx, setAmbient, playKingFx, KING_CLASSES, annotationFx } from './fx.js';
+import { playFx, setAmbient, playKingFx, KING_CLASSES, annotationFx, trail } from './fx.js';
+import { cinemaImages } from '../media/cinematic.js';
+import { bus } from '../core/bus.js';
 import { drawArrow } from './arrows.js';
 
 const sq = (dark, piece) => el('div', { class: 'sq ' + (dark ? 'dark' : 'light') }, ...(piece ? [piece] : []));
@@ -30,7 +32,17 @@ function live(node, keys, update) {
 export function boardPreview() {
     const wrap = el('div', { class: 'preview-wrap' });
     const back = (c) => ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'].map(p => c + p);
-    live(wrap, ['pieceSet'], () => wrap.replaceChildren(miniBoard([back('b'), Array(8).fill('bP'), Array(8).fill('wP'), back('w')])));
+    live(wrap, ['pieceSet', 'showCoords', 'orientation'], () => {
+        const flip = settings.get('orientation') === 'black';
+        const rows = [back('b'), Array(8).fill('bP'), Array(8).fill('wP'), back('w')];
+        const board = miniBoard(flip ? rows.reverse().map(r => r.slice().reverse()) : rows);
+        if (settings.get('showCoords')) board.querySelectorAll('.sq').forEach((cell, i) => {
+            const x = i % 8, y = Math.floor(i / 8);
+            if (x === 0) cell.append(el('i', { class: 'coord rank' }, String(flip ? y + 1 : 4 - y)));
+            if (y === 3) cell.append(el('i', { class: 'coord file' }, 'abcdefgh'[flip ? 7 - x : x]));
+        });
+        wrap.replaceChildren(board);
+    });
     return wrap;
 }
 
@@ -64,52 +76,173 @@ export function swatches(item) {
     return el('div', { class: 'set-row' }, el('span', {}, item.label), grid);
 }
 
+// ------------------------------------------------------------ plansza pokazowa efektów i wskazówek
+// Zbudowana z tych samych klas co prawdziwa plansza, więc każdy styl działa tu tak jak w grze.
+
+const FILES = 'abcdefgh';
+const FROM = { x: 2, y: 3 }, TO = { x: 4, y: 1 }, KING = { x: 7, y: 1 }, HINTS = [{ x: 3, y: 2 }, { x: 5, y: 0 }, { x: 4, y: 2 }];
+const at = ({ x, y }) => ({ x: x * 12.5 + 6.25, y: y * 25 + 12.5 });   // środek pola w % planszy 8×4
+
 export function fxDemo() {
-    const board = miniBoard([[], [], [], []].map(() => Array(8).fill(null)));
-    const layer = el('div', { class: 'fx' });
-    const hero = pieceNode('wQ'), victim = pieceNode('bR'), king = pieceNode('bK');
-    const badges = el('div', { class: 'badges' });
-    const cells = board.querySelectorAll('.sq');
-    board.append(badges, layer);
-    const reset = () => {
-        cells[10].append(hero); cells[13].append(victim); cells[22].append(king); victim.hidden = false;
-        king.classList.remove(...KING_CLASSES); badges.replaceChildren();
-        layer.querySelectorAll('.keep').forEach(n => n.remove());
-    };
-    const mated = () => playKingFx(layer, king, settings.get('kingFx'), 81.25, 62.5);
-    const rate = () => {
-        badges.replaceChildren(badgeNode({ x: 5, y: 1 }, '!!', 'brilliant', settings.get('badgeStyle'), t('Genialny ruch')));
-        if (settings.get('annotationFx')) annotationFx(layer, '!!', x, y);
-    };
-    reset();
-    const x = 68.75, y = 37.5;   // środek pola bicia
-    const show = (key, image) => playFx(layer, settings.get(key), x, y, { image });
-    const run = () => {
+    const squares = el('div', { class: 'squares' });
+    for (let y = 0; y < 4; y++) for (let x = 0; x < 8; x++) {
+        const cell = el('div', { class: 'sq ' + ((x + y) % 2 ? 'dark' : 'light') });
+        if (x === 0) cell.append(el('i', { class: 'coord rank' }, String(4 - y)));
+        if (y === 3) cell.append(el('i', { class: 'coord file' }, FILES[x]));
+        squares.append(cell);
+    }
+    const sqEl = ({ x, y }) => squares.children[y * 8 + x];
+    const arrows = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    arrows.setAttribute('class', 'arrows');
+    arrows.setAttribute('viewBox', '0 0 100 50');
+    const pieces = el('div', { class: 'pieces' }), badges = el('div', { class: 'badges' }), layer = el('div', { class: 'fx' });
+    const board = el('div', { class: 'board demo' }, squares, arrows, pieces, badges, layer);
+
+    const piece = (code) => el('div', { class: 'piece', dataset: { code } });
+    const hero = piece('wQ'), victim = piece('bR'), king = piece('bK');
+    pieces.append(victim, king, hero);
+    const place = (node, p) => { node.style.translate = `${p.x * 100}% ${p.y * 100}%`; };
+    const image = (node) => `url(${pieceUrl(node.dataset.code)})`;
+
+    let timers = [];
+    const later = (ms, fn) => timers.push(setTimeout(() => { if (board.isConnected) fn(); }, ms));
+
+    function decorate(moved) {
+        for (const c of squares.children) { c.classList.remove('last', 'hint', 'check'); c.removeAttribute('data-ann'); }
+        if (moved && settings.get('showLastMove')) { sqEl(FROM).classList.add('last'); sqEl(TO).classList.add('last'); }
+        if (settings.get('showLegal')) HINTS.forEach(p => sqEl(p).classList.add('hint'));
+        const show = moved && settings.get('showArrow');
+        const point = (p) => ({ x: p.x * 12.5 + 6.25, y: p.y * 12.5 + 6.25 });
+        drawArrow(arrows, show ? point(FROM) : null, show ? point(TO) : null, settings.get('arrowStyle'));
+    }
+
+    // układ spoczynkowy: po ruchu (moved) albo przed nim
+    function reset(moved = true) {
+        timers.forEach(clearTimeout); timers = [];
+        layer.querySelectorAll('.fxp:not(.amb), .banner').forEach(n => n.remove());
+        badges.replaceChildren();
+        board.classList.remove('shake', 'in-check', 'fx-zoom', 'fx-quake');
+        board.classList.toggle('no-coords', !settings.get('showCoords'));
+        board.classList.toggle('piece-glow', settings.get('pieceGlow'));
+        board.dataset.hl = settings.get('highlightStyle');
+        board.dataset.anim = settings.get('moveAnim');
+        pieces.classList.add('no-anim');
+        hero.classList.remove('hop', 'moved'); king.classList.remove(...KING_CLASSES);
+        for (const node of [hero, victim, king]) node.style.backgroundImage = image(node);
+        place(hero, moved ? TO : FROM); place(victim, TO); place(king, KING);
+        victim.hidden = moved;
+        decorate(moved);
+        void board.offsetWidth;
+        pieces.classList.remove('no-anim');
+    }
+
+    const fx = (key, p, extra) => playFx(layer, settings.get(key), at(p).x, at(p).y, extra);
+    const shout = (text, kind) => { if (settings.get('banners')) layer.append(el('div', { class: 'banner show ' + kind }, text)); };
+
+    function move(capture) {
+        reset(false);
+        victim.hidden = !capture;
+        later(250, () => {
+            hero.classList.add('hop', 'moved');
+            place(hero, TO);
+            decorate(true);
+            if (settings.get('trail')) trail(layer, image(hero), at(FROM), at(TO));
+            const taken = capture ? image(victim) : '';
+            later(200, () => {
+                victim.hidden = true;
+                fx(capture && settings.get('captureFx') !== 'none' ? 'captureFx' : 'landFx', TO, { image: taken });
+                if (capture && settings.get('shake')) board.classList.add('shake');
+            });
+        });
+    }
+
+    function rate() {
         reset();
-        layer.querySelectorAll('.fxp:not(.amb)').forEach(n => n.remove());
-        setTimeout(() => {
-            victim.hidden = true; cells[13].append(hero);
-            show(settings.get('captureFx') !== 'none' ? 'captureFx' : 'landFx', victim.style.backgroundImage);
-        }, 250);
-        setTimeout(() => show('checkFx'), 1100);
-        setTimeout(() => { show('mateFx'); mated(); }, 2000);
+        if (settings.get('moveBadges')) {
+            badges.append(badgeNode(TO, '!!', 'brilliant', settings.get('badgeStyle'), t('Genialny ruch'), 4));
+            sqEl(TO).setAttribute('data-ann', 'brilliant');
+        }
+        if (settings.get('annotationFx')) annotationFx(layer, '!!', at(TO).x, at(TO).y);
+    }
+
+    function check() {
+        reset();
+        sqEl(KING).classList.add('check');
+        board.classList.toggle('in-check', settings.get('vignette'));
+        shout(t('SZACH'), 'check');
+        fx('checkFx', KING);
+        later(1600, () => layer.querySelectorAll('.banner').forEach(n => n.remove()));
+    }
+
+    function mate() {
+        reset();
+        sqEl(KING).classList.add('check');
+        shout(t('MAT'), 'mate');
+        playKingFx(layer, king, settings.get('kingFx'), at(KING).x, at(KING).y);
+        fx('mateFx', KING);
+        later(2200, () => layer.querySelectorAll('.banner').forEach(n => n.remove()));
+    }
+
+    function run() {
+        move(true);
+        const rest = timers.length;
+        const then = (ms, fn) => setTimeout(() => { if (board.isConnected) fn(); }, ms);
+        sequence.forEach(clearTimeout);
+        sequence = [then(1300, rate), then(2900, check), then(4600, mate)];
+        return rest;
+    }
+    let sequence = [];
+
+    // zmiana ustawienia pokazuje od razu to, czego dotyczy
+    const DEMOS = {
+        moveAnim: () => move(false), trail: () => move(false), pieceGlow: () => move(false), landFx: () => move(false),
+        captureFx: () => move(true), shake: () => move(true),
+        moveBadges: rate, badgeStyle: rate, annotationFx: rate,
+        checkFx: check, vignette: check, banners: check,
+        mateFx: mate, kingFx: mate
     };
+    const STILL = ['showLastMove', 'highlightStyle', 'showArrow', 'arrowStyle', 'showLegal', 'showCoords', 'pieceSet'];
+
     const wrap = el('div', { class: 'fx-demo' }, board, el('button', { class: 'btn small', onclick: run }, '▶ Pokaż efekt'));
     setAmbient(layer, settings.get('ambientFx'));
+    reset();
     settings.onAny((key) => {
         if (!wrap.isConnected) return;
         if (key === 'ambientFx') setAmbient(layer, settings.get(key));
-        else if (key === 'badgeStyle' || key === 'kingFx') {
-            reset();
-            if (key === 'kingFx') mated(); else { victim.hidden = true; cells[13].append(hero); rate(); }
-        } else if (['captureFx', 'landFx', 'checkFx', 'mateFx'].includes(key)) {
-            reset();
-            layer.querySelectorAll('.fxp:not(.amb)').forEach(n => n.remove());
-            victim.hidden = key === 'captureFx';
-            show(key, victim.style.backgroundImage);
+        else if (DEMOS[key] || STILL.includes(key)) {
+            sequence.forEach(clearTimeout);
+            if (DEMOS[key]) DEMOS[key](); else reset();
         }
     });
     return wrap;
+}
+
+// ------------------------------------------------------------ napisy oraz intro i outro
+
+// nagłówek w wybranym stylu (styl działa przez atrybut na <body>)
+export function captionPreview(text = () => t('Znajdź mata w {n}!', { n: 2 })) {
+    const title = el('div', { class: 'pz-title' });
+    const node = el('div', { class: 'cap-demo' }, title);
+    node.update = () => { title.textContent = text(); };
+    node.update();
+    return node;
+}
+
+export function cinemaPreview(kind) {
+    const node = el('div', { class: 'cine-demo ' + kind });
+    const render = () => {
+        const images = cinemaImages();
+        const panel = (url) => { const d = el('i', { class: 'cine-pic' }); if (url) d.style.backgroundImage = `url(${url})`; return d; };
+        const single = kind === 'outro' || settings.get('introMode') === 'single';
+        const text = settings.get(kind === 'outro' ? 'outroText' : 'introText') || t('Tu pojawi się napis');
+        const pics = kind === 'outro' ? [panel(images.outro)] : single ? [panel(images.single)] : [panel(images.white), panel(images.black)];
+        node.replaceChildren(...pics, el('b', { class: 'cine-title' }, text));
+    };
+    render();
+    const refresh = () => { if (node.isConnected) render(); };
+    settings.onAny((key) => { if (['introText', 'outroText', 'introMode'].includes(key)) refresh(); });
+    bus.on('cinema:images', refresh);
+    return node;
 }
 
 const ACCENTS = ['#3ddc97', '#4fc3f7', '#5b8cff', '#b388ff', '#ff5c8a', '#ff6b5e', '#ff9100', '#ffd54f'];
@@ -133,23 +266,3 @@ export function accentPicker(item) {
     return el('div', { class: 'set-row' }, el('span', {}, item.label), row);
 }
 
-// podświetlenie pól i strzałka na małej planszy (ruch skoczka, żeby było widać też kąt)
-export function hintPreview() {
-    const board = miniBoard([[], [], [], []].map(() => Array(8).fill(null)));
-    const cells = board.querySelectorAll('.sq');
-    const from = cells[25], to = cells[19];      // ruch skoczka o dwa pola w bok i jedno w górę
-    to.append(pieceNode('wN'));
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'arrows');
-    svg.setAttribute('viewBox', '0 0 100 50');
-    board.append(svg);
-    const wrap = el('div', { class: 'fx-demo' }, board);
-    live(wrap, ['showLastMove', 'highlightStyle', 'showArrow', 'arrowStyle', 'pieceSet'], () => {
-        board.dataset.hl = settings.get('highlightStyle');
-        for (const c of [from, to]) c.classList.toggle('last', settings.get('showLastMove'));
-        to.querySelector('b').style.backgroundImage = `url(${pieceUrl('wN')})`;
-        const show = settings.get('showArrow');
-        drawArrow(svg, show ? { x: 18.75, y: 43.75 } : null, show ? { x: 43.75, y: 31.25 } : null, settings.get('arrowStyle'));
-    });
-    return wrap;
-}

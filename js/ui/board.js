@@ -25,15 +25,16 @@ export function parseFen(fen) {
 }
 
 // element znaczka oceny; x, y: kolumna i wiersz pola licząc od lewego górnego rogu
-export function badgeNode({ x, y }, symbol, kind, style = 'circle', word = '') {
+export function badgeNode({ x, y }, symbol, kind, style = 'circle', word = '', rows = 8) {
+    const height = 100 / rows;
     const percent = (v) => v + '%';
     if (style === 'ribbon') {   // napis przez całą szerokość, po przeciwnej stronie niż figura
-        return el('b', { class: `move-ribbon ${kind}`, style: { top: y < 4 ? '72%' : '28%' } }, `${symbol} ${word}`);
+        return el('b', { class: `move-ribbon ${kind}`, style: { top: y < rows / 2 ? '72%' : '28%' } }, `${symbol} ${word}`);
     }
     // obwódka i pieczęć leżą na środku pola, pozostałe w prawym górnym rogu (przy krawędzi nie wystają)
     const edge = 3.6, at = (v) => percent(Math.min(100 - edge, Math.max(edge, v)));
-    const corner = { left: at((x + 1) * 12.5), top: at(y * 12.5) };
-    const centre = { left: percent(x * 12.5 + 6.25), top: percent(y * 12.5 + 6.25) };
+    const corner = { left: at((x + 1) * 12.5), top: at(y * height) };
+    const centre = { left: percent(x * 12.5 + 6.25), top: percent((y + .5) * height) };
     const badge = el('b', { class: `move-badge ${style} ${kind}`, style: style === 'stamp' ? centre : corner }, symbol);
     if (style !== 'ring') return badge;
     return el('span', {}, el('i', { class: `move-ring ${kind}`, style: centre }), badge);

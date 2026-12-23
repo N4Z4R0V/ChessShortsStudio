@@ -206,7 +206,8 @@ export function playKingFx(layer, node, kind, x, y) {
         // dziewięć kawałków obrazka króla rozlatuje się na boki
         for (let i = 0; i < 9; i++) {
             const col = i % 3, row = Math.floor(i / 3);
-            const n = add(layer, 'fx-piece-bit', x + (col - 1) * 4.17, y + (row - 1) * 4.17, cell / 3, {
+            const step = cell / 3 * 100;
+            const n = add(layer, 'fx-piece-bit', x + (col - 1) * step / (layer.clientWidth || 320), y + (row - 1) * step / (layer.clientHeight || 320), cell / 3, {
                 dx: `${(col - 1) * cell * rnd(.7, 1.6) + rnd(-8, 8)}px`, dy: `${(row - 1) * cell * rnd(.5, 1.2) + cell * rnd(.3, 1)}px`,
                 rot: `${rnd(-260, 260)}deg`, ...later(550, 900)
             }, 1500);

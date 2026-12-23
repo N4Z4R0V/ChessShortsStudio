@@ -13,6 +13,8 @@ let endPromise = Promise.resolve();
 
 const $id = (id) => document.getElementById(id);
 
+export const cinemaImages = () => ({ ...images });
+
 function pickImage(slot) {
     const input = document.createElement('input');
     input.type = 'file'; input.accept = 'image/*';
@@ -20,6 +22,7 @@ function pickImage(slot) {
         const f = input.files[0]; if (!f) return;
         if (images[slot]) URL.revokeObjectURL(images[slot]);
         images[slot] = URL.createObjectURL(f);
+        bus.emit('cinema:images');
         toast('Obraz wczytany');
     };
     input.click();

@@ -4,6 +4,7 @@ import { settings } from '../core/settings.js';
 import { thumbnail, description } from '../media/publish.js';
 import { findOpening } from '../chess/opening.js';
 import { commentLines } from '../media/commentary.js';
+import { captionPreview } from './previews.js';
 import { t } from '../core/i18n.js';
 import { toast } from '../core/toast.js';
 import { timeline } from '../app/session.js';
@@ -19,8 +20,9 @@ const STYLES = [['accent', 'Kolor'], ['bold', 'Żółte'], ['box', 'W ramce'], [
 // publish: { image(nagłówek), text(nagłówek) } — miniatura i opis do filmu
 function videoSheet({ title, text, extra = [], record, preview, publish }) {
     const out = el('div', { class: 'publish-out' });
+    const sample = captionPreview(() => headline.value.trim() || text);
     let seconds = +localStorage.getItem(KEY) || 5;
-    const headline = el('input', { type: 'text', value: text, maxlength: 80 });
+    const headline = el('input', { type: 'text', value: text, maxlength: 80, oninput: () => sample.update() });
     const go = (fn) => () => {
         const o = { headline: headline.value.trim() || text, seconds };
         closeSheet();
@@ -31,6 +33,7 @@ function videoSheet({ title, text, extra = [], record, preview, publish }) {
         ...extra,
         el('div', { class: 'info' }, 'Styl napisów'),
         choiceRow(STYLES, settings.get('captionStyle'), (v) => settings.set('captionStyle', v)),
+        sample,
         el('div', { class: 'info' }, 'Czas na znalezienie rozwiązania'),
         choiceRow([[3, '3 s'], [5, '5 s'], [10, '10 s']], seconds, (v) => { seconds = v; localStorage.setItem(KEY, v); }),
         el('button', { class: 'btn block primary', onclick: go(record) }, '⏺ Nagraj film'),

@@ -44,7 +44,7 @@ export const SCHEMA = [
         ]},
     ]},
     { id: 'fx', title: 'Efekty', groups: [
-        { title: 'Podgląd efektów', items: [
+        { title: 'Podgląd', items: [
             { type: 'fxdemo' }
         ]},
         { title: 'Ruch figur', items: [
@@ -73,7 +73,6 @@ export const SCHEMA = [
             { key: 'ambientFx', type: 'select', label: 'Efekt w tle', default: 'none', options: opts([['none', 'Brak'], ['snow', 'Śnieg'], ['rain', 'Deszcz'], ['petals', 'Płatki'], ['bubbles', 'Bąbelki'], ['fireflies', 'Świetliki'], ['twinkle', 'Błyski'], ['leaves', 'Jesienne liście'], ['hearts', 'Serca'], ['notes', 'Nutki'], ['embers', 'Iskry z ogniska'], ['stars', 'Spadające gwiazdy']]) }
         ]},
         { title: 'Wskazówki', items: [
-            { type: 'hintpreview' },
             { key: 'showLastMove', type: 'toggle', label: 'Podświetl ostatni ruch', default: true },
             { key: 'highlightStyle', type: 'select', label: 'Styl podświetlenia', default: 'fill', showIf: s => s.showLastMove, options: opts([['fill', 'Wypełnienie z ramką'], ['frame', 'Sama ramka'], ['glow', 'Pulsująca poświata'], ['circle', 'Koło'], ['ring', 'Pierścień'], ['dot', 'Kropka'], ['corners', 'Narożniki'], ['rounded', 'Zaokrąglony kwadrat'], ['diamond', 'Romb'], ['hexagon', 'Sześciokąt'], ['star', 'Gwiazda'], ['radial', 'Miękkie światło'], ['stripes', 'Paski']]) },
             { key: 'highlightColor', type: 'accent', label: 'Kolor podświetlenia', default: '#3ddc97' },
@@ -134,6 +133,7 @@ export const SCHEMA = [
     { id: 'video', title: 'Wideo', groups: [
         { title: 'Nagrywanie', items: [
             { key: 'captionStyle', type: 'select', label: 'Styl napisów', default: 'accent', options: opts([['accent', 'Kolor'], ['bold', 'Żółte'], ['box', 'W ramce'], ['neon', 'Neon']]) },
+            { type: 'captionpreview' },
             { type: 'action', id: 'start-recording', label: '🔴 Nagraj wideo (Shorts)', variant: 'danger' },
             { key: 'recDelay', type: 'select', label: 'Opóźnienie startu', default: 5, number: true, options: opts([[3, '3 s'], [5, '5 s'], [10, '10 s']]) },
             { key: 'recQuality', type: 'select', label: 'Jakość', default: 'standard', options: opts([['standard', 'Standard (5 Mb/s)'], ['high', 'Wysoka (8 Mb/s)'], ['veryhigh', 'Bardzo wysoka (16 Mb/s)'], ['ultra', 'Ultra (25 Mb/s)']]) },
@@ -155,12 +155,14 @@ export const SCHEMA = [
             { type: 'action', id: 'pick-white', label: 'Portret białych', showIf: s => s.introMode === 'portraits' },
             { type: 'action', id: 'pick-black', label: 'Portret czarnych', showIf: s => s.introMode === 'portraits' },
             { type: 'action', id: 'pick-single', label: 'Plakat', showIf: s => s.introMode === 'single' },
+            { type: 'cinepreview', which: 'intro' },
             { type: 'action', id: 'preview-intro', label: '👁 Podgląd intro' }
         ]},
         { title: 'Outro', items: [
             { key: 'outroEnabled', type: 'toggle', label: 'Włącz outro', default: false },
             { key: 'outroText', type: 'text', label: 'Napis', placeholder: 'np. Zostaw like i subskrybuj!', default: '' },
             { type: 'action', id: 'pick-outro', label: 'Obraz outro' },
+            { type: 'cinepreview', which: 'outro' },
             { type: 'action', id: 'preview-outro', label: '👁 Podgląd outro' }
         ]}
     ]},
