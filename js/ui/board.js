@@ -42,9 +42,10 @@ export class Board {
         this.arrowEl.setAttribute('class', 'arrows');
         this.arrowEl.setAttribute('viewBox', '0 0 100 100');
         this.piecesEl = el('div', { class: 'pieces' });
+        this.badgeEl = el('div', { class: 'badges' });
         this.fxEl = el('div', { class: 'fx' });
         this.promoEl = el('div', { class: 'promo', hidden: true });
-        root.append(this.squaresEl, this.arrowEl, this.piecesEl, this.fxEl, this.promoEl);
+        root.append(this.squaresEl, this.arrowEl, this.piecesEl, this.badgeEl, this.fxEl, this.promoEl);
 
         this.buildSquares();
         root.addEventListener('pointerdown', (e) => this.onDown(e));
@@ -100,6 +101,17 @@ export class Board {
         this.clearMarks('last');
         if (ply && settings.get('showLastMove')) { this.sqEl(ply.from)?.classList.add('last'); this.sqEl(ply.to)?.classList.add('last'); }
         this.drawArrow(ply);
+    }
+
+    // znaczek oceny (!!, ?, …) w rogu pola, na które poszła figura; kind: nazwa koloru
+    setBadge(sq, symbol = '', kind = '') {
+        this.squaresEl.querySelectorAll('[data-ann]').forEach(n => n.removeAttribute('data-ann'));
+        this.badgeEl.replaceChildren();
+        if (!sq || !symbol) return;
+        const { x, y } = this.xy(sq), edge = 3.6;
+        const at = (v) => Math.min(100 - edge, Math.max(edge, v)) + '%';   // przy krawędzi nie wystaje poza planszę
+        this.badgeEl.append(el('b', { class: 'move-badge ' + kind, style: { left: at((x + 1) * 12.5), top: at(y * 12.5) } }, symbol));
+        this.sqEl(sq)?.setAttribute('data-ann', kind);
     }
 
     markCheck(kingSq) {

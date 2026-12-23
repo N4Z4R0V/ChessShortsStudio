@@ -11,7 +11,7 @@ import { ICONS } from './icons.js';
 import { t } from '../core/i18n.js';
 import { findOpening } from '../chess/opening.js';
 import { analyze } from '../chess/analysis.js';
-import { playFx, trail, setAmbient } from './fx.js';
+import { playFx, annotationFx, trail, setAmbient } from './fx.js';
 
 const VALUES = { P: 1, N: 3, B: 3, R: 5, Q: 9 };
 const START_COUNT = { P: 8, N: 2, B: 2, R: 2, Q: 1 };
@@ -77,7 +77,7 @@ export function initStage(refs) {
     settings.on('pieceSet', () => { board.refreshPieceImages(); renderCards(); renderMoves(true); }, { run: false });
     settings.on(['showLastMove', 'showArrow', 'arrowStyle'], () => board.markLastMove(timeline.lastMove));
     settings.on('showLegal', () => board.showHints(board.selected));
-    settings.on('orientation', (v) => { board.setOrientation(v === 'black'); board.markLastMove(timeline.lastMove); renderCards(); updateEval(); }, { run: true });
+    settings.on('orientation', (v) => { board.setOrientation(v === 'black'); board.markLastMove(timeline.lastMove); renderBadge(); renderCards(); updateEval(); }, { run: true });
 
     // ------------------------------------------------------------ pozycja
 
@@ -98,6 +98,7 @@ export function initStage(refs) {
         board.hidePromotion();
         board.markLastMove(timeline.lastMove);
         board.markCheck(status.check ? kingSquare(map, status.turn) : null);
+        renderBadge();
         clearFx();
         if (status.checkmate && settings.get('fallenKing')) board.pieceEls.get(kingSquare(map, status.turn))?.classList.add('fallen');
         refresh(status);
@@ -105,6 +106,13 @@ export function initStage(refs) {
         if ((reason === 'step' || reason === 'move') && ply) effects(ply, status);
         else { clearBanner(); setVignette(status.check && !status.checkmate); }
         if (status.over && settings.get('banners')) banner(t(status.checkmate ? 'MAT' : status.reason).toUpperCase(), status.checkmate ? 'mate' : 'draw', 0);
+    }
+
+    // znaczek przy figurze dla bieżącego ruchu
+    function renderBadge() {
+        const i = timeline.index;
+        const symbol = session.mode !== 'editor' && settings.get('moveBadges') && i >= 0 ? timeline.annotations[i] : '';
+        board.setBadge(symbol ? timeline.plies[i].to : null, symbol, ANN_CLASS[symbol]);
     }
 
     function refresh(status = timeline.status()) {
@@ -119,9 +127,11 @@ export function initStage(refs) {
 
     bus.on('position', renderPosition);
     bus.on('flagged', ({ draw }) => { banner(draw ? t('Remis').toUpperCase() : 'KONIEC CZASU', draw ? 'draw' : 'mate', 0); renderControls(); });
-    bus.on('annotations', () => renderMoves(true));
+    bus.on('annotations', () => { renderMoves(true); renderBadge(); });
+    settings.on('moveBadges', renderBadge);
     bus.on('headers', () => { renderCards(); renderMeta(); });
     bus.on('mode', () => {
+        if (session.mode === 'editor') board.setBadge(null);
         if (session.mode === 'computer') settings.set('orientation', session.humanColor === 'b' ? 'black' : 'white');
         document.body.dataset.mode = session.mode;
         $$('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === session.mode));
@@ -379,7 +389,11 @@ export function initStage(refs) {
         const moving = board.pieceEls.get(ply.to);
         if (settings.get('trail') && moving) trail(board.fxEl, moving.style.backgroundImage, board.center(ply.from), to);
         // efekty startują, gdy figura doleci na pole
-        const kind = settings.get(ply.captured ? 'captureFx' : 'landFx');
+        const symbol = timeline.annotations[timeline.index];
+        const rated = symbol && settings.get('annotationFx');
+        if (rated) fxTimers.push(setTimeout(() => annotationFx(board.fxEl, symbol, to.x, to.y), 220));
+        if (symbol === '??' && rated && !ply.captured) { refs.board.classList.remove('shake'); void refs.board.offsetWidth; refs.board.classList.add('shake'); }
+        const kind = rated && !ply.captured ? 'none' : settings.get(ply.captured ? 'captureFx' : 'landFx');
         moving?.classList.add('moved');
         const taken = ply.captured ? `url(${pieceUrl((ply.color === 'w' ? 'b' : 'w') + ply.captured.toUpperCase())})` : '';
         fxTimers.push(setTimeout(() => playFx(board.fxEl, kind, to.x, to.y, { image: taken }), kind === 'flyaway' ? 60 : 200));

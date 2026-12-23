@@ -53,6 +53,10 @@ export const SCHEMA = [
             { key: 'pieceGlow', type: 'toggle', label: 'Poświata ruszonej figury', default: false },
             { key: 'landFx', type: 'select', label: 'Po postawieniu figury', default: 'none', options: opts([['none', 'Brak'], ['ripple', 'Fala'], ['sparks', 'Iskry'], ['dust', 'Kurz'], ['twinkle', 'Błyski'], ['stars', 'Gwiazdki'], ['hearts', 'Serca'], ['bubbles', 'Bąbelki'], ['petals', 'Płatki']]) }
         ]},
+        { title: 'Oceny ruchów', items: [
+            { key: 'moveBadges', type: 'toggle', label: 'Znaczki przy figurach (!!, ?, …)', default: true },
+            { key: 'annotationFx', type: 'toggle', label: 'Efekty dla ocen ruchów', default: true }
+        ]},
         { title: 'Bicie', items: [
             { key: 'captureFx', type: 'select', label: 'Efekt bicia', default: 'shards', options: opts([['none', 'Brak'], ['shards', 'Odłamki'], ['flash', 'Błysk'], ['ring', 'Fala uderzeniowa'], ['smoke', 'Dym'], ['explosion', 'Eksplozja'], ['flyaway', 'Zbita figura odlatuje'], ['lightning', 'Piorun'], ['stars', 'Gwiazdki'], ['hearts', 'Serca'], ['splash', 'Plusk'], ['coins', 'Monety']]) },
             { key: 'shake', type: 'toggle', label: 'Drżenie planszy przy biciu', default: true }

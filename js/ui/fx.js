@@ -141,3 +141,27 @@ export function setAmbient(layer, kind) {
     }, a.every);
     timers.set(layer, timer);
 }
+
+// ------------------------------------------------------------ oceny ruchów
+
+export function annotationFx(layer, symbol, x, y) {
+    const cell = (layer.clientWidth || 320) / 8;
+    const ring = (c, delay = 0, size = 1) => setTimeout(() => add(layer, 'fx-ring', x, y, cell * size, { t: '620ms', c }, 620), delay);
+    const glyphs = (glyph, colors, count, reach) => scatter(layer, 'fx-glyph', x, y, count, cell * reach, cell * .36, colors, 850, glyph);
+    switch (symbol) {
+        case '!!':
+            add(layer, 'fx-flash', x, y, cell * 2.6, { t: '500ms' }, 500);
+            ring('#1baaa6'); ring('#7ef2ee', 140, 1.4); ring('#1baaa6', 280, .8);
+            glyphs(STAR, ['#1baaa6', '#7ef2ee', '#ffffff'], 14, 1.5);
+            break;
+        case '!': ring('#4caf50'); scatter(layer, 'fx-spark', x, y, 12, cell, cell * .13, ['#8bf08f', '#ffffff'], 600); break;
+        case '!?': ring('#9b7bd6'); glyphs(SPARKLE, ['#9b7bd6', '#d9c8ff'], 9, 1); break;
+        case '?!': ring('#e0a800'); glyphs('?', ['#ffd54f', '#e0a800'], 6, .9); break;
+        case '?': ring('#ee7a1d'); ring('#ee7a1d', 180); glyphs('?', ['#ee7a1d', '#ffb366'], 8, 1.1); break;
+        case '??':
+            [0, 180, 360].forEach(d => ring('#e53935', d));
+            scatter(layer, 'fx-smoke', x, y, 9, cell * .8, cell * .8, ['#e57373', '#8d2a2a'], 800);
+            glyphs('?', ['#ff5252', '#ffffff'], 10, 1.4);
+            break;
+    }
+}
