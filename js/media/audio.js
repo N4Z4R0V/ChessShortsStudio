@@ -169,7 +169,7 @@ function startMusic() {
     if (!music) return;
     music.loop = true;
     music.volume = 0;
-    if (!music.synth) tapElement(music);
+    tapElement(music);
     music.play().catch(() => toast('Nie można odtworzyć muzyki', { error: true }));
     fadeTo(music, settings.get('musicVolume'), 1500);
 }
