@@ -671,3 +671,4 @@ body.pz-game.gv-pause .eval { visibility: hidden; }
 .quick-menu .icon-btn { width: 54px; height: 48px; }
 .quick-menu .icon-btn.active { background: var(--accent); color: var(--accent-ink); }
 @keyframes quick-up { from { opacity: 0; transform: translateY(8px); } }
+.choice-row.small .choice { padding: 9px 4px; font-size: 13px; }

@@ -45,6 +45,7 @@ const EN = {
     'Nagrywanie rozpocznie się za chwilę · Esc anuluje': 'Recording will start shortly · Esc cancels', 'Anulowano nagrywanie': 'Recording cancelled',
     'Zapisano nagranie': 'Recording saved', 'Nagranie jest puste': 'The recording is empty',
     'Ocena i komentarze': 'Evaluation and comments', 'Panel pod planszą': 'Panel under the board', 'Pokaż panel z informacjami o partii': 'Show the game info panel', 'Ocena silnika i najlepsza linia': 'Engine evaluation and best line', 'Komentarze i symbole ruchów': 'Move comments and symbols',
+    'Najpopularniejsze': 'Most popular', 'XIX w.': '19th c.', 'XX w.': '20th c.', 'XXI w.': '21st c.',
     'Trening i zadania': 'Training and puzzles', 'Film z tej partii': 'Video of this game',
     'Szybkie menu': 'Quick menu',
     'Warcaby': 'Checkers', 'Litery': 'Letters',

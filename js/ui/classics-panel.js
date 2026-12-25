@@ -3,7 +3,7 @@ import { el } from '../core/util.js';
 import { lang } from '../core/i18n.js';
 import { toast } from '../core/toast.js';
 import { loadPGN } from '../app/session.js';
-import { closeSheet } from './sheet.js';
+import { closeSheet, choiceRow } from './sheet.js';
 import { settings } from '../core/settings.js';
 import { Timeline } from '../chess/timeline.js';
 
@@ -13,9 +13,11 @@ async function classics() {
     const res = await fetch('assets/games/classics.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    // zbiór po stuleciach jest dodatkiem do listy najpopularniejszych
+    const more = await fetch('assets/games/centuries.json').then(r => r.ok ? r.json() : []).catch(() => []);
     // opisy są dodatkiem: bez nich lista nadal działa
     notes = await fetch('assets/games/notes.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
-    return (cache = data);
+    return (cache = [...data, ...more]);
 }
 
 const tag = (pgn, name) => new RegExp(`\\[${name} "([^"]*)"\\]`).exec(pgn)?.[1] || '';
@@ -46,31 +48,40 @@ function gameButton(g) {
     const players = `${tag(g.pgn, 'White')} – ${tag(g.pgn, 'Black')}`;
     const button = el('button', { class: 'game-item', onclick: () => load(g) },
         el('b', {}, title, notes[g.id] ? el('span', { class: 'mark' }, '💬') : ''),
-        el('small', {}, `${players} · ${g.year} · ${tag(g.pgn, 'Result')}`));
+        el('small', {}, `${players} · ${g.year} · ${g.century ? tag(g.pgn, 'Event') + ' · ' : ''}${tag(g.pgn, 'Result')}`));
+    button.dataset.tab = g.century ? String(g.century) : 'top';
     button.dataset.find = plain(`${g.pl} ${g.en} ${players} ${g.year}`);
     return button;
 }
+
+const TABS = [['top', 'Najpopularniejsze'], ['19', 'XIX w.'], ['20', 'XX w.'], ['21', 'XXI w.']];
 
 export function classicsPanel() {
     const query = el('input', { type: 'text', placeholder: 'Szukaj: gracz, rok lub nazwa', autocomplete: 'off', spellcheck: 'false' });
     const list = el('div', { class: 'game-list scroll' });
     const open = el('button', { class: 'btn block' }, '🏆 Pokaż słynne partie');
-    const box = el('div', { hidden: true, class: 'classics' }, query, list);
+    let tab = 'top';
+    const show = () => {
+        const words = plain(query.value).split(/\s+/).filter(Boolean);
+        // bez wpisanego tekstu widać wybraną zakładkę, a szukanie obejmuje wszystkie partie
+        for (const b of list.children) b.hidden = words.length ? !words.every(w => b.dataset.find.includes(w)) : b.dataset.tab !== tab;
+    };
+    const tabs = choiceRow(TABS, tab, (v) => { tab = v; query.value = ''; show(); list.scrollTop = 0; });
+    tabs.classList.add('small');
+    const box = el('div', { hidden: true, class: 'classics' }, tabs, query, list);
 
     open.addEventListener('click', async () => {
         if (!box.hidden) { box.hidden = true; return; }
         try {
             if (!list.children.length) (await classics()).forEach(g => list.append(gameButton(g)));
+            show();
             box.hidden = false;
         } catch (e) {
             console.warn(e);
             toast('Nie udało się wczytać listy partii', { error: true });
         }
     });
-    query.addEventListener('input', () => {
-        const words = plain(query.value).split(/\s+/).filter(Boolean);
-        for (const b of list.children) b.hidden = !words.every(w => b.dataset.find.includes(w));
-    });
+    query.addEventListener('input', show);
 
     return el('div', { class: 'group' }, el('h3', {}, 'Słynne partie'), open, box);
 }
