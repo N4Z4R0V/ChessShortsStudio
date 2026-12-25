@@ -142,7 +142,6 @@ export function initInfoPanel(panel, toggleButton) {
         renderAnalysis();
     }
 
-    toggleButton.addEventListener('click', () => settings.set('infoPanel', !settings.get('infoPanel')));
     settings.on(['infoPanel', 'infoEval', 'infoComments'], render);
     bus.on('position', render);
     bus.on('mode', render);

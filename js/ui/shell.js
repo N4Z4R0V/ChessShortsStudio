@@ -39,7 +39,7 @@ export function buildShell(root) {
         iconBtn('btn-next', 'next', 'Dalej'),
         iconBtn('btn-last', 'last', 'Na koniec'),
         iconBtn('btn-flip', 'flip', 'Obróć planszę'),
-        iconBtn('btn-info', 'info', 'Ocena i komentarze'));
+        iconBtn('btn-info', 'apps', 'Szybkie menu'));
 
     const stage = el('main', { class: 'stage' },
         meta,
