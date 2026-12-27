@@ -48,7 +48,7 @@ function applyVolumes() {
     if (!eng) return;
     const v = db(settings.get('soundVolume'));
     for (const k of ['piano', 'wood', 'scifi', 'bubble']) eng[k].volume.value = v;
-    ambient?.setVolume(db(settings.get('ambientVolume')));
+    ambient?.setVolume(ambientLevel());
     eng.swoosh.volume.value = -8; eng.impact.volume.value = -4; eng.chord.volume.value = -14;
 }
 
@@ -127,7 +127,7 @@ async function startAmbient() {
     await unlockAudio();
     stopAmbient();
     ambientOn = true;
-    ambient = startAmbience(theme, db(settings.get('ambientVolume')));
+    ambient = startAmbience(theme, ambientLevel());
 }
 function stopAmbient() {
     ambientOn = false;
@@ -137,7 +137,9 @@ function stopAmbient() {
 
 // ---------------------------------------------------------------- muzyka w tle
 
-let music = null, customUrl = null;
+let music = null, customUrl = null, ducked = false;
+const musicLevel = () => settings.get('musicVolume') * (ducked ? .3 : 1);
+const ambientLevel = () => db(settings.get('ambientVolume')) - (ducked ? 12 : 0);
 const fading = new Set();    // utwory w trakcie wyciszania (do natychmiastowego zatrzymania)
 
 export function musicSource() {
@@ -171,7 +173,7 @@ function startMusic() {
     music.volume = 0;
     tapElement(music);
     music.play().catch(() => toast('Nie można odtworzyć muzyki', { error: true }));
-    fadeTo(music, settings.get('musicVolume'), 1500);
+    fadeTo(music, musicLevel(), 1500);
 }
 
 // Wstrzymanie (pauza) zachowuje miejsce w utworze; wznowienie gra dalej
@@ -183,7 +185,7 @@ function resumeMusic() {
     if (!music) return startMusic();
     if (!music.paused && !music._fade) return;
     music.play().catch(() => {});
-    fadeTo(music, settings.get('musicVolume'), 600);
+    fadeTo(music, musicLevel(), 600);
 }
 
 // Koniec partii: wyciszenie i zakończenie utworu
@@ -294,6 +296,12 @@ export function initAudio() {
         else if (reason === 'manual') pauseMusic();
         else stopMusic(true);
     });
+    bus.on('voice:speaking', (on) => {
+        if (on === ducked) return;
+        ducked = on;
+        ambient?.setVolume(ambientLevel());
+        if (music && !music.paused) fadeTo(music, musicLevel(), on ? 250 : 800);
+    });
     bus.on('action:pick-music', pickMusicFile);
     bus.on('action:listen-sfx', listenSounds);
     bus.on('action:listen-ambient', listenAmbient);
@@ -303,7 +311,7 @@ export function initAudio() {
     settings.on(['musicTrack', 'ambientTheme', 'soundTheme'], stopListening);
     settings.on(['soundVolume', 'ambientVolume'], applyVolumes);
     settings.on('ambientTheme', () => { if (ambientOn) startAmbient(); });
-    settings.on('musicVolume', (v) => { if (music && !music._fade && !music.paused) music.volume = v; });
+    settings.on('musicVolume', (v) => { if (music && !music._fade && !music.paused) music.volume = musicLevel(); });
     settings.on(['musicTrack', 'musicEnabled'], () => { if (music) { stopMusic(true); startMusic(); } });
 }
 

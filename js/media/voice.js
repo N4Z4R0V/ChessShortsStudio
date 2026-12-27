@@ -80,6 +80,14 @@ export function showSubtitle(text) {
     n.classList.toggle('show', !!text && settings.get('subtitlesEnabled'));
 }
 
+// muzyka i tło cichną, gdy lektor mówi; wracają po chwili ciszy (nie między zdaniami)
+let quietTimer = null;
+function speaking(on) {
+    clearTimeout(quietTimer);
+    if (on) bus.emit("voice:speaking", true);
+    else quietTimer = setTimeout(() => bus.emit("voice:speaking", false), 700);
+}
+
 export function stopVoice() {
     state = "idle"; paused = false;
     token++;
@@ -89,6 +97,7 @@ export function stopVoice() {
     stopSpeech();
     stopClip();
     showSubtitle("");
+    speaking(false);
 }
 
 // czytanie wbudowanym eSpeakiem: zdanie po zdaniu, następne syntezowane w trakcie odtwarzania poprzedniego
@@ -102,10 +111,11 @@ async function speakWithEspeak(my, list, first) {
             pending = i + 1 < list.length ? new Promise(r => setTimeout(r, 30)).then(() => builtinSynth(list[i + 1], rate)) : null;
             pending?.catch(() => {});
             showSubtitle(list[i]);
+            speaking(true);
             await playBuffer(buf, settings.get('voiceVolume'));
             if (my !== token) return;
         }
-        state = "done"; showSubtitle("");
+        state = "done"; showSubtitle(""); speaking(false);
     } catch (e) {
         console.warn('eSpeak', e);
         if (my === token) { state = "done"; toast('Nie udało się uruchomić silnika eSpeak', { error: true }); }
@@ -139,12 +149,12 @@ function startVoice() {
         let i = 0;
         const next = () => {
             if (my !== token) return;
-            if (i >= list.length) { state = "done"; showSubtitle(""); return; }
+            if (i >= list.length) { state = "done"; showSubtitle(""); speaking(false); return; }
             const u = new SpeechSynthesisUtterance(list[i++]);
             if (voice) { u.voice = voice; u.lang = voice.lang; }
             u.rate = settings.get('voiceRate');
             u.volume = settings.get('voiceVolume');
-            u.onstart = () => showSubtitle(u.text);
+            u.onstart = () => { showSubtitle(u.text); speaking(true); };
             u.onend = next;
             u.onerror = (e) => { if (e.error !== 'canceled' && e.error !== 'interrupted') console.warn('TTS', e.error); if (my === token && e.error !== 'canceled') next(); };
             synth.speak(u);
@@ -256,7 +266,7 @@ export async function sayOnce(text, { force = false } = {}) {
         if (useEspeak()) {
             await builtinLoad();
             const buf = await builtinSynth(text, settings.get('voiceRate'));
-            if (my === token) await playBuffer(buf, settings.get('voiceVolume'));
+            if (my === token) { speaking(true); await playBuffer(buf, settings.get('voiceVolume')); speaking(false); }
         } else if (synth) {
             await new Promise((resolve) => {
                 const u = new SpeechSynthesisUtterance(text);
@@ -264,7 +274,8 @@ export async function sayOnce(text, { force = false } = {}) {
                 if (voice) { u.voice = voice; u.lang = voice.lang; }
                 u.rate = settings.get('voiceRate');
                 u.volume = settings.get('voiceVolume');
-                u.onend = u.onerror = resolve;
+                u.onstart = () => speaking(true);
+                u.onend = u.onerror = () => { speaking(false); resolve(); };
                 setTimeout(resolve, Math.max(8000, text.length * 150));
                 synth.speak(u);
             });

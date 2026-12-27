@@ -56,6 +56,25 @@ export async function synthesize(text, lang, rate) {
 // Pauza zatrzymuje źródło i pamięta miejsce (kontekstu nie wstrzymujemy, bo gra w nim też muzyka).
 let cur = null;   // { buffer, volume, source, startedAt, offset, resolve, paused }
 
+// Silniki mowy dają cichy sygnał, więc nawet 100% ginęło pod muzyką. Podnosimy średni poziom,
+// a szczyty łagodnie ograniczamy, żeby nic nie trzeszczało.
+const boosted = new WeakMap();
+export function loudBuffer(buffer) {
+    if (boosted.has(buffer)) return boosted.get(buffer);
+    const data = buffer.getChannelData(0);
+    let sum = 0, n = 0;
+    for (const v of data) if (Math.abs(v) > .01) { sum += v * v; n++; }   // pauzy nie liczą się do średniej
+    const gain = n ? Math.min(8, Math.max(1, .25 / Math.sqrt(sum / n))) : 1;
+    const out = audioContext().createBuffer(1, data.length, buffer.sampleRate);
+    const to = out.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+        const v = data[i] * gain, a = Math.abs(v);
+        to[i] = a <= .7 ? v : Math.sign(v) * (.7 + .28 * Math.tanh((a - .7) / .28));
+    }
+    boosted.set(buffer, out);
+    return out;
+}
+
 function startSource(p) {
     const c = audioContext();
     const s = c.createBufferSource();
@@ -68,7 +87,7 @@ function startSource(p) {
 export async function playBuffer(buffer, volume) {
     await window.Tone?.start();
     return new Promise((resolve) => {
-        const p = cur = { buffer, volume, source: null, startedAt: 0, offset: 0, resolve, paused: false };
+        const p = cur = { buffer: loudBuffer(buffer), volume, source: null, startedAt: 0, offset: 0, resolve, paused: false };
         startSource(p);
     });
 }
