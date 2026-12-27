@@ -32,7 +32,7 @@ export function initPWA() {
 import { settings } from './settings.js';
 
 infoProviders['version-info'] = () => `Chess Shorts Studio v${APP_VERSION}`;
-infoProviders['credits-info'] = () => 'Część figur i dźwięków pochodzi z projektów Lichess i ShareChess. Autorzy i licencje są w plikach LICENSES.md w repozytorium aplikacji; przy zestawach wymagających podpisu opis filmu dodaje go sam.';
+infoProviders['credits-info'] = () => 'Część figur i dźwięków pochodzi z projektów Lichess i ShareChess, a muzyka od Kevina MacLeoda (incompetech.com, CC BY 4.0). Autorzy i licencje są w plikach LICENSES.md w repozytorium aplikacji; przy zestawach wymagających podpisu opis filmu dodaje go sam.';
 settings.on('language', () => setTimeout(() => location.reload(), 150));
 
 // „Sprawdź aktualizację”: porównuje wersję na serwerze, pobiera nową i przeładowuje aplikację

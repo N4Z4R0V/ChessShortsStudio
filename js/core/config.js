@@ -4,7 +4,17 @@ import { textured } from './textures.js';
 export const MUSIC_LIBRARY = [
     { file: 'Podcast Intro Music.mp3', label: 'Podcast Intro' },
     { file: 'Brain Mire - Adrenaline Cyberpunk & Sport Electro.wav', label: 'Adrenaline Cyberpunk' },
-    { file: 'gen 277.mp3', label: 'Gen 277' }
+    { file: 'gen 277.mp3', label: 'Gen 277' },
+    { file: 'assets/audio/macleod/gymnopedie1.mp3', label: 'Gymnopédie No. 1', credit: 'Gymnopedie No 1' },
+    { file: 'assets/audio/macleod/gymnopedie3.mp3', label: 'Gymnopédie No. 3', credit: 'Gymnopedie No 3' },
+    { file: 'assets/audio/macleod/prelude-c.mp3', label: 'Bach: Preludium C-dur', credit: 'Prelude in C - BWV 846' },
+    { file: 'assets/audio/macleod/canon-d.mp3', label: 'Pachelbel: Kanon D-dur', credit: 'Canon in D Major' },
+    { file: 'assets/audio/macleod/meditation.mp3', label: 'Meditation Impromptu', credit: 'Meditation Impromptu 01' },
+    { file: 'assets/audio/macleod/mystery.mp3', label: 'Comfortable Mystery', credit: 'Comfortable Mystery' },
+    { file: 'assets/audio/macleod/investigations.mp3', label: 'Investigations', credit: 'Investigations' },
+    { file: 'assets/audio/macleod/deliberate.mp3', label: 'Deliberate Thought', credit: 'Deliberate Thought' },
+    { file: 'assets/audio/macleod/thinking.mp3', label: 'Thinking Music', credit: 'Thinking Music' },
+    { file: 'assets/audio/macleod/sneaky.mp3', label: 'Sneaky Snitch', credit: 'Sneaky Snitch' }
 ];
 
 export const PIECE_SETS = [
@@ -92,7 +102,7 @@ export const LEVELS = [
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 export const STORAGE = { settings: 'css.settings.v1', game: 'css.game.v1' };
 
-export const APP_VERSION = '1.43.0';
+export const APP_VERSION = '1.44.0';
 
 // Głosy neuralnego lektora Piper (modele z Hugging Face: diffusionstudio/piper-voices)
 const piperPath = (lang, name, quality) => `${lang.slice(0, 2)}/${lang}/${name}/${quality}/${lang}-${name}-${quality}.onnx`;

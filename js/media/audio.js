@@ -147,7 +147,7 @@ export function musicSource() {
     if (t === 'custom') return customUrl;
     if (t === 'none') return null;
     if (t.startsWith('synth:')) return t;
-    return `assets/music/${encodeURIComponent(t)}`;
+    return t.startsWith('assets/') ? t : `assets/music/${encodeURIComponent(t)}`;
 }
 
 function fadeTo(a, target, ms, done) {

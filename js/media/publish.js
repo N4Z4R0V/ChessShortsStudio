@@ -1,6 +1,6 @@
 // Materiały do publikacji filmu: miniatura (obraz 1080×1920) i opis z hashtagami.
 import { settings } from '../core/settings.js';
-import { BOARD_THEMES, PIECE_SETS, PIECE_CREDITS } from '../core/config.js';
+import { BOARD_THEMES, PIECE_SETS, PIECE_CREDITS, MUSIC_LIBRARY } from '../core/config.js';
 import { FILE_SETS } from './soundsets.js';
 import { t } from '../core/i18n.js';
 import { parseFen, pieceUrl } from '../ui/board.js';
@@ -121,5 +121,7 @@ export function description({ title, white = '', black = '', year = '', opening 
     const set = settings.get('pieceSet'), sounds = FILE_SETS[settings.get('soundTheme')];
     if (PIECE_CREDITS[set]) lines.push('', t('Figury: {a}', { a: `${PIECE_SETS.find(p => p[0] === set)[1]} – ${PIECE_CREDITS[set]}` }));
     if (sounds?.credit) lines.push(t('Dźwięki: {a}', { a: sounds.credit }));
+    const music = settings.get('musicEnabled') && MUSIC_LIBRARY.find(m => m.file === settings.get('musicTrack'));
+    if (music?.credit) lines.push(t('Muzyka: {a}', { a: `"${music.credit}" – Kevin MacLeod (incompetech.com), CC BY 4.0 http://creativecommons.org/licenses/by/4.0/` }));
     return lines.join('\n');
 }
