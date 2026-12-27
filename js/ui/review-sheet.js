@@ -9,6 +9,11 @@ import { startPuzzle } from '../app/trainer.js';
 import { saveAnalyzed } from '../app/history.js';
 import { review, evalText, MARK } from '../chess/review.js';
 import { openSheet, closeSheet } from './sheet.js';
+import { critique } from '../chess/critic.js';
+import { findOpening } from '../chess/opening.js';
+import { sayOnce, stopVoice } from '../media/voice.js';
+import { speakable } from '../media/speakable.js';
+import { openAiSheet, setIntro } from './ai-sheet.js';
 
 let token = 0;
 
@@ -39,7 +44,7 @@ function puzzlesFrom(marks) {
     return marks.filter(m => m.symbol === '?' || m.symbol === '??').map((m, i) => ({ fen: m.fen, line: [m.best], mate: m.mate, title, note: t('W partii było {m}.', { m: m.san }), number: i + 1 }));
 }
 
-function summary({ marks, accuracy }, plies) {
+function summary({ marks, accuracy }, plies, opening) {
     // liczniki według tego, co faktycznie jest w partii (także oceny dodane ręcznie)
     const count = (color, symbol) => plies.filter((p, i) => p.color === color && timeline.annotations[i] === symbol).length;
     const percent = (v) => (v === null ? '—' : v + '%');
@@ -49,9 +54,15 @@ function summary({ marks, accuracy }, plies) {
         ...SYMBOLS.flatMap(([symbol, kind]) => [el('span', { class: 'ann ' + kind }, symbol), el('span', {}, String(count('w', symbol))), el('span', {}, String(count('b', symbol)))]));
     const puzzles = puzzlesFrom(marks);
     const jump = (m) => () => { closeSheet(); go(m.i, { animate: false }); };
+    const text = critique({ marks, accuracy }, plies, timeline.headers, opening);
 
     openSheet({ title: 'Analiza partii', content: [
         el('div', { class: 'group' }, table, el('div', { class: 'info' }, 'Dokładność i oceny to przybliżenie na podstawie szybkiej analizy silnika.')),
+        el('div', { class: 'group' }, el('h3', {}, 'Recenzja'),
+            el('div', { class: 'info critique' }, text),
+            el('button', { class: 'btn block', onclick: () => readAloud(text) }, '▶ Czytaj na głos'),
+            el('button', { class: 'btn block', onclick: () => { setIntro(text); closeSheet(); toast('Ustawiono jako historię partii'); } }, '✔ Ustaw jako historię partii'),
+            el('button', { class: 'btn block', onclick: () => openAiSheet(text) }, '📤 Zapytaj swoje AI')),
         puzzles.length ? el('button', { class: 'btn block primary', onclick: () => { closeSheet(); startPuzzle(puzzles, 0); } }, t('🎯 Trenuj na błędach ({n})', { n: puzzles.length })) : '',
         marks.length
             ? el('div', { class: 'train-list rv-list' }, ...marks.map(m => el('button', { class: 'train-item', onclick: jump(m) },
@@ -59,6 +70,17 @@ function summary({ marks, accuracy }, plies) {
             : el('div', { class: 'info' }, 'Silnik nie znalazł wyróżniających się ruchów.')
     ] });
 }
+
+let reading = 0;
+async function readAloud(text) {
+    const my = ++reading;
+    stopVoice();
+    for (const sentence of speakable(text).split(/(?<=[.!?…])\s+/)) {
+        if (my !== reading) return;
+        await sayOnce(sentence, { force: true });
+    }
+}
+bus.on('sheet:closed', () => { if (reading) { reading++; stopVoice(); } });
 
 export async function openReview() {
     if (!timeline.length) { toast('Najpierw wczytaj partię (PGN)', { error: true }); return; }
@@ -80,7 +102,9 @@ export async function openReview() {
         apply(result.marks);
         settings.set('infoPanel', true);
         saveAnalyzed();
-        summary(result, plies);
+        const found = await findOpening(timeline.sans(plies.length)).catch(() => null);
+        if (my !== token) return;
+        summary(result, plies, found?.name || '');
     } catch (e) {
         console.warn(e);
         closeSheet();

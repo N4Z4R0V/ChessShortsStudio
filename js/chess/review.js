@@ -5,7 +5,7 @@ import * as engine from './engine.js';
 export const MARK = '⚙ ';   // komentarze dodane przez analizę (można je bezpiecznie nadpisać)
 
 // szansa białych na wygraną (0..1); błędy liczymy jako jej spadek, więc w wygranej pozycji drobiazgi nie liczą się
-const chance = (e) => e.mate !== undefined ? (e.mate > 0 ? 1 : 0) : 1 / (1 + Math.exp(-e.cp / 250));
+export const chance = (e) => e.mate !== undefined ? (e.mate > 0 ? 1 : 0) : 1 / (1 + Math.exp(-e.cp / 250));
 
 const terminal = (fen) => {
     const g = new window.Chess(fen);

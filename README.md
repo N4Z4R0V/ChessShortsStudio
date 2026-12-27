@@ -27,6 +27,7 @@ Aplikację można zainstalować (menu przeglądarki → „Zainstaluj”) na tel
 - **Film z zadania** (🎬 w panelu zadania): nagłówek, odliczanie i rozwiązanie — do nagrania w aplikacji albo nagrywarką ekranu w telefonie.
 - **Film z partii** (☰): nagłówek, ruchy z opisami i zagadka „znajdź ruch” przed kluczowym momentem.
 - **Komentator**: lektor komentuje w filmie z partii ruchy z oceną i mat.
+- **Narracja i krytyk**: lektor czyta historię 58 słynnych partii i komentarze do ruchów; po analizie powstaje recenzja partii; „Zapytaj swoje AI” przygotowuje partię dla własnego asystenta.
 - **Do publikacji**: style napisów, miniatura 1080×1920 i gotowy opis z hashtagami.
 - **Codzienny trening**: zadanie dnia z serią kolejnych dni i powtórki zadań z błędami.
 - **Trening debiutów**: popularne debiuty i cała baza nazw Lichess, przeciwnik zmienia warianty.

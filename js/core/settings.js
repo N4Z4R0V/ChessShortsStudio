@@ -112,7 +112,8 @@ export const SCHEMA = [
         { title: 'Lektor i napisy', items: [
             { key: 'voiceEnabled', type: 'toggle', label: 'Czytaj tekst na głos', default: false },
             { key: 'subtitlesEnabled', type: 'toggle', label: 'Pokaż napisy', default: false },
-            { key: 'voiceText', type: 'textarea', label: 'Tekst lektora', placeholder: 'Wklej tutaj tekst, który ma być czytany po naciśnięciu Play…', default: '' }
+            { key: 'voiceText', type: 'textarea', label: 'Tekst lektora', placeholder: 'Wklej tutaj tekst, który ma być czytany po naciśnięciu Play…', default: '' },
+            { key: 'narrateComments', type: 'toggle', label: 'Czytaj historię partii i komentarze', default: true }
         ]},
         { title: 'Głos', items: [
             { key: 'voiceEngine', type: 'select', label: 'Silnik głosu', default: 'browser', options: [{ value: 'browser', label: 'Głosy systemu (naturalne, nie nagrywają się z karty)' }, { value: 'piper', label: 'Neuralny Piper (naturalny, nagrywa się, pobiera ok. 60 MB)' }, { value: 'espeak', label: 'Wbudowany eSpeak (robotyczny, nagrywa się)' }] },

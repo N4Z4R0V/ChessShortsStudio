@@ -7,12 +7,13 @@ import { closeSheet, choiceRow } from './sheet.js';
 import { settings } from '../core/settings.js';
 import { Timeline } from '../chess/timeline.js';
 
-let cache = null, notes = {};
+let cache = null, notes = {}, stories = {};
 async function classics() {
     if (cache) return cache;
     const res = await fetch('assets/games/classics.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    stories = await fetch('assets/games/stories.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
     // zbiór po stuleciach jest dodatkiem do listy najpopularniejszych
     const more = await fetch('assets/games/centuries.json').then(r => r.ok ? r.json() : []).catch(() => []);
     // opisy są dodatkiem: bez nich lista nadal działa
@@ -25,20 +26,21 @@ const tag = (pgn, name) => new RegExp(`\\[${name} "([^"]*)"\\]`).exec(pgn)?.[1] 
 const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
 
 // PGN z wplecionymi komentarzami i symbolami; klucz opisu to "18w Bd6" (numer, kolor, ruch) albo "0"
-export function withNotes(pgn, list, language) {
+export function withNotes(pgn, list, language, story) {
     const tl = new Timeline();
-    if (!list || !tl.loadPGN(pgn)) return pgn;
-    for (const [key, [symbol, pl, en]] of Object.entries(list)) {
+    if ((!list && !story) || !tl.loadPGN(pgn)) return pgn;
+    for (const [key, [symbol, pl, en]] of Object.entries(list || {})) {
         const i = key === '0' ? -1 : (parseInt(key, 10) - 1) * 2 + (/^\d+b/.test(key) ? 1 : 0);
         tl.comments[i] = language === 'pl' ? pl : en;
         if (symbol && i >= 0) tl.annotations[i] = symbol;
     }
+    if (story) tl.comments[-1] = story[language === 'pl' ? 0 : 1];
     return tl.toPGN();
 }
 
 function load(g) {
-    if (!loadPGN(withNotes(g.pgn, notes[g.id], lang))) return false;
-    if (notes[g.id]) settings.set('infoPanel', true);   // żeby opisy było widać od razu
+    if (!loadPGN(withNotes(g.pgn, notes[g.id], lang, stories[g.id]))) return false;
+    if (notes[g.id] || stories[g.id]) settings.set('infoPanel', true);   // żeby opisy było widać od razu
     closeSheet();
     return true;
 }

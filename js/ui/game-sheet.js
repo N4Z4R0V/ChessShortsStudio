@@ -13,6 +13,7 @@ import { openTrainSheet } from './train-sheet.js';
 import { openHistorySheet } from './history-sheet.js';
 import { openReview } from './review-sheet.js';
 import { openGameVideoSheet } from './video-sheet.js';
+import { openAiSheet } from './ai-sheet.js';
 
 async function copy(text, okMsg) {
     try { await navigator.clipboard.writeText(text); toast(okMsg); }
@@ -42,6 +43,7 @@ export function openGameSheet() {
         el('button', { class: 'btn block', onclick: () => openHistorySheet() }, '📜 Moje partie'),
         timeline.length ? el('button', { class: 'btn block', onclick: () => openReview() }, '🔍 Analiza całej partii') : '',
         timeline.length ? el('button', { class: 'btn block', onclick: () => openGameVideoSheet() }, '🎬 Film z tej partii') : '',
+        timeline.length ? el('button', { class: 'btn block', onclick: () => openAiSheet() }, '📤 Zapytaj swoje AI') : '',
         el('div', { class: 'group' }, el('h3', {}, 'Wczytaj'),
             el('button', { class: 'btn block primary', onclick: () => fileInput.click() }, '📂 Otwórz plik PGN'),
             fileInput, pgn,

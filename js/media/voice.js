@@ -73,7 +73,7 @@ const wordCount = (text) => (text.trim().match(/\S+/g) || []).length;
 export const voiceSeconds = () => (wordCount(settings.get('voiceText')) / settings.get('wpm')) * 60 / settings.get('voiceRate');
 
 const subEl = () => document.getElementById('subtitle');
-function showSubtitle(text) {
+export function showSubtitle(text) {
     const n = subEl(); if (!n) return;
     let s = n.firstElementChild; if (!s) { s = document.createElement("span"); n.append(s); }
     if (text) s.textContent = text;
@@ -265,7 +265,7 @@ export async function sayOnce(text, { force = false } = {}) {
                 u.rate = settings.get('voiceRate');
                 u.volume = settings.get('voiceVolume');
                 u.onend = u.onerror = resolve;
-                setTimeout(resolve, 8000);
+                setTimeout(resolve, Math.max(8000, text.length * 150));
                 synth.speak(u);
             });
         }
